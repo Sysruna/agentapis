@@ -55,6 +55,9 @@ jobs:
 
       - name: Create or update the tracking issue
         if: steps.report.outputs.changed == '1' || steps.report.outputs.baseline == '1'
+        # The job summary above is the primary report; if the token cannot write issues
+        # (repository workflow permissions), warn instead of hiding the regression signal.
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
