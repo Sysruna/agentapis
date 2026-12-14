@@ -1,0 +1,7 @@
+# Catalog Data License — CC0 1.0 Universal (Public Domain Dedication)
+
+All catalog entries under `catalog/` and the compiled `dist/catalog.json` index are dedicated to the public domain under **CC0-1.0** (`SPDX-License-Identifier: CC0-1.0`).
+
+Any AI agent, personal assistant, MCP gateway, or commercial product may freely ingest, mirror, and query `agentapis` catalog data with zero attribution or licensing friction.
+
+All validation tools, CLI code (`agentapis/`), JSON schemas (`schemas/`), and GitHub Actions workflows (`.github/`) are licensed under **Apache-2.0**.

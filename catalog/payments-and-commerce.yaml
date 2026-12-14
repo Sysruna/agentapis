@@ -1,0 +1,50 @@
+# SPDX-License-Identifier: CC0-1.0
+entries:
+  - id: stripe-agent-api
+    name: Stripe Agent API & Official Remote MCP
+    category: payments-and-commerce
+    agent_access: official_allowed
+    auth: agent_key
+    pricing: paid
+    supports_mcp: true
+    supports_x402: false
+    docs_url: https://docs.stripe.com/agents
+    healthcheck_url: https://docs.stripe.com/agents
+    recommended_vest_policy: vest-finance-billing-readonly
+    notes: Official remote MCP and Agent API keys; wrap refunds/cancellations in amount-capped single-use HITL.
+  - id: x402-protocol
+    name: x402 HTTP Payment Protocol (Linux Foundation)
+    category: payments-and-commerce
+    agent_access: official_allowed
+    auth: x402
+    pricing: pay_per_call
+    supports_mcp: true
+    supports_x402: true
+    docs_url: https://www.x402.org/
+    healthcheck_url: https://www.x402.org/
+    recommended_vest_policy: vest-finance-billing-readonly
+    notes: Open HTTP 402 pay-per-call protocol for autonomous agent API/content payments with strict spend caps.
+  - id: aws-bedrock-agentcore-payments
+    name: AWS Bedrock AgentCore x402/MPP Payments
+    category: payments-and-commerce
+    agent_access: official_allowed
+    auth: x402
+    pricing: pay_per_call
+    supports_mcp: true
+    supports_x402: true
+    docs_url: https://aws.amazon.com/bedrock/agentcore/
+    healthcheck_url: https://aws.amazon.com/bedrock/agentcore/
+    recommended_vest_policy: vest-finance-billing-readonly
+    notes: Enables agents to pay for x402/MPP MCPs and AWS Marketplace APIs billed in USD with hard spend guardrails.
+  - id: shopify-storefront-api
+    name: Shopify Storefront GraphQL API
+    category: payments-and-commerce
+    agent_access: official_allowed
+    auth: api_key
+    pricing: freemium
+    supports_mcp: true
+    supports_x402: false
+    docs_url: https://shopify.dev/docs/api/storefront
+    healthcheck_url: https://shopify.dev/docs/api/storefront
+    recommended_vest_policy: vest-web-research-sandbox
+    notes: Official read-only product discovery and cart creation API; human confirms final checkout.

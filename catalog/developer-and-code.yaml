@@ -1,0 +1,74 @@
+# SPDX-License-Identifier: CC0-1.0
+entries:
+  - id: github-api
+    name: GitHub REST/GraphQL & Official MCP
+    category: developer-and-code
+    agent_access: official_allowed
+    auth: oauth2
+    pricing: freemium
+    supports_mcp: true
+    supports_x402: false
+    docs_url: https://docs.github.com/en/rest
+    healthcheck_url: https://api.github.com/zen
+    recommended_vest_policy: vest-github-code-pr
+    notes: Official GitHub MCP server and short-lived GitHub App Installation Access Tokens (1h TTL).
+  - id: gitlab-api
+    name: GitLab REST & GraphQL API
+    category: developer-and-code
+    agent_access: api_only
+    auth: oauth2
+    pricing: freemium
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://docs.gitlab.com/ee/api/
+    healthcheck_url: https://gitlab.com/api/v4/version
+    recommended_vest_policy: vest-github-code-pr
+    notes: Scoped project/group tokens supported; pair with branch protection and L7 path guards.
+  - id: linear-api
+    name: Linear GraphQL API & Official MCP
+    category: developer-and-code
+    agent_access: official_allowed
+    auth: oauth2
+    pricing: freemium
+    supports_mcp: true
+    supports_x402: false
+    docs_url: https://developers.linear.app/docs
+    healthcheck_url: https://developers.linear.app/docs
+    recommended_vest_policy: vest-support-ticket-ops
+    notes: Official Linear MCP server with OAuth scopes for issues, projects, and cycles.
+  - id: sentry-api
+    name: Sentry REST API & Official MCP
+    category: developer-and-code
+    agent_access: official_allowed
+    auth: oauth2
+    pricing: freemium
+    supports_mcp: true
+    supports_x402: false
+    docs_url: https://docs.sentry.io/api/
+    healthcheck_url: https://docs.sentry.io/api/
+    recommended_vest_policy: vest-infra-k8s-readonly-triage
+    notes: Official MCP server for issue triage and stacktrace lookup; bind read-only scopes for triage agents.
+  - id: cloudflare-api
+    name: Cloudflare API & Official MCP
+    category: developer-and-code
+    agent_access: official_allowed
+    auth: oauth2
+    pricing: freemium
+    supports_mcp: true
+    supports_x402: true
+    docs_url: https://developers.cloudflare.com/api/
+    healthcheck_url: https://developers.cloudflare.com/api/
+    recommended_vest_policy: vest-infra-k8s-readonly-triage
+    notes: Official Cloudflare MCP servers and x402 support; enforce read-only API tokens for diagnostics.
+  - id: vercel-api
+    name: Vercel REST API & MCP
+    category: developer-and-code
+    agent_access: official_allowed
+    auth: oauth2
+    pricing: freemium
+    supports_mcp: true
+    supports_x402: false
+    docs_url: https://vercel.com/docs/rest-api
+    healthcheck_url: https://vercel.com/docs/rest-api
+    recommended_vest_policy: vest-infra-k8s-readonly-triage
+    notes: Official REST API and MCP tooling for deployment inspection and log diagnostics.

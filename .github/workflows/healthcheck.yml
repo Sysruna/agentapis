@@ -1,0 +1,24 @@
+name: Daily Agent APIs Healthcheck
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+jobs:
+  healthcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install PyYAML
+        run: pip install PyYAML
+      - name: Run live healthcheck probes
+        run: python3 -m agentapis.cli healthcheck > healthcheck-report.json
+      - name: Upload healthcheck report artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: healthcheck-report
+          path: healthcheck-report.json

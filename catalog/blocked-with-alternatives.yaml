@@ -1,0 +1,41 @@
+# SPDX-License-Identifier: CC0-1.0
+entries:
+  - id: linkedin-web-scraping
+    name: LinkedIn Unofficial Web Scraping
+    category: blocked-with-alternatives
+    agent_access: blocked
+    auth: not_applicable
+    pricing: not_applicable
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://www.linkedin.com/legal/user-agreement
+    healthcheck_url: null
+    recommended_vest_policy: none
+    alternatives: [exa-search, brave-search]
+    notes: Automated scraping and unauthorized agent access violate LinkedIn ToS and trigger aggressive account bans. Use compliant search APIs instead.
+  - id: amazon-retail-scraping
+    name: Amazon Retail Product Page Scraping
+    category: blocked-with-alternatives
+    agent_access: blocked
+    auth: not_applicable
+    pricing: not_applicable
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://webservices.amazon.com/paapi5/documentation/
+    healthcheck_url: null
+    recommended_vest_policy: none
+    alternatives: [shopify-storefront-api, brave-search]
+    notes: Direct headless scraping hits WAF/CAPTCHA blocks and ToS restrictions; use official affiliate/Product Advertising API or Shopify Storefront APIs.
+  - id: x-twitter-free-scraping
+    name: X (Twitter) Unauthenticated Scraping
+    category: blocked-with-alternatives
+    agent_access: blocked
+    auth: not_applicable
+    pricing: not_applicable
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://developer.x.com/en/docs
+    healthcheck_url: null
+    recommended_vest_policy: none
+    alternatives: [exa-search, tavily-search, perplexity-api]
+    notes: Unauthenticated scraping is blocked by login walls and rate limits; use official paid X API tiers or agent search APIs.

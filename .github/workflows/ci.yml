@@ -1,0 +1,27 @@
+name: agentapis CI (3-Gate Catalog & Schema Verification)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install PyYAML
+        run: pip install PyYAML
+      - name: Gate 1 — Validate Catalog Schema & Zero Private Leaks
+        run: |
+          python3 -m agentapis.cli validate
+          python3 -m unittest tests/test_catalog_validation.py -v
+      - name: Gate 2 — Compile dist/catalog.json & Query Filters
+        run: |
+          python3 -m agentapis.cli build
+          python3 -m unittest tests/test_builder_and_query.py -v
+      - name: Gate 3 — Healthcheck Classifier Unit Tests
+        run: python3 -m unittest tests/test_healthcheck.py -v

@@ -1,0 +1,86 @@
+# SPDX-License-Identifier: CC0-1.0
+entries:
+  - id: exa-search
+    name: Exa Search API & MCP
+    category: search-and-web
+    agent_access: official_allowed
+    auth: api_key
+    pricing: freemium
+    supports_mcp: true
+    supports_x402: false
+    docs_url: https://docs.exa.ai/
+    healthcheck_url: https://docs.exa.ai/
+    recommended_vest_policy: vest-web-research-sandbox
+    notes: Agent-first semantic search API with official MCP server; designed explicitly for LLM retrieval.
+  - id: tavily-search
+    name: Tavily Search API & MCP
+    category: search-and-web
+    agent_access: official_allowed
+    auth: api_key
+    pricing: freemium
+    supports_mcp: true
+    supports_x402: false
+    docs_url: https://docs.tavily.com/
+    healthcheck_url: https://docs.tavily.com/
+    recommended_vest_policy: vest-web-research-sandbox
+    notes: Purpose-built search and research API for AI agents with official MCP support and free monthly tier.
+  - id: brave-search
+    name: Brave Search API & MCP
+    category: search-and-web
+    agent_access: official_allowed
+    auth: api_key
+    pricing: freemium
+    supports_mcp: true
+    supports_x402: false
+    docs_url: https://api.search.brave.com/app/documentation
+    healthcheck_url: https://brave.com/search/api/
+    recommended_vest_policy: vest-web-research-sandbox
+    notes: Independent web index with official API and MCP server; strong privacy posture.
+  - id: perplexity-api
+    name: Perplexity Sonar API & MCP
+    category: search-and-web
+    agent_access: official_allowed
+    auth: api_key
+    pricing: paid
+    supports_mcp: true
+    supports_x402: false
+    docs_url: https://docs.perplexity.ai/
+    healthcheck_url: https://docs.perplexity.ai/
+    recommended_vest_policy: vest-web-research-sandbox
+    notes: Cited web-grounded synthesis API with official MCP server; pay-per-request pricing.
+  - id: firecrawl
+    name: Firecrawl Web-to-Markdown API
+    category: search-and-web
+    agent_access: official_allowed
+    auth: api_key
+    pricing: freemium
+    supports_mcp: true
+    supports_x402: false
+    docs_url: https://docs.firecrawl.dev/
+    healthcheck_url: https://docs.firecrawl.dev/
+    recommended_vest_policy: vest-web-research-sandbox
+    notes: Converts public webpages into clean LLM-ready Markdown and structured JSON; respects robots.txt.
+  - id: wikipedia-rest
+    name: Wikipedia REST API
+    category: search-and-web
+    agent_access: official_allowed
+    auth: none
+    pricing: free
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://en.wikipedia.org/api/rest_v1/
+    healthcheck_url: https://en.wikipedia.org/api/rest_v1/page/summary/Open-source_software
+    recommended_vest_policy: vest-web-research-sandbox
+    notes: Open public REST API; requires descriptive User-Agent header and polite rate limiting.
+  - id: arxiv-api
+    name: arXiv Scholarly API
+    category: search-and-web
+    agent_access: official_allowed
+    auth: none
+    pricing: free
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://info.arxiv.org/help/api/index.html
+    healthcheck_url: https://export.arxiv.org/api/query?search_query=all:agent&max_results=1
+    recommended_vest_policy: vest-web-research-sandbox
+    notes: Open Atom/XML search API for preprints; throttle to <=1 request per 3 seconds.

@@ -1,0 +1,50 @@
+# SPDX-License-Identifier: CC0-1.0
+entries:
+  - id: open-meteo
+    name: Open-Meteo Weather API
+    category: data-and-weather
+    agent_access: official_allowed
+    auth: none
+    pricing: free
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://open-meteo.com/en/docs
+    healthcheck_url: https://api.open-meteo.com/v1/forecast?latitude=37.5665&longitude=126.9780&current_weather=true
+    recommended_vest_policy: vest-web-research-sandbox
+    notes: Keyless open-source weather forecast API; zero signup friction for personal AI assistants.
+  - id: frankfurter-fx
+    name: Frankfurter ECB Currency Exchange API
+    category: data-and-weather
+    agent_access: official_allowed
+    auth: none
+    pricing: free
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://frankfurter.dev/
+    healthcheck_url: https://api.frankfurter.dev/v1/latest?base=USD&symbols=KRW,EUR
+    recommended_vest_policy: vest-web-research-sandbox
+    notes: Free, open-source foreign exchange rates published by the European Central Bank; no API key required.
+  - id: osm-nominatim
+    name: OpenStreetMap Nominatim Geocoding API
+    category: data-and-weather
+    agent_access: conditional
+    auth: none
+    pricing: free
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://nominatim.org/release-docs/latest/api/Overview/
+    healthcheck_url: https://nominatim.openstreetmap.org/status
+    recommended_vest_policy: vest-web-research-sandbox
+    notes: Free public geocoding subject to strict Usage Policy (max 1 req/sec, custom User-Agent, no heavy bulk scraping).
+  - id: sec-edgar-api
+    name: U.S. SEC EDGAR Data API
+    category: data-and-weather
+    agent_access: official_allowed
+    auth: none
+    pricing: free
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://www.sec.gov/search-filings/edgar-application-programming-interfaces
+    healthcheck_url: https://www.sec.gov/search-filings/edgar-application-programming-interfaces
+    recommended_vest_policy: vest-web-research-sandbox
+    notes: Official public financial filings JSON API; requires declaring company/contact User-Agent and <=10 req/sec.

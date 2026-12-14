@@ -1,0 +1,74 @@
+# SPDX-License-Identifier: CC0-1.0
+entries:
+  - id: notion-api
+    name: Notion API & Official MCP
+    category: productivity-and-docs
+    agent_access: official_allowed
+    auth: oauth2
+    pricing: freemium
+    supports_mcp: true
+    supports_x402: false
+    docs_url: https://developers.notion.com/
+    healthcheck_url: https://developers.notion.com/
+    recommended_vest_policy: vest-support-ticket-ops
+    notes: Official Notion MCP server with page-scoped OAuth integration access.
+  - id: google-calendar-api
+    name: Google Calendar REST API
+    category: productivity-and-docs
+    agent_access: api_only
+    auth: oauth2
+    pricing: free
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://developers.google.com/workspace/calendar/api/guides/overview
+    healthcheck_url: https://developers.google.com/workspace/calendar/api/guides/overview
+    recommended_vest_policy: vest-support-ticket-ops
+    notes: Granular OAuth scopes (calendar.readonly vs calendar.events); require HITL before inviting external attendees.
+  - id: gmail-api
+    name: Gmail REST API
+    category: productivity-and-docs
+    agent_access: conditional
+    auth: oauth2
+    pricing: free
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://developers.google.com/workspace/gmail/api/guides
+    healthcheck_url: https://developers.google.com/workspace/gmail/api/guides
+    recommended_vest_policy: vest-support-ticket-ops
+    notes: Restricted OAuth verification required for public apps; enforce HITL before sending external emails.
+  - id: slack-api
+    name: Slack Web API
+    category: productivity-and-docs
+    agent_access: api_only
+    auth: oauth2
+    pricing: freemium
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://api.slack.com/web
+    healthcheck_url: https://api.slack.com/api/api.test
+    recommended_vest_policy: vest-support-ticket-ops
+    notes: Use least-privilege bot scopes and channel ID allowlists in an L7 proxy to prevent exfiltration.
+  - id: jira-cloud-api
+    name: Atlassian Jira Cloud OAuth 2.0 API
+    category: productivity-and-docs
+    agent_access: api_only
+    auth: oauth2
+    pricing: freemium
+    supports_mcp: true
+    supports_x402: false
+    docs_url: https://developer.atlassian.com/cloud/jira/platform/rest/v3/
+    healthcheck_url: https://developer.atlassian.com/cloud/jira/platform/rest/v3/
+    recommended_vest_policy: vest-support-ticket-ops
+    notes: Use granular OAuth 2.0 / Forge scopes; avoid unscoped personal API tokens.
+  - id: zendesk-oauth-api
+    name: Zendesk Granular OAuth 2.0 API
+    category: productivity-and-docs
+    agent_access: conditional
+    auth: oauth2
+    pricing: paid
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://developer.zendesk.com/api-reference/
+    healthcheck_url: https://developer.zendesk.com/api-reference/
+    recommended_vest_policy: vest-support-ticket-ops
+    notes: tickets:write bundles internal notes, public replies, and DELETE; must enforce public==false and HITL in L7 proxy.

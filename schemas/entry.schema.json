@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentapis.org/schemas/entry.v1.schema.json",
+  "title": "agentapis v1 Catalog Entry",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "category",
+    "agent_access",
+    "auth",
+    "pricing",
+    "supports_mcp",
+    "supports_x402",
+    "docs_url",
+    "recommended_vest_policy",
+    "notes"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "category": {
+      "enum": [
+        "search-and-web",
+        "developer-and-code",
+        "productivity-and-docs",
+        "payments-and-commerce",
+        "data-and-weather",
+        "blocked-with-alternatives"
+      ]
+    },
+    "agent_access": {
+      "enum": [
+        "official_allowed",
+        "api_only",
+        "conditional",
+        "blocked"
+      ]
+    },
+    "auth": {
+      "enum": [
+        "none",
+        "api_key",
+        "oauth2",
+        "agent_key",
+        "x402",
+        "not_applicable"
+      ]
+    },
+    "pricing": {
+      "enum": [
+        "free",
+        "freemium",
+        "paid",
+        "pay_per_call",
+        "not_applicable"
+      ]
+    },
+    "supports_mcp": {
+      "type": "boolean"
+    },
+    "supports_x402": {
+      "type": "boolean"
+    },
+    "docs_url": {
+      "type": "string",
+      "pattern": "^https://"
+    },
+    "healthcheck_url": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "recommended_vest_policy": {
+      "enum": [
+        "vest-github-code-pr",
+        "vest-data-sql-readonly",
+        "vest-support-ticket-ops",
+        "vest-finance-billing-readonly",
+        "vest-highrisk-legal-med-hitl",
+        "vest-infra-k8s-readonly-triage",
+        "vest-web-research-sandbox",
+        "none"
+      ]
+    },
+    "alternatives": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notes": {
+      "type": "string",
+      "minLength": 5
+    }
+  }
+}
