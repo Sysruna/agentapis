@@ -39,3 +39,141 @@ entries:
     recommended_vest_policy: none
     alternatives: [exa-search, tavily-search, perplexity-api]
     notes: Unauthenticated scraping is blocked by login walls and rate limits; use official paid X API tiers or agent search APIs.
+
+# --- v0.2.0-alpha additions: merged from the community collection pass ---
+  - id: naver-login-automation
+    name: Naver login automation (nid.naver.com)
+    category: blocked-with-alternatives
+    agent_access: blocked
+    auth: not_applicable
+    pricing: not_applicable
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://policy.naver.com/policy/service.html
+    healthcheck_url: null
+    recommended_vest_policy: none
+    alternatives:
+      - naver-openapi-search
+      - naver-blog-rss
+    notes: AI-driven sign-in was blocked in automation and in-app browsers as of December 2026. Account-bound services such as Band can only be joined by the person in the app itself.
+  - id: kakao-web-login-required
+    name: KakaoTalk and Daum web automation
+    category: blocked-with-alternatives
+    agent_access: blocked
+    auth: not_applicable
+    pricing: not_applicable
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://www.kakao.com/policy/terms
+    healthcheck_url: null
+    recommended_vest_policy: none
+    alternatives:
+      - kakao-local-api
+      - kakao-talk-message-api
+    notes: Login automation and message collection likely breach the terms. Use Kakao Local and the Developers API for public data, and the business Alimtalk channel for notifications.
+  - id: hometax-gov24-blocked
+    name: Hometax and Government24 automation (certificate login required)
+    category: blocked-with-alternatives
+    agent_access: blocked
+    auth: not_applicable
+    pricing: not_applicable
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://www.hometax.go.kr/
+    healthcheck_url: null
+    recommended_vest_policy: none
+    alternatives:
+      - odcloud-nts-business-status
+      - data-go-kr-api
+    notes: Simple authentication, public certificates, and security modules make unattended operation impossible. Use public data APIs for business status and statistics, and a human-driven browser for certificates and filings.
+  - id: korea-public-cert-portals
+    name: Korean public and health portals requiring PASS or certificate login
+    category: blocked-with-alternatives
+    agent_access: blocked
+    auth: not_applicable
+    pricing: not_applicable
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://www.nhis.or.kr/
+    healthcheck_url: null
+    recommended_vest_policy: vest-highrisk-legal-med-hitl
+    alternatives:
+      - data-go-kr-api
+      - e-gen-emergency-medical-api
+    notes: Personal treatment and payment portals such as NHIS and HIRA require PASS authentication and captchas. Public statistics and facility information are available through the public data APIs instead.
+  - id: fiverr-web-automation
+    name: Fiverr web automation and scraping
+    category: blocked-with-alternatives
+    agent_access: blocked
+    auth: not_applicable
+    pricing: not_applicable
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://www.fiverr.com/legal-portal/privacy/terms-of-service
+    healthcheck_url: null
+    recommended_vest_policy: none
+    alternatives:
+      - exa-search
+      - brave-search
+    notes: Data-centre IPs and automated browsers are strongly blocked, with CAPTCHA and account suspension risk. Do not scrape unattended, and use search indexes or the official affiliates programme.
+  - id: reddit-unauth-scraping
+    name: Reddit unauthenticated access (www and .json endpoints)
+    category: blocked-with-alternatives
+    agent_access: blocked
+    auth: not_applicable
+    pricing: not_applicable
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://www.reddit.com/dev/api/
+    healthcheck_url: null
+    recommended_vest_policy: none
+    alternatives:
+      - exa-search
+      - wayback-machine-api
+    notes: Since the 2023 API change, unauthenticated .json requests from data-centre IPs return 403 (verified 2026-12-15). OAuth app registration and rate-limit compliance are required, and older threads can be read from Wayback snapshots.
+  - id: instagram-web-scraping
+    name: Instagram public feed unauthenticated collection
+    category: blocked-with-alternatives
+    agent_access: blocked
+    auth: not_applicable
+    pricing: not_applicable
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://developers.facebook.com/docs/instagram-platform
+    healthcheck_url: null
+    recommended_vest_policy: none
+    alternatives:
+      - instagram-graph-api
+      - exa-search
+    notes: Meta's terms forbid automated collection and login walls plus rate limits block it. Public posts are reachable through the Graph API for business or creator accounts, or through search index results.
+  - id: tiktok-web-scraping
+    name: TikTok web unauthenticated scraping
+    category: blocked-with-alternatives
+    agent_access: blocked
+    auth: not_applicable
+    pricing: not_applicable
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://developers.tiktok.com/doc/overview
+    healthcheck_url: null
+    recommended_vest_policy: none
+    alternatives:
+      - exa-search
+      - brave-search
+    notes: Signature parameters and bot detection block unauthenticated collection, and the terms forbid it. Account and video metrics come from the Display API, bulk research needs approved Research API access.
+  - id: google-maps-web-scraping
+    name: Google Maps screen scraping for place data
+    category: blocked-with-alternatives
+    agent_access: blocked
+    auth: not_applicable
+    pricing: not_applicable
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://developers.google.com/maps/documentation/places/web-service/overview
+    healthcheck_url: null
+    recommended_vest_policy: none
+    alternatives:
+      - kakao-local-api
+      - naver-cloud-maps-geocode
+      - osm-nominatim
+    notes: Scraping the map UI breaches the Google Maps terms and hits CAPTCHA and IP blocks. Use the Places API, Kakao Local, or OSM Nominatim for places, hours, and coordinates.

@@ -5,8 +5,13 @@ on:
     - cron: "0 3 * * *"
   workflow_dispatch:
 
+permissions:
+  contents: read
+  issues: write
+
 jobs:
   healthcheck:
+    name: Probe catalog endpoints, summarise, and report changes
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -15,10 +20,67 @@ jobs:
           python-version: "3.11"
       - name: Install PyYAML
         run: pip install PyYAML
+
       - name: Run live healthcheck probes
         run: python3 -m agentapis.cli healthcheck > healthcheck-report.json
+
+      - name: Fetch the tracking issue state
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue list --label healthcheck-state --state open --limit 1 --json number,body > .healthcheck-issue.json \
+            || echo '[]' > .healthcheck-issue.json
+
+      - name: Summarise results and detect status changes
+        id: report
+        run: |
+          python3 -m agentapis.healthreport \
+            --report healthcheck-report.json \
+            --issue-json .healthcheck-issue.json \
+            --summary "$GITHUB_STEP_SUMMARY" \
+            --comment-out healthcheck-comment.md \
+            --body-out healthcheck-body.md \
+            --github-output "$GITHUB_OUTPUT"
+
       - name: Upload healthcheck report artifact
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: healthcheck-report
-          path: healthcheck-report.json
+          path: |
+            healthcheck-report.json
+            healthcheck-comment.md
+            healthcheck-body.md
+          if-no-files-found: warn
+
+      - name: Create or update the tracking issue
+        if: steps.report.outputs.changed == '1' || steps.report.outputs.baseline == '1'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh label create healthcheck-state \
+            --description "Automated daily endpoint healthcheck state" \
+            --color 0E8A16 2>/dev/null || true
+          gh label create healthcheck-regression \
+            --description "Endpoint blocked or unreachable, detected by the daily healthcheck" \
+            --color B60205 2>/dev/null || true
+          NUM="${{ steps.report.outputs.issue_number }}"
+          if [ -z "$NUM" ]; then
+            gh issue create \
+              --title "[healthcheck] endpoint status baseline and changes" \
+              --label healthcheck-state \
+              --body-file healthcheck-body.md
+          else
+            if [ "${{ steps.report.outputs.regressions }}" != "0" ]; then
+              gh issue comment "$NUM" --body-file healthcheck-comment.md
+              gh issue edit "$NUM" --add-label healthcheck-regression
+            else
+              gh issue edit "$NUM" --body-file healthcheck-body.md
+            fi
+          fi
+
+      - name: Fail the job when an endpoint regressed
+        if: steps.report.outputs.regressions != '0'
+        run: |
+          echo "::error::healthcheck detected a blocked or unreachable endpoint. See the job summary and the tracking issue."
+          exit 1

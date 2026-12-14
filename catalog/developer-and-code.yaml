@@ -72,3 +72,209 @@ entries:
     healthcheck_url: https://vercel.com/docs/rest-api
     recommended_vest_policy: vest-infra-k8s-readonly-triage
     notes: Official REST API and MCP tooling for deployment inspection and log diagnostics.
+
+# --- v0.2.0-alpha additions: merged from the community collection pass ---
+  - id: supabase-api-mcp
+    name: Supabase REST and Management API with MCP
+    category: developer-and-code
+    agent_access: official_allowed
+    auth: api_key
+    pricing: freemium
+    supports_mcp: true
+    supports_x402: false
+    docs_url: https://supabase.com/docs/guides/getting-started/mcp
+    healthcheck_url: null
+    recommended_vest_policy: vest-data-sql-readonly
+    notes: PostgREST plus an official MCP server. Free plan allows two projects, and row level security policies must be separated per agent.
+  - id: cloudflare-bindings-mcp
+    name: Cloudflare Workers, D1 and KV API with MCP
+    category: developer-and-code
+    agent_access: official_allowed
+    auth: api_key
+    pricing: freemium
+    supports_mcp: true
+    supports_x402: false
+    docs_url: https://developers.cloudflare.com/agents/model-context-protocol/
+    healthcheck_url: null
+    recommended_vest_policy: vest-infra-k8s-readonly-triage
+    notes: Several official MCP servers. For deployments, issue a short-lived least-privilege token and discard it immediately after use.
+  - id: digitalocean-api-mcp
+    name: DigitalOcean API and Hosted MCP
+    category: developer-and-code
+    agent_access: official_allowed
+    auth: api_key
+    pricing: freemium
+    supports_mcp: true
+    supports_x402: false
+    docs_url: https://docs.digitalocean.com/reference/mcp/
+    healthcheck_url: null
+    recommended_vest_policy: vest-infra-k8s-readonly-triage
+    notes: Droplets, App Platform, Kubernetes, and Spaces REST API plus a hosted remote MCP endpoint that requires authentication, so start from a read-only token.
+  - id: hetzner-cloud-api
+    name: Hetzner Cloud API
+    category: developer-and-code
+    agent_access: official_allowed
+    auth: api_key
+    pricing: paid
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://docs.hetzner.cloud/
+    healthcheck_url: null
+    recommended_vest_policy: vest-infra-k8s-readonly-triage
+    notes: Servers, volumes, firewalls, load balancers, and networks. Give the project token read permission only and grant write after approval.
+  - id: tailscale-api
+    name: Tailscale API (devices, ACL, DNS)
+    category: developer-and-code
+    agent_access: official_allowed
+    auth: api_key
+    pricing: freemium
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://tailscale.com/api
+    healthcheck_url: https://api.tailscale.com/api/v2
+    recommended_vest_policy: vest-infra-k8s-readonly-triage
+    notes: WireGuard mesh device list, node keys, ACLs, and MagicDNS. Useful for checking remote device state, and ACL tags narrow what an agent can reach.
+  - id: flyio-machines-api
+    name: Fly.io Machines API
+    category: developer-and-code
+    agent_access: official_allowed
+    auth: api_key
+    pricing: paid
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://fly.io/docs/machines/api/
+    healthcheck_url: null
+    recommended_vest_policy: vest-infra-k8s-readonly-triage
+    notes: Create, start, stop, and read logs for microVMs. App-scoped deploy tokens limit the blast radius for always-on service automation.
+  - id: npm-registry-api
+    name: npm Registry API
+    category: developer-and-code
+    agent_access: official_allowed
+    auth: none
+    pricing: free
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md
+    healthcheck_url: https://registry.npmjs.org/react/latest
+    recommended_vest_policy: vest-github-code-pr
+    notes: Package metadata, versions, and dependencies need no authentication and are free. Publishing needs a token, so agents should stay read-only.
+  - id: pypi-json-api
+    name: PyPI JSON API
+    category: developer-and-code
+    agent_access: official_allowed
+    auth: none
+    pricing: free
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://docs.pypi.org/api/json/
+    healthcheck_url: https://pypi.org/pypi/requests/json
+    recommended_vest_policy: vest-github-code-pr
+    notes: Package metadata, release files, and requires_dist resolution without authentication. Only sustained high-frequency polling is discouraged.
+  - id: osv-dev-api
+    name: OSV.dev Vulnerability API
+    category: developer-and-code
+    agent_access: official_allowed
+    auth: none
+    pricing: free
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://google.github.io/osv.dev/api/
+    healthcheck_url: https://api.osv.dev/v1/vulns/OSV-2020-111
+    recommended_vest_policy: vest-github-code-pr
+    notes: Open source vulnerability lookups, single or batched, with no authentication. Drops directly into dependency security automation.
+  - id: deps-dev-api
+    name: deps.dev API (Google Open Source Insights)
+    category: developer-and-code
+    agent_access: official_allowed
+    auth: none
+    pricing: free
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://docs.deps.dev/api/v3/
+    healthcheck_url: https://api.deps.dev/v3/systems/npm/packages/react
+    recommended_vest_policy: vest-github-code-pr
+    notes: Dependency graphs, version resolution, licences, and security scores without authentication. Useful for supply-chain and licence review.
+  - id: mcp-official-registry
+    name: MCP Official Registry API
+    category: developer-and-code
+    agent_access: official_allowed
+    auth: none
+    pricing: free
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://registry.modelcontextprotocol.io/
+    healthcheck_url: https://registry.modelcontextprotocol.io/v0/servers?limit=1
+    recommended_vest_policy: vest-github-code-pr
+    notes: Registry of MCP servers with names, descriptions, versions, and remote endpoints. Build an agent tool list from it without authentication.
+  - id: huggingface-hub-api-mcp
+    name: Hugging Face Hub API and MCP
+    category: developer-and-code
+    agent_access: official_allowed
+    auth: api_key
+    pricing: freemium
+    supports_mcp: true
+    supports_x402: false
+    docs_url: https://huggingface.co/docs/hub/api
+    healthcheck_url: https://huggingface.co/api/models?limit=1
+    recommended_vest_policy: vest-data-sql-readonly
+    notes: Model, dataset, and Space search and metadata read without a token, while upload and inference need one. A public MCP endpoint is provided.
+  - id: context7-mcp
+    name: Context7 MCP (Upstash)
+    category: developer-and-code
+    agent_access: official_allowed
+    auth: none
+    pricing: freemium
+    supports_mcp: true
+    supports_x402: false
+    docs_url: https://github.com/upstash/context7
+    healthcheck_url: null
+    recommended_vest_policy: vest-github-code-pr
+    notes: Injects current library documentation and code examples through MCP. POST only, so a GET returns 405. Works without a key, an API key is advised above low volume.
+  - id: deepwiki-mcp
+    name: DeepWiki MCP
+    category: developer-and-code
+    agent_access: official_allowed
+    auth: none
+    pricing: free
+    supports_mcp: true
+    supports_x402: false
+    docs_url: https://docs.devin.ai/work-with-devin/deepwiki-mcp
+    healthcheck_url: null
+    recommended_vest_policy: vest-github-code-pr
+    notes: Queries public GitHub repository structure and docs through an unauthenticated MCP endpoint that answers POST only. Private repositories are not supported.
+  - id: apache-guacamole-api
+    name: Apache Guacamole REST API and WebSocket Tunnel
+    category: developer-and-code
+    agent_access: official_allowed
+    auth: api_key
+    pricing: free
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://guacamole.apache.org/doc/gug/guacamole-architecture.html
+    healthcheck_url: https://guacamole.apache.org/doc/gug/
+    recommended_vest_policy: vest-highrisk-legal-med-hitl
+    notes: Self-hosted remote desktop access to SSH, RDP, and VNC through a REST token plus the guacamole websocket protocol. Images must be composited and input is keysyms, and shared instances need per-connection locking.
+  - id: playwright-mcp
+    name: Playwright MCP (Microsoft)
+    category: developer-and-code
+    agent_access: official_allowed
+    auth: none
+    pricing: free
+    supports_mcp: true
+    supports_x402: false
+    docs_url: https://github.com/microsoft/playwright-mcp
+    healthcheck_url: https://github.com/microsoft/playwright-mcp
+    recommended_vest_policy: vest-web-research-sandbox
+    notes: Local stdio MCP server that drives a browser through the accessibility tree, which is steadier than scraping screenshots. There is no remote URL, so a hosted agent must spawn the process itself.
+  - id: telegram-bot-api
+    name: Telegram Bot API
+    category: developer-and-code
+    agent_access: official_allowed
+    auth: api_key
+    pricing: free
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://core.telegram.org/bots/api
+    healthcheck_url: https://api.telegram.org
+    recommended_vest_policy: vest-support-ticket-ops
+    notes: One bot token covers sendMessage, getUpdates, and the rest at no cost. Practical channel for personal alerts and watch results.

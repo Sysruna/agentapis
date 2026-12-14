@@ -1,0 +1,62 @@
+name: New API or MCP proposal
+description: Propose a public API, MCP server, or x402 service for the catalog
+title: "[catalog] "
+labels: ["catalog-proposal"]
+body:
+  - type: input
+    id: service
+    attributes:
+      label: Service name and documentation URL
+      placeholder: "Example API — https://docs.example.com/"
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - search-and-web
+        - developer-and-code
+        - data-and-weather
+        - productivity-and-docs
+        - payments-and-commerce
+        - korea-local
+        - blocked-with-alternatives
+    validations:
+      required: true
+  - type: dropdown
+    id: access
+    attributes:
+      label: Agent access
+      options:
+        - official_allowed
+        - api_only
+        - conditional
+        - blocked
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Link to the policy section that permits or blocks agent access, and say how you verified it (date, request, response code).
+      placeholder: "Policy section ..., verified 2026-12-15 with an unauthenticated GET returning 200."
+    validations:
+      required: true
+  - type: input
+    id: mcp
+    attributes:
+      label: Official MCP endpoint (if any)
+      placeholder: "https://mcp.example.com/mcp"
+  - type: input
+    id: healthcheck
+    attributes:
+      label: Unauthenticated healthcheck URL (if any)
+      description: Only if it answers an unauthenticated GET with 2xx/3xx.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: I have not included any token, private host, internal address, or personal data in this issue.
+          required: true

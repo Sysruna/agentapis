@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "agentapis"
-version = "0.1.0a1"
+version = "0.2.0a1"
 description = "The open, machine-readable registry of APIs, MCP servers, and x402 services allowed (or blocked) for AI agents."
 readme = "README.md"
 license = { text = "Apache-2.0" }

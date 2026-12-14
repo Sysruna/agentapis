@@ -11,6 +11,7 @@ import yaml
 VALID_CATEGORIES = {
     "search-and-web", "developer-and-code", "productivity-and-docs",
     "payments-and-commerce", "data-and-weather", "blocked-with-alternatives",
+    "korea-local",
 }
 VALID_ACCESS = {"official_allowed", "api_only", "conditional", "blocked"}
 VALID_AUTH = {"none", "api_key", "oauth2", "agent_key", "x402", "not_applicable"}

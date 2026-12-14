@@ -84,3 +84,41 @@ entries:
     healthcheck_url: https://export.arxiv.org/api/query?search_query=all:agent&max_results=1
     recommended_vest_policy: vest-web-research-sandbox
     notes: Open Atom/XML search API for preprints; throttle to <=1 request per 3 seconds.
+
+# --- v0.2.0-alpha additions: merged from the community collection pass ---
+  - id: jina-reader
+    name: Jina Reader (r.jina.ai)
+    category: search-and-web
+    agent_access: official_allowed
+    auth: api_key
+    pricing: freemium
+    supports_mcp: true
+    supports_x402: false
+    docs_url: https://jina.ai/reader/
+    healthcheck_url: https://r.jina.ai/https://example.com
+    recommended_vest_policy: vest-web-research-sandbox
+    notes: Prefix a URL to get the page as LLM-ready Markdown. Keyless use is rate limited and a free key raises it. It is for cleaning public pages, not for bypassing a blocked site.
+  - id: wayback-machine-api
+    name: Internet Archive Wayback Machine API
+    category: search-and-web
+    agent_access: official_allowed
+    auth: none
+    pricing: free
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://archive.org/help/wayback_api.php
+    healthcheck_url: https://archive.org/wayback/available?url=example.com
+    recommended_vest_policy: vest-web-research-sandbox
+    notes: Snapshot availability and CDX index queries for pages that changed or vanished, all without authentication. Reaches content on sites that block live scraping.
+  - id: hackernews-firebase-api
+    name: Hacker News API (Firebase)
+    category: search-and-web
+    agent_access: official_allowed
+    auth: none
+    pricing: free
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://github.com/HackerNews/API
+    healthcheck_url: https://hacker-news.firebaseio.com/v0/topstories.json
+    recommended_vest_policy: vest-web-research-sandbox
+    notes: Stories, comments, and rankings in read-only form without authentication. Pair with the Algolia HN search API when full-text search is needed.

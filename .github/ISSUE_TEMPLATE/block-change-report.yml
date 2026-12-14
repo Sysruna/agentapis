@@ -1,0 +1,50 @@
+name: Block, outage, or policy change report
+description: Report an entry that started blocking agents, went down, or changed its terms
+title: "[status change] "
+labels: ["status-change"]
+body:
+  - type: input
+    id: entry
+    attributes:
+      label: Entry id or service URL
+      placeholder: "example-api — https://api.example.com/"
+    validations:
+      required: true
+  - type: dropdown
+    id: change
+    attributes:
+      label: What changed
+      options:
+        - healthy to blocked (403, 429, CAPTCHA, WAF)
+        - healthy to unreachable (timeout, DNS, 5xx)
+        - healthy to payment required (402, x402)
+        - terms or quota changed
+        - recovered
+    validations:
+      required: true
+  - type: input
+    id: observed
+    attributes:
+      label: When and from where did you observe it
+      placeholder: "2026-12-15 03:00 UTC, GitHub Actions runner, unauthenticated GET"
+    validations:
+      required: true
+  - type: textarea
+    id: response
+    attributes:
+      label: Response evidence
+      description: Status code, headers, or a short body excerpt. Redact any credential or personal data.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Suggested alternative
+      description: If the service is now blocked, which catalog entry should replace it?
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: I have redacted all credentials, private hosts, and personal data from the evidence above.
+          required: true

@@ -48,3 +48,83 @@ entries:
     healthcheck_url: https://shopify.dev/docs/api/storefront
     recommended_vest_policy: vest-web-research-sandbox
     notes: Official read-only product discovery and cart creation API; human confirms final checkout.
+
+# --- v0.2.0-alpha additions: merged from the community collection pass ---
+  - id: toss-payments-api
+    name: Toss Payments API
+    category: payments-and-commerce
+    agent_access: api_only
+    auth: api_key
+    pricing: paid
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://docs.tosspayments.com/reference
+    healthcheck_url: null
+    recommended_vest_policy: vest-finance-billing-readonly
+    notes: Korean payment approval, cancellation, and settlement. Confirming a payment or issuing a refund is a human-approved action, never automated unattended.
+  - id: portone-v2-api
+    name: PortOne V2 Payment API
+    category: payments-and-commerce
+    agent_access: conditional
+    auth: api_key
+    pricing: freemium
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://developers.portone.io/docs/ko/api
+    healthcheck_url: null
+    recommended_vest_policy: vest-finance-billing-readonly
+    alternatives:
+      - stripe-agent-api
+      - toss-payments-api
+    notes: Unified Korean PG lookups, cancellations, and billing-key management. The server API secret means an agent should verify and read only, while payment and cancellation stay with a human.
+  - id: upbit-public-api
+    name: Upbit Public Market API
+    category: payments-and-commerce
+    agent_access: official_allowed
+    auth: none
+    pricing: free
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://global-docs.upbit.com/docs
+    healthcheck_url: https://api.upbit.com/v1/market/all
+    recommended_vest_policy: vest-finance-billing-readonly
+    notes: Markets, tickers, order books, and trades need no authentication. Orders and balances need a key plus a JWT signature, so agents should stay read-only.
+  - id: openbanking-api
+    name: KFTC Open Banking API
+    category: payments-and-commerce
+    agent_access: conditional
+    auth: oauth2
+    pricing: free
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://developers.kftc.or.kr/dev
+    healthcheck_url: https://openapi.openbanking.or.kr/
+    recommended_vest_policy: vest-finance-billing-readonly
+    notes: Account inquiry and transfer, but institution registration and user consent are mandatory, so a personal agent cannot use it alone. Transfers always run through a human-approved path.
+  - id: coupang-marketplace-api
+    name: Coupang Marketplace and Partners OpenAPI
+    category: payments-and-commerce
+    agent_access: conditional
+    auth: api_key
+    pricing: not_applicable
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://developers.coupangcorp.com/
+    healthcheck_url: null
+    recommended_vest_policy: vest-support-ticket-ops
+    alternatives:
+      - naver-openapi-search
+      - shopify-storefront-api
+    notes: The only official route for Coupang orders, products, and logistics, using HMAC-signed requests from a seller or partners account. The customer web is strongly bot-protected, so scraping and login automation are not an alternative.
+  - id: coinbase-cdp-x402-facilitator
+    name: Coinbase CDP x402 Facilitator and Discovery
+    category: payments-and-commerce
+    agent_access: official_allowed
+    auth: api_key
+    pricing: not_applicable
+    supports_mcp: false
+    supports_x402: true
+    docs_url: https://docs.cdp.coinbase.com/x402/seller/facilitator
+    healthcheck_url: https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources?limit=1
+    recommended_vest_policy: vest-highrisk-legal-med-hitl
+    notes: Facilitator for verifying and settling x402 payments plus a public discovery endpoint. Discovery reads without a key, settlement needs CDP credentials, and anything that moves money is human-approved.

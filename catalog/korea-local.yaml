@@ -1,0 +1,248 @@
+# SPDX-License-Identifier: CC0-1.0
+entries:
+  - id: data-go-kr-api
+    name: Korea Public Data Portal (data.go.kr) OpenAPI
+    category: korea-local
+    agent_access: api_only
+    auth: api_key
+    pricing: freemium
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://www.data.go.kr/
+    healthcheck_url: https://www.data.go.kr/
+    recommended_vest_policy: vest-data-sql-readonly
+    notes: Gateway for Korean public APIs (KMA forecasts, AirKorea air quality, emergency medical facilities, real-estate trade records, holidays). Each service needs its own utilisation request and daily quota, usually 1,000 to 10,000 calls.
+  - id: kakao-local-api
+    name: Kakao Local REST API (address, keyword, category search)
+    category: korea-local
+    agent_access: api_only
+    auth: api_key
+    pricing: freemium
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://developers.kakao.com/docs/latest/ko/local/dev-guide
+    healthcheck_url: null
+    recommended_vest_policy: vest-web-research-sandbox
+    notes: Best accuracy for Korean addresses, coordinates, and store search. REST key (KakaoAK) header, per-app daily quota. Server-side calls only, browser fetch is blocked by CORS.
+  - id: naver-openapi-search
+    name: Naver Open API (search, shopping, DataLab)
+    category: korea-local
+    agent_access: api_only
+    auth: api_key
+    pricing: freemium
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://developers.naver.com/docs/serviceapi/search/blog/blog.md
+    healthcheck_url: null
+    recommended_vest_policy: vest-web-research-sandbox
+    notes: Korean blog, news, shopping, local, and DataLab endpoints under openapi.naver.com/v1. Client-ID and Client-Secret headers, daily quota (about 25,000 calls on the personal tier). Prices are search snapshots, not live checkout amounts.
+  - id: naver-blog-rss
+    name: Naver Blog public RSS feed
+    category: korea-local
+    agent_access: official_allowed
+    auth: none
+    pricing: free
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://policy.naver.com/policy/service.html
+    healthcheck_url: https://rss.blog.naver.com/rss.xml
+    recommended_vest_policy: vest-web-research-sandbox
+    notes: Public per-blog feed at rss.blog.naver.com/{blogId}.xml. Reliable for recent post titles, links, and dates when monitoring announcements. Excerpts only, so follow the link for the full body.
+  - id: korea-tourism-tourapi
+    name: Korea Tourism Organization TourAPI (KorService2)
+    category: korea-local
+    agent_access: api_only
+    auth: api_key
+    pricing: free
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://www.data.go.kr/data/15101578/openapi.do
+    healthcheck_url: null
+    recommended_vest_policy: vest-web-research-sandbox
+    notes: National tourism data (attractions, stays, festivals, food, courses) via areaBasedList2, searchKeyword2, and locationBasedList2. KorService2 replaces KorService1, needs a serviceKey after approval, and returns JSON with _type=json.
+  - id: korea-law-openapi
+    name: Korean Law Information OpenAPI (law.go.kr DRF)
+    category: korea-local
+    agent_access: api_only
+    auth: api_key
+    pricing: free
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://open.law.go.kr/LSO/openApi/guideResult.do
+    healthcheck_url: https://open.law.go.kr/LSO/openApi/guideResult.do
+    recommended_vest_policy: vest-highrisk-legal-med-hitl
+    notes: Statutes, administrative rules, and precedents in original text. Authenticated by an OC value (email id) in the query string, target selects the corpus. Served over HTTPS at www.law.go.kr/DRF, verified 2026-12-15.
+  - id: korea-juso-address-api
+    name: Korean Road-Name Address API (juso.go.kr addrLink)
+    category: korea-local
+    agent_access: api_only
+    auth: api_key
+    pricing: free
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://business.juso.go.kr/addrlink/openApi/apiExprnGuide.do
+    healthcheck_url: https://business.juso.go.kr/addrlink/addrLinkApi.do
+    recommended_vest_policy: vest-data-sql-readonly
+    alternatives:
+      - kakao-local-api
+    notes: Canonical Korean road-name and lot-number address normalisation with coordinate output. confmKey must come from the search API approval, the popup API key fails with e0001.
+  - id: kobis-movie-api
+    name: KOBIS Movie Open API (Korean Film Council)
+    category: korea-local
+    agent_access: api_only
+    auth: api_key
+    pricing: free
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://www.kobis.or.kr/kobisopenapi/homepg/apiservice/searchServiceInfo.do
+    healthcheck_url: https://www.kobis.or.kr/kobisopenapi/webservice/rest/boxoffice/searchDailyBoxOfficeList.json
+    recommended_vest_policy: vest-web-research-sandbox
+    notes: Daily and weekly box office plus movie and film-person metadata. Key goes in the key query parameter, JSON responses supported.
+  - id: e-gen-emergency-medical-api
+    name: National Emergency Medical Center (E-Gen) Hospital and Pharmacy Hours API
+    category: korea-local
+    agent_access: api_only
+    auth: api_key
+    pricing: free
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://www.data.go.kr/data/15000563/openapi.do
+    healthcheck_url: null
+    recommended_vest_policy: vest-web-research-sandbox
+    notes: Weekend and holiday opening hours for hospitals, paediatric clinics, and pharmacies. Portal map data can disagree, so cross-check before sending someone.
+  - id: sweettracker-delivery-api
+    name: SweetTracker Delivery Tracking API
+    category: korea-local
+    agent_access: api_only
+    auth: api_key
+    pricing: freemium
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://tracking.sweettracker.co.kr/
+    healthcheck_url: null
+    recommended_vest_policy: vest-support-ticket-ops
+    notes: Real-time tracking for major Korean carriers (CJ, Hanjin, Lotte, Korea Post) by invoice number. Free tier has a call limit and silently moves to paid tier when exceeded.
+  - id: seoul-open-data-api
+    name: Seoul Open Data Plaza OpenAPI
+    category: korea-local
+    agent_access: api_only
+    auth: api_key
+    pricing: free
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://data.seoul.go.kr/dataList/OA-15566/S1.do
+    healthcheck_url: https://data.seoul.go.kr/
+    recommended_vest_policy: vest-data-sql-readonly
+    notes: Bike share availability, cultural events, population, air quality, and more. The key sits in the URL path, so never share a request URL in logs. The API host openapi.seoul.go.kr serves plain HTTP on port 8088 and its HTTPS availability could not be verified on 2026-12-15.
+  - id: aladin-openapi
+    name: Aladin Book Search OpenAPI
+    category: korea-local
+    agent_access: official_allowed
+    auth: api_key
+    pricing: freemium
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://blog.aladin.co.kr/openapi
+    healthcheck_url: https://www.aladin.co.kr/ttb/api/ItemSearch.aspx
+    recommended_vest_policy: vest-web-research-sandbox
+    notes: Korean book search with price, stock status, and cover image, authenticated by a ttbkey query parameter. Useful as the product source for book purchase requests. XML or JSON output.
+  - id: naver-cloud-maps-geocode
+    name: Naver Cloud Platform Maps Geocoding
+    category: korea-local
+    agent_access: api_only
+    auth: api_key
+    pricing: freemium
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://api.ncloud-docs.com/docs/ai-naver-mapsgeocoding
+    healthcheck_url: null
+    recommended_vest_policy: vest-web-research-sandbox
+    alternatives:
+      - kakao-local-api
+    notes: Address to coordinate conversion requiring both the API key id and API key headers. A missing Geocoding scope in the console surfaces as 429, so check permissions first. Run it beside Kakao Local for coverage.
+  - id: odcloud-nts-business-status
+    name: National Tax Service Business Registration Status API (odcloud)
+    category: korea-local
+    agent_access: api_only
+    auth: api_key
+    pricing: free
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://www.data.go.kr/data/15081808/openapi.do
+    healthcheck_url: null
+    recommended_vest_policy: vest-data-sql-readonly
+    alternatives:
+      - hometax-gov24-blocked
+    notes: Batch POST lookup of business number validity and active or closed status. This is the read-only path to business status without a Hometax login.
+  - id: library-info-naru
+    name: Library Information Naru (data4library) OpenAPI
+    category: korea-local
+    agent_access: official_allowed
+    auth: api_key
+    pricing: free
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://www.data4library.kr/apiGuidePage
+    healthcheck_url: https://data4library.kr/api/loanItemSrch
+    recommended_vest_policy: vest-web-research-sandbox
+    notes: ISBN based bibliography, per-library holdings and loan availability, and popular loans. First source for questions like which library holds this book. Requires a key issued on the site, XML or JSON.
+  - id: dart-fss-openapi
+    name: DART Financial Supervisory Service Disclosure OpenAPI
+    category: korea-local
+    agent_access: api_only
+    auth: api_key
+    pricing: free
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://opendart.fss.or.kr/guide/main.do
+    healthcheck_url: https://opendart.fss.or.kr/api/
+    recommended_vest_policy: vest-finance-billing-readonly
+    notes: Listed-company disclosures, financial statements, largest shareholders, and stake filings. Free key after application, corp_code mapping must be fetched first, and there is a daily call limit.
+  - id: kosis-openapi
+    name: KOSIS National Statistical Portal OpenAPI
+    category: korea-local
+    agent_access: api_only
+    auth: api_key
+    pricing: free
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://kosis.kr/openapi/
+    healthcheck_url: https://kosis.kr/openapi/
+    recommended_vest_policy: vest-data-sql-readonly
+    notes: Official Korean statistics time series (population, employment, prices, households). Resolve the table id and item or classification codes first, then query within the daily limit.
+  - id: bok-ecos-openapi
+    name: Bank of Korea ECOS Economic Statistics OpenAPI
+    category: korea-local
+    agent_access: api_only
+    auth: api_key
+    pricing: free
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://ecos.bok.or.kr/api/
+    healthcheck_url: https://ecos.bok.or.kr/api/
+    recommended_vest_policy: vest-finance-billing-readonly
+    notes: Base rate, FX, balance of payments, and money supply series. The statistics table code, cycle, and period go into the path, and a key must be issued.
+  - id: molit-apt-trade-api
+    name: MOLIT Apartment Trade Price API (RTMSDataSvcAptTrade)
+    category: korea-local
+    agent_access: api_only
+    auth: api_key
+    pricing: free
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://www.data.go.kr/data/15126469/openapi.do
+    healthcheck_url: null
+    recommended_vest_policy: vest-data-sql-readonly
+    notes: Actual apartment sale prices by 5-digit legal district code and contract month. XML responses in ten-thousand KRW strings, cancelled trades are mixed in so check cdealType. Rent and officetel are separate operations.
+  - id: kakao-mobility-directions
+    name: Kakao Mobility Directions API
+    category: korea-local
+    agent_access: api_only
+    auth: api_key
+    pricing: freemium
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://developers.kakaomobility.com/docs/navi-api/directions/
+    healthcheck_url: null
+    recommended_vest_policy: vest-web-research-sandbox
+    notes: Car routing with duration, tolls, and taxi fare estimate. A separate product from Kakao Local with its own quota. Unauthenticated calls return 401, so a REST key is mandatory.

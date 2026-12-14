@@ -14,7 +14,7 @@ DEFAULT_UA = "agentapis-healthcheck/0.1 (+https://github.com/wgd85/agentapis)"
 class ProbeResult:
     entry_id: str
     url: str | None
-    status: str  # healthy | payment_required_x402 | blocked_or_forbidden | unreachable | skipped
+    status: str  # healthy | payment_required_x402 | auth_required | blocked_or_forbidden | unreachable | skipped
     http_code: int | None
     detail: str
 
@@ -42,6 +42,10 @@ def check_entry(entry: dict[str, Any], opener: Callable[..., Any] | None = None)
         return ProbeResult(entry["id"], url, "healthy", code, detail)
     if code == 402:
         return ProbeResult(entry["id"], url, "payment_required_x402", code, detail)
-    if code in (401, 403, 429):
+    if code == 401:
+        # Authentication required is the declared contract for api_key/oauth2 entries,
+        # not a block, so it must not be reported as one.
+        return ProbeResult(entry["id"], url, "auth_required", code, detail)
+    if code in (403, 429):
         return ProbeResult(entry["id"], url, "blocked_or_forbidden", code, detail)
     return ProbeResult(entry["id"], url, "unreachable", code, detail)

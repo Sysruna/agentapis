@@ -38,6 +38,12 @@ class TestHealthcheck(unittest.TestCase):
         r_403 = check_entry({"id": "blk", "healthcheck_url": "https://example.com"}, opener=err_403)
         self.assertEqual(r_403.status, "blocked_or_forbidden")
 
+        def err_401(req, timeout=8):
+            raise urllib.error.HTTPError(req.full_url, 401, "Unauthorized", {}, io.BytesIO(b""))
+
+        r_401 = check_entry({"id": "auth", "healthcheck_url": "https://example.com"}, opener=err_401)
+        self.assertEqual(r_401.status, "auth_required")
+
 
 if __name__ == "__main__":
     unittest.main()

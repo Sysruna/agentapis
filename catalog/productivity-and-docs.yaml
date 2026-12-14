@@ -72,3 +72,65 @@ entries:
     healthcheck_url: https://developer.zendesk.com/api-reference/
     recommended_vest_policy: vest-support-ticket-ops
     notes: tickets:write bundles internal notes, public replies, and DELETE; must enforce public==false and HITL in L7 proxy.
+
+# --- v0.2.0-alpha additions: merged from the community collection pass ---
+  - id: kakao-talk-message-api
+    name: KakaoTalk Message API (send to me)
+    category: productivity-and-docs
+    agent_access: api_only
+    auth: oauth2
+    pricing: free
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://developers.kakao.com/docs/latest/ko/kakaotalk-message/rest-api
+    healthcheck_url: null
+    recommended_vest_policy: vest-support-ticket-ops
+    notes: Sends an alert to the user's own chat with a Kakao login token, a practical personal notification channel. Sending to friends needs a business account, review, and approved templates, so personal apps effectively cannot.
+  - id: instagram-graph-api
+    name: Instagram Graph API (Meta)
+    category: productivity-and-docs
+    agent_access: conditional
+    auth: oauth2
+    pricing: free
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://developers.facebook.com/docs/instagram-platform
+    healthcheck_url: null
+    recommended_vest_policy: vest-web-research-sandbox
+    notes: Other accounts' public posts (800+ observed) but rate limits are strict, so stop immediately on 429. Stories and highlights often have no caption. Personal accounts need a business or creator conversion plus app review.
+  - id: threads-api
+    name: Threads API (Meta)
+    category: productivity-and-docs
+    agent_access: conditional
+    auth: oauth2
+    pricing: free
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://developers.facebook.com/docs/threads
+    healthcheck_url: null
+    recommended_vest_policy: vest-web-research-sandbox
+    notes: Reads and publishes the account's own posts, replies, and media. The profile post_count differs from API-visible posts (reposts and quotes excluded), so deduplicate and state the limit. Frequent polling risks a block.
+  - id: deepl-api
+    name: DeepL Translation API (Free)
+    category: productivity-and-docs
+    agent_access: official_allowed
+    auth: api_key
+    pricing: freemium
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://developers.deepl.com/docs
+    healthcheck_url: null
+    recommended_vest_policy: vest-web-research-sandbox
+    notes: DeepL-Auth-Key header, 500,000 characters per month on the free tier. Strong Korean to European language quality for document pipelines.
+  - id: naver-mail-imap
+    name: Naver Mail IMAP
+    category: productivity-and-docs
+    agent_access: conditional
+    auth: api_key
+    pricing: free
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://help.naver.com/service/5640/contents/8238
+    healthcheck_url: null
+    recommended_vest_policy: vest-support-ticket-ops
+    notes: Requires enabling IMAP and an app password, the account password is rejected. Read and organise is possible, sending stays behind user approval.

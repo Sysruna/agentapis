@@ -19,9 +19,13 @@ jobs:
         run: |
           python3 -m agentapis.cli validate
           python3 -m unittest tests/test_catalog_validation.py -v
+          python3 -m agentapis.leakcheck catalog dist
       - name: Gate 2 — Compile dist/catalog.json & Query Filters
         run: |
           python3 -m agentapis.cli build
           python3 -m unittest tests/test_builder_and_query.py -v
-      - name: Gate 3 — Healthcheck Classifier Unit Tests
-        run: python3 -m unittest tests/test_healthcheck.py -v
+      - name: Gate 3 — Healthcheck Classifier, Change Report & Leak Check Unit Tests
+        run: |
+          python3 -m unittest tests/test_healthcheck.py -v
+          python3 -m unittest tests/test_healthreport.py -v
+          python3 -m unittest tests/test_leakcheck.py -v
