@@ -5,8 +5,9 @@
 Think of `agentapis` as **`public-apis` for the AI Agent era**. Instead of guessing which services welcome AI agents and which ones hit you with Cloudflare blocks, CAPTCHAs, or ToS bans, `agentapis` provides a community-maintained, schema-validated, daily health-checked catalog that both humans and AI agents can query in one line.
 
 - **Install name:** `sysruna-agentapis` on PyPI (import name `agentapis`, console script `agentapis`); `@sysruna/agentapis` on npm is planned.
-- **Current release:** [`v0.2.0`](https://github.com/wgd85/agentapis/releases/tag/v0.2.0) — 92 catalog entries, schema `v0.2`, shared contracts `1.0`, three-way licence.
-- **Scope of `v0.2.0`:** documentation, JSON Schema and governance. No runtime behaviour changed (see [What `v0.2.0` changes](#what-v020-changes)).
+- **Current release:** [`v0.2.1`](https://github.com/wgd85/agentapis/releases/tag/v0.2.1) — 92 catalog entries, schema `v0.2`, shared contracts `0.2.1` (five schemas and one digest lock), three-way licence, and a security policy.
+- **Scope of `v0.2.1`:** hotfix release. The shared contracts are replaced with the upstream `0.2.1` set byte for byte, and `SECURITY.md` is added; runtime behaviour and the catalog are unchanged (see [What `v0.2.1` changes](#what-v021-changes)).
+- **Scope of `v0.2.0`:** documentation, JSON Schema and governance.
 
 ## Why `agentapis`?
 
@@ -48,21 +49,22 @@ Until the scoped package is published, run the same commands from a clone — th
 
 ## Documents and machine-readable artifacts
 
-Every artifact below is pinned to tag `v0.2.0`, so a consumer can pin what it read and verify the bytes with `sha256`.
+Every artifact below is pinned to tag `v0.2.1`, so a consumer can pin what it read and verify the bytes with `sha256`.
 
 | Artifact | Path in the repo | Pinned raw URL |
 | --- | --- | --- |
-| Catalog index (data) | `dist/catalog.json` | [`raw/v0.2.0/dist/catalog.json`](https://raw.githubusercontent.com/wgd85/agentapis/v0.2.0/dist/catalog.json) |
-| Entry schema `v0.2` | `schemas/entry.schema.json` | [`raw/v0.2.0/schemas/entry.schema.json`](https://raw.githubusercontent.com/wgd85/agentapis/v0.2.0/schemas/entry.schema.json) |
-| Index envelope schema | `schemas/catalog.index.schema.json` | [`raw/v0.2.0/schemas/catalog.index.schema.json`](https://raw.githubusercontent.com/wgd85/agentapis/v0.2.0/schemas/catalog.index.schema.json) |
-| Shared contracts (4) | `schemas/contracts/` | [`raw/v0.2.0/schemas/contracts/README.md`](https://raw.githubusercontent.com/wgd85/agentapis/v0.2.0/schemas/contracts/README.md) |
-| Contract digest lock | `schemas/contracts/CONTRACTS.lock.json` | [`raw/v0.2.0/schemas/contracts/CONTRACTS.lock.json`](https://raw.githubusercontent.com/wgd85/agentapis/v0.2.0/schemas/contracts/CONTRACTS.lock.json) |
-| Audit reflection | `docs/P0_AUDIT_v0.2.0.md` | [`blob/v0.2.0/docs/P0_AUDIT_v0.2.0.md`](https://github.com/wgd85/agentapis/blob/v0.2.0/docs/P0_AUDIT_v0.2.0.md) |
-| Build pipeline | `docs/CATALOG_PIPELINE.md` | [`blob/v0.2.0/docs/CATALOG_PIPELINE.md`](https://github.com/wgd85/agentapis/blob/v0.2.0/docs/CATALOG_PIPELINE.md) |
-| Field reference | `docs/SCHEMA_v0.2.md` | [`blob/v0.2.0/docs/SCHEMA_v0.2.md`](https://github.com/wgd85/agentapis/blob/v0.2.0/docs/SCHEMA_v0.2.md) |
-| Contracts, as consumed here | `docs/CONTRACTS.md` | [`blob/v0.2.0/docs/CONTRACTS.md`](https://github.com/wgd85/agentapis/blob/v0.2.0/docs/CONTRACTS.md) |
-| Governance | `docs/GOVERNANCE.md` | [`blob/v0.2.0/docs/GOVERNANCE.md`](https://github.com/wgd85/agentapis/blob/v0.2.0/docs/GOVERNANCE.md) |
-| Disputes and corrections | `DISPUTES.md` | [`blob/v0.2.0/DISPUTES.md`](https://github.com/wgd85/agentapis/blob/v0.2.0/DISPUTES.md) |
+| Catalog index (data) | `dist/catalog.json` | [`raw/v0.2.1/dist/catalog.json`](https://raw.githubusercontent.com/wgd85/agentapis/v0.2.1/dist/catalog.json) |
+| Entry schema `v0.2` | `schemas/entry.schema.json` | [`raw/v0.2.1/schemas/entry.schema.json`](https://raw.githubusercontent.com/wgd85/agentapis/v0.2.1/schemas/entry.schema.json) |
+| Index envelope schema | `schemas/catalog.index.schema.json` | [`raw/v0.2.1/schemas/catalog.index.schema.json`](https://raw.githubusercontent.com/wgd85/agentapis/v0.2.1/schemas/catalog.index.schema.json) |
+| Shared contracts (5) | `schemas/contracts/` | [`raw/v0.2.1/schemas/contracts/README.md`](https://raw.githubusercontent.com/wgd85/agentapis/v0.2.1/schemas/contracts/README.md) |
+| Contract digest lock | `schemas/contracts/contracts.lock.json` | [`raw/v0.2.1/schemas/contracts/contracts.lock.json`](https://raw.githubusercontent.com/wgd85/agentapis/v0.2.1/schemas/contracts/contracts.lock.json) |
+| Security policy | `SECURITY.md` | [`blob/v0.2.1/SECURITY.md`](https://github.com/wgd85/agentapis/blob/v0.2.1/SECURITY.md) |
+| Audit reflection | `docs/P0_AUDIT_v0.2.0.md` | [`blob/v0.2.1/docs/P0_AUDIT_v0.2.0.md`](https://github.com/wgd85/agentapis/blob/v0.2.1/docs/P0_AUDIT_v0.2.0.md) |
+| Build pipeline | `docs/CATALOG_PIPELINE.md` | [`blob/v0.2.1/docs/CATALOG_PIPELINE.md`](https://github.com/wgd85/agentapis/blob/v0.2.1/docs/CATALOG_PIPELINE.md) |
+| Field reference | `docs/SCHEMA_v0.2.md` | [`blob/v0.2.1/docs/SCHEMA_v0.2.md`](https://github.com/wgd85/agentapis/blob/v0.2.1/docs/SCHEMA_v0.2.md) |
+| Contracts, as consumed here | `docs/CONTRACTS.md` | [`blob/v0.2.1/docs/CONTRACTS.md`](https://github.com/wgd85/agentapis/blob/v0.2.1/docs/CONTRACTS.md) |
+| Governance | `docs/GOVERNANCE.md` | [`blob/v0.2.1/docs/GOVERNANCE.md`](https://github.com/wgd85/agentapis/blob/v0.2.1/docs/GOVERNANCE.md) |
+| Disputes and corrections | `DISPUTES.md` | [`blob/v0.2.1/DISPUTES.md`](https://github.com/wgd85/agentapis/blob/v0.2.1/DISPUTES.md) |
 
 ## Catalog today (v0.2.0, 92 entries)
 
@@ -79,6 +81,14 @@ Every artifact below is pinned to tag `v0.2.0`, so a consumer can pin what it re
 By access tier: 46 `official_allowed`, 25 `api_only`, 9 `conditional`, 12 `blocked` (each with at least one catalogued alternative).
 By auth: keyless public endpoints note `auth: none`; MCP-capable entries set `supports_mcp: true`.
 
+### What `v0.2.1` changes
+
+A **hotfix** release. No runtime behaviour and no catalog entry changes.
+
+- **Shared contracts `0.2.1`** in `schemas/contracts/`: `identifier`, `schema-pin`, `authzen-decision`, `problem` and `receipt`, byte-identical to the sibling projects and pinned by `contracts.lock.json`.
+- **`SECURITY.md`** — private vulnerability reporting for catalog data, schemas and workflows.
+- The old `identity.schema.json`, `decision.schema.json` and `CONTRACTS.lock.json` are removed rather than kept beside the new files, so a path names exactly one contract version.
+
 ### What `v0.2.0` changes
 
 This release is **documentation, JSON Schema and governance only**. There is no new runtime behaviour: the validator, the healthcheck and the builder keep the same commands, and CI gates 1–3 keep the same tests.
@@ -86,7 +96,7 @@ This release is **documentation, JSON Schema and governance only**. There is no 
 - **Scoped distribution name** (`sysruna-agentapis`, `@sysruna/agentapis`) so the project cannot be confused with an unrelated package of the same bare name.
 - **Three-way licence** — `CC0-1.0` data, `Apache-2.0` code and schemas, `CC-BY-4.0` prose — with `LICENSES/`, [`.reuse/dep5`](.reuse/dep5) and [`NOTICE`](NOTICE), so every path has a machine-readable licence.
 - **Schema `v0.2`** (every member optional, so `v0.1` entries stay valid): `evidence_url`, `verified_at` / `verification_status` (90-day decay), `access_modes[]`, the `x402 v2` payment offer (`amount`, `asset`, CAIP-2 `network`, `PAYMENT-SIGNATURE`), and official MCP metadata (`server.json`, RFC 9728 PRM, transport).
-- **Shared contracts `1.0`** in `schemas/contracts/`: identity (`urn:x-sysruna:…` + `sha256`), AuthZEN 1.0 decisions, RFC 9457/6750 errors, and a common receipt envelope — byte-identical to the sibling projects and pinned by digest.
+- **Shared contracts `0.2.1`** in `schemas/contracts/`: identifier (`urn:x-sysruna:…` + `sha256`), schema pinning, AuthZEN 1.0 decisions, RFC 9457/6750 errors, and a common receipt envelope — byte-identical to the sibling projects and pinned by digest.
 - **Dispute and freshness governance:** `DISPUTES.md` (72-hour first review), a dispute issue form, and the 90-day staleness rule.
 - **Governance automation:** a DCO 1.1 workflow and a contract-digest workflow beside the existing three gates.
 
@@ -94,6 +104,8 @@ This release is **documentation, JSON Schema and governance only**. There is no 
 - **[`rolemd`](https://github.com/wgd85/rolemd)** — Portable `ROLE.md` job & capability specs
 - **[`vestmd`](https://github.com/wgd85/vestmd)** — `VEST.md` JIT least-privilege delegation & parameter guards
 - **[`syncdok`](https://github.com/wgd85/syncdok)** — Synchronized multi-agent collaboration & documentation engine
+- **[`fromfive`](https://github.com/wgd85/fromfive)** — Five-minute, zero-token watch loop that consumes the SyncDok `/v2/pulse` wire schema
+- **[`vroker`](https://github.com/wgd85/vroker)** — Multi-agent work hub: tasks, approvals, shared vault and member status board
 - **`agentapis`** — Verified registry of agent-allowed APIs, MCP servers & x402 endpoints
 
 ## License

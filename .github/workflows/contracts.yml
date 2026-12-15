@@ -29,17 +29,29 @@ jobs:
           from jsonschema import Draft202012Validator
 
           root = pathlib.Path("schemas/contracts")
-          files = sorted(root.glob("*.schema.json"))
-          assert files, "no contract schema found"
-          for path in files:
+          lock = json.loads((root / "contracts.lock.json").read_text(encoding="utf-8"))
+          assert lock["lock_version"] == lock["contract_version"], (
+              "lock_version and contract_version must agree"
+          )
+          expected = set(lock["contracts"])
+          found = {p.name for p in root.glob("*.schema.json")}
+          assert found == expected, (
+              f"schemas/contracts/ must hold exactly the locked contract set.\n"
+              f"  locked: {sorted(expected)}\n  found:  {sorted(found)}"
+          )
+          base_id = "https://schemas.sysruna.com/contracts/%s/" % lock["contract_version"]
+          for name in sorted(expected):
+              path = root / name
               doc = json.loads(path.read_text(encoding="utf-8"))
               assert doc.get("$schema") == "https://json-schema.org/draft/2020-12/schema", (
                   f"{path}: $schema must be JSON Schema Draft 2020-12"
               )
-              assert str(doc.get("$id", "")).startswith("urn:x-sysruna:contract:"), (
-                  f"{path}: $id must be a urn:x-sysruna:contract: identifier"
+              assert doc.get("$id") == base_id + name, (
+                  f"{path}: $id must be {base_id + name}"
               )
-              assert doc.get("schema_version") == "1.0", f"{path}: schema_version must be 1.0"
+              assert doc.get("$id") == lock["contracts"][name]["id"], (
+                  f"{path}: $id does not match the id locked in contracts.lock.json"
+              )
               Draft202012Validator.check_schema(doc)
               print(f"ok: {path} ({doc['$id']})")
           PY
@@ -49,27 +61,43 @@ jobs:
           python3 - <<'PY'
           import hashlib, json, pathlib, sys
 
-          lock_path = pathlib.Path("schemas/contracts/CONTRACTS.lock.json")
+          root = pathlib.Path("schemas/contracts")
+          lock_path = root / "contracts.lock.json"
           lock = json.loads(lock_path.read_text(encoding="utf-8"))
           failures = []
-          for item in lock["contracts"]:
-              path = pathlib.Path(item["path"])
+          for name, item in sorted(lock["contracts"].items()):
+              path = root / name
               if not path.is_file():
                   failures.append(f"{path}: listed in the lock but missing")
                   continue
-              digest = "sha256:" + hashlib.sha256(path.read_bytes()).hexdigest()
+              raw = path.read_bytes()
+              digest = "sha256:" + hashlib.sha256(raw).hexdigest()
               if digest != item["sha256"]:
                   failures.append(f"{path}: lock says {item['sha256']}, file is {digest}")
                   continue
-              if item.get("urn"):
-                  doc = json.loads(path.read_text(encoding="utf-8"))
-                  if doc.get("$id") != item["urn"]:
-                      failures.append(f"{path}: $id {doc.get('$id')} does not match locked urn {item['urn']}")
-              print(f"ok: {path} {digest}")
+              if len(raw) != item["bytes"]:
+                  failures.append(f"{path}: lock says {item['bytes']} bytes, file is {len(raw)}")
+                  continue
+              doc = json.loads(raw.decode("utf-8"))
+              if doc.get("$id") != item["id"]:
+                  failures.append(f"{path}: $id {doc.get('$id')} does not match locked id {item['id']}")
+                  continue
+              print(f"ok: {path} {digest} ({len(raw)} bytes)")
+
+          for extra in sorted(p.name for p in root.glob("*.schema.json") if p.name not in lock["contracts"]):
+              failures.append(f"schemas/contracts/{extra}: not listed in contracts.lock.json")
+
           if failures:
               print("CONTRACT DIGEST CHECK FAILED")
               for line in failures:
                   print("  -", line)
               sys.exit(1)
-          print("All contract digests match schemas/contracts/CONTRACTS.lock.json.")
+
+          print(f"All {len(lock['contracts'])} contract digests match schemas/contracts/contracts.lock.json.")
+
+          # Wire schemas live with the repositories that serve them (SyncDok, FromFive).
+          # They are recorded in the lock for cross-project context, not vendored here.
+          for name in sorted(lock.get("wire_schemas", {})):
+              owners = ", ".join(lock["wire_schemas"][name].get("shared_by", []))
+              print(f"wire schema (not published by this repository): {name} — {owners}")
           PY

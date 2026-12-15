@@ -16,6 +16,7 @@ Files: docs/*
  README.md
  CONTRIBUTING.md
  DISPUTES.md
+ SECURITY.md
  CHANGELOG.md
  NOTICE
 Copyright: 2026 agentapis Contributors

@@ -2,6 +2,21 @@
 
 All notable changes to `agentapis` are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html) for the catalog index and the shared contracts.
 
+## [v0.2.1] — 2026-12-15
+
+Hotfix release. **No runtime behaviour, catalog data or `dist/catalog.json` change:** the validator, builder and healthcheck keep the same commands, and the catalog stays at 92 entries.
+
+### Added
+
+- `SECURITY.md` — private vulnerability reporting for the catalog, the schemas and the workflows: what is in scope, what is a dispute instead (see [`DISPUTES.md`](DISPUTES.md)), the 72-hour acknowledgement / 7-day assessment commitment, coordinated disclosure, and a safe-harbour statement for research on this repository.
+
+### Changed
+
+- `schemas/contracts/` — replaced with the upstream `0.2.1` set (`identifier`, `schema-pin`, `authzen-decision`, `problem`, `receipt`) and the single `contracts.lock.json`, byte-identical to the sibling repositories. `identity.schema.json`, `decision.schema.json` and `CONTRACTS.lock.json` are removed rather than kept beside the new files.
+- `.github/workflows/contracts.yml` — validates exactly the locked contract set (file names, `$id` per file, Draft 2020-12), verifies `sha256` and byte length of every locked file, and fails on a contract file the lock does not list.
+- `README.md`, `docs/CONTRACTS.md` — the five-contract mapping, the new lock path, `fromfive` and `vroker` in the ecosystem list, and `v0.2.1` pinned raw URLs.
+- `docs/GOVERNANCE.md`, `CONTRIBUTING.md` — shared-contract section and lock path updated; `SECURITY.md` added to the reporting routes.
+
 ## [v0.2.0] — 2026-12-15
 
 Documentation, JSON Schema and governance release. **No runtime behaviour is added or changed:** the validator, builder and healthcheck keep the same commands, and CI gates 1–3 keep the same tests. Catalog data is unchanged at 92 entries.

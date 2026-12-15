@@ -1,7 +1,7 @@
 # `agentapis` P0 architecture audit — reflected design (`v0.2.0`)
 
 - **Scope of this release:** documentation, JSON Schema contracts and governance only. No runtime behaviour is added or changed: the validation CLI, healthcheck and builder are untouched, and every item below is either *published* (a document or schema in this repository) or marked *runtime pending*, owned by the runtime workstream.
-- **Companion documents:** [`CATALOG_PIPELINE.md`](./CATALOG_PIPELINE.md) (the three-layer build), [`SCHEMA_v0.2.md`](./SCHEMA_v0.2.md) (field-level schema additions), [`CONTRACTS.md`](./CONTRACTS.md) (the four shared contracts), [`GOVERNANCE.md`](./GOVERNANCE.md) (licences, DCO, release gate), and the repository-root [`DISPUTES.md`](../DISPUTES.md) (72-hour vendor dispute SLA).
+- **Companion documents:** [`CATALOG_PIPELINE.md`](./CATALOG_PIPELINE.md) (the three-layer build), [`SCHEMA_v0.2.md`](./SCHEMA_v0.2.md) (field-level schema additions), [`CONTRACTS.md`](./CONTRACTS.md) (the shared contracts), [`GOVERNANCE.md`](./GOVERNANCE.md) (licences, DCO, release gate), and the repository-root [`DISPUTES.md`](../DISPUTES.md) (72-hour vendor dispute SLA).
 - **Audit basis:** an internal P0 architecture audit of the registry, dated 2026-12-15, whose findings are restated here in public form so that contributors can hold the project to them.
 
 ## 1. Package namespace scoping (avoiding a name collision)
@@ -75,6 +75,8 @@ A registry that publishes "this service blocks agents" is publishing a statement
 Status: published (`DISPUTES.md`, issue form, field semantics). Automated decay needs a dated probe, so it is runtime pending.
 
 ## 5. Shared contracts and governance lock
+
+> **v0.2.1 note:** the shared contracts were replaced by the upstream `0.2.1` five-contract set (`identifier`, `schema-pin`, `authzen-decision`, `problem`, `receipt`) with a single `contracts.lock.json`; see [`schemas/contracts/`](../schemas/contracts/) and the `v0.2.1` entry in [`CHANGELOG.md`](../CHANGELOG.md). The paragraph below records the `v0.2.0` state.
 
 The four lightweight contracts — identity (`urn` + `sha256`), JSON Schema Draft 2020-12 with `schema_version` and a pinned raw URL, AuthZEN 1.0 decisions with RFC 9457/6750 errors, and the common receipt envelope — are published in [`schemas/contracts/`](../schemas/contracts/) with a digest lock and a CI check. Governance (three-way licence, `NOTICE`, DCO 1.1, OIDC trusted publishing instead of long-lived tokens, a manual release gate, GitHub topics and raw-URL index alignment) is in [`GOVERNANCE.md`](./GOVERNANCE.md). The release itself is tag `v0.2.0`.
 

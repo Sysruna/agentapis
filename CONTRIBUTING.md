@@ -91,10 +91,11 @@ Payments and MCP metadata are offers and links, never secrets:
 - Keep one concern per PR (catalog only, tooling only, CI only).
 - Fill in `.github/PULL_REQUEST_TEMPLATE.md`, including the AI-assistance disclosure.
 - The CI gates must be green: catalog schema and private-leak scan, `dist/catalog.json` build plus query filters, healthcheck classifier tests — and, for a `v0.2.0`-and-later change, the DCO check and the contract-digest check.
+- A security-relevant report goes through the private advisory described in [SECURITY.md](SECURITY.md), not a public issue.
 
 ## 7. Changing a shared contract
 
-`schemas/contracts/` is shared with the sibling projects and pinned by digest in `schemas/contracts/CONTRACTS.lock.json`.
+`schemas/contracts/` is shared with the sibling projects and pinned by digest in `schemas/contracts/contracts.lock.json`.
 
 - Never edit a contract in place: add a new file version and a new `$id`, update the lock, and say in the pull request which sibling repositories change in the same window.
 - The digest workflow fails when a contract file changes without the lock being updated; that failure is the point, not an obstacle.

@@ -1,179 +1,117 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:x-sysruna:contract:sysruna/receipt@1.0",
-  "title": "Sysruna common receipt envelope (v1.0)",
-  "description": "A minimal, optional receipt that a producer emits for an execution, authorization decision, settlement, registry export or release. It answers three questions without any SDK: what was done, by which artifact version, and against which pinned inputs. Signing is out of scope of this contract; consumers treat an unsigned receipt as a claim, not as proof.",
-  "schema_version": "1.0",
-  "license": "Apache-2.0",
+  "$id": "https://schemas.sysruna.com/contracts/0.2.1/receipt.schema.json",
+  "title": "Sysruna Unified Receipt Envelope (v0.2.1)",
+  "description": "Deterministic, RFC 8785 JCS-digested audit receipt envelope supporting execution, decision, settlement, sync, and revocation closure records.",
   "type": "object",
-  "additionalProperties": false,
   "required": [
-    "schema_version",
+    "receipt_version",
     "receipt_id",
+    "receipt_type",
     "issued_at",
-    "issuer",
-    "event",
-    "bindings"
+    "actor_urn",
+    "outcome",
+    "payload_digest"
   ],
   "properties": {
-    "schema_version": {
+    "receipt_version": {
       "type": "string",
-      "const": "1.0"
+      "const": "0.2.1"
     },
     "receipt_id": {
       "type": "string",
-      "description": "Globally unique identifier of this receipt, in the kind=receipt form of the identity contract.",
-      "pattern": "^urn:x-sysruna:receipt:[a-z0-9][a-z0-9._/-]*[a-z0-9]@[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.]+)?$"
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "receipt_type": {
+      "type": "string",
+      "enum": [
+        "execution",
+        "decision",
+        "settlement",
+        "sync",
+        "revocation"
+      ]
     },
     "issued_at": {
       "type": "string",
-      "description": "RFC 3339 timestamp in UTC with an explicit offset.",
-      "format": "date-time"
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,9})?Z$"
     },
-    "issuer": {
+    "actor_urn": {
+      "type": "string",
+      "pattern": "^urn:x-sysruna:(contract|schema|policy|tool|receipt|event|role|overlay|api|catalog|task):[a-z0-9][a-z0-9-]{0,62}/[a-z0-9][a-z0-9._-]{0,63}@(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z-]+(\\.[0-9A-Za-z-]+)*)?(\\+[0-9A-Za-z-]+(\\.[0-9A-Za-z-]+)*)?$"
+    },
+    "target_urn": {
+      "type": "string",
+      "pattern": "^urn:x-sysruna:(contract|schema|policy|tool|receipt|event|role|overlay|api|catalog|task):[a-z0-9][a-z0-9-]{0,62}/[a-z0-9][a-z0-9._-]{0,63}@(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z-]+(\\.[0-9A-Za-z-]+)*)?(\\+[0-9A-Za-z-]+(\\.[0-9A-Za-z-]+)*)?$"
+    },
+    "policy_urn": {
+      "type": "string",
+      "pattern": "^urn:x-sysruna:(contract|schema|policy|tool|receipt|event|role|overlay|api|catalog|task):[a-z0-9][a-z0-9-]{0,62}/[a-z0-9][a-z0-9._-]{0,63}@(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z-]+(\\.[0-9A-Za-z-]+)*)?(\\+[0-9A-Za-z-]+(\\.[0-9A-Za-z-]+)*)?$"
+    },
+    "policy_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "outcome": {
+      "type": "string",
+      "enum": [
+        "ok",
+        "denied",
+        "failed",
+        "closed",
+        "partial",
+        "unknown"
+      ]
+    },
+    "payload_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "prev_receipt_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "trace_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "span_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "counters": {
       "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "name"
-      ],
-      "properties": {
-        "name": {
-          "type": "string",
-          "description": "Software or agent name that emitted the receipt.",
-          "minLength": 1,
-          "maxLength": 128
-        },
-        "urn": {
-          "type": "string",
-          "description": "Optional identity of the emitting software version.",
-          "pattern": "^urn:x-sysruna:(contract|role|policy|api|profile|bundle):[a-z0-9][a-z0-9._/-]*[a-z0-9]@[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.]+)?$"
-        }
-      }
-    },
-    "subject": {
-      "type": "object",
-      "description": "Who or what the event is about, when that differs from the issuer. Never a personal name: use an opaque id.",
-      "additionalProperties": false,
-      "properties": {
-        "subject_id": {
-          "type": "string",
-          "maxLength": 256
-        },
-        "kind": {
-          "type": "string",
-          "enum": [
-            "agent",
-            "human",
-            "service",
-            "artifact"
-          ]
-        }
-      }
-    },
-    "event": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "type",
-        "outcome"
-      ],
-      "properties": {
-        "type": {
-          "type": "string",
-          "enum": [
-            "execution",
-            "decision",
-            "settlement",
-            "export",
-            "release"
-          ]
-        },
-        "outcome": {
-          "type": "string",
-          "enum": [
-            "ok",
-            "denied",
-            "failed",
-            "pending"
-          ]
-        },
-        "summary": {
-          "type": "string",
-          "description": "One line a human can read in an audit trail. No secrets, no personal data.",
-          "maxLength": 512
-        }
-      }
-    },
-    "bindings": {
-      "type": "array",
-      "description": "Pinned inputs the event depended on (role bundle, policy pack, registry index, schema). Each item follows the identity contract.",
-      "minItems": 1,
-      "items": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": [
-          "urn",
-          "sha256"
-        ],
-        "properties": {
-          "urn": {
-            "type": "string",
-            "pattern": "^urn:x-sysruna:(contract|role|policy|api|profile|bundle):[a-z0-9][a-z0-9._/-]*[a-z0-9]@[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.]+)?$"
-          },
-          "sha256": {
-            "type": "string",
-            "pattern": "^sha256:[a-f0-9]{64}$"
-          },
-          "enforcement": {
-            "type": "string",
-            "enum": [
-              "required",
-              "advisory"
-            ]
-          }
-        }
-      }
-    },
-    "digest": {
-      "type": "object",
-      "description": "Optional digest of this envelope with the digest member removed, so a receipt can be pinned like any other artifact.",
-      "additionalProperties": false,
-      "required": [
-        "alg",
-        "value"
-      ],
-      "properties": {
-        "alg": {
-          "type": "string",
-          "enum": [
-            "sha256"
-          ]
-        },
-        "value": {
-          "type": "string",
-          "pattern": "^[a-f0-9]{64}$"
-        }
+      "additionalProperties": {
+        "type": [
+          "integer",
+          "string",
+          "boolean"
+        ]
       }
     },
     "signature": {
       "type": "object",
-      "description": "Optional detached signature. This contract does not define algorithms; a future contract does.",
-      "additionalProperties": false,
       "required": [
         "alg",
-        "value"
+        "kid",
+        "jws"
       ],
       "properties": {
         "alg": {
           "type": "string"
         },
-        "keyid": {
+        "kid": {
           "type": "string"
         },
-        "value": {
+        "jws": {
           "type": "string"
         }
-      }
+      },
+      "additionalProperties": false
     }
-  }
+  },
+  "additionalProperties": false
 }
