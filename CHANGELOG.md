@@ -2,6 +2,21 @@
 
 All notable changes to `agentapis` are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html) for the catalog index and the shared contracts.
 
+## [v0.2.2] — 2026-12-15
+
+Closing patch for the shared contracts and the entry schema. **No runtime behaviour, catalog data or `dist/catalog.json` change:** the validator, builder and leak check keep the same commands, and the catalog stays at 92 entries.
+
+### Changed
+
+- `schemas/contracts/` — replaced with the upstream `0.2.2` set (`identifier`, `schema-pin`, `authzen-decision`, `problem`, `receipt`) and the single `contracts.lock.json`, byte-identical to the sibling repositories. `identifier.schema.json` adds the `agent`, `owner` and `adapter` kinds (14 in total) and a dotted reverse-domain namespace; `receipt.schema.json` pins `receipt_version: "0.2.2"`.
+- `schemas/entry.schema.json` — `$id` corrected from `urn:x-sysruna:contract:agentapis/entry@0.2` to `urn:x-sysruna:contract:agentapis/entry@0.2.0`, the three-part SemVer every other artifact URN already used; `x402.amount` tightened from a decimal string to an integer string (`^[0-9]+$`), the asset's smallest unit as x402 v2 defines it.
+- `README.md` — the ecosystem list now states what `vroker` (open sourcing, barter and escrow protocol) and `syncdok` (ToS-safe agent docking hub for one owner) are; release, version and contract references point at `0.2.2`.
+- `docs/SCHEMA_v0.2.md`, `CONTRIBUTING.md`, `docs/CONTRACTS.md`, `docs/GOVERNANCE.md`, `schemas/contracts/README.md`, `pyproject.toml` — `x402.amount` described as an integer string, the contract set and the distribution at `0.2.2`, and pinned raw URLs at `v0.2.2`.
+
+### Notes
+
+- No catalog entry carries an `x402` block, so the narrowed pattern changes no entry: `python3 -m agentapis.cli validate` and `build` pass and reproduce `dist/catalog.json`.
+
 ## [v0.2.1] — 2026-12-15
 
 Hotfix release. **No runtime behaviour, catalog data or `dist/catalog.json` change:** the validator, builder and healthcheck keep the same commands, and the catalog stays at 92 entries.

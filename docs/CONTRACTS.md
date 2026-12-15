@@ -2,14 +2,14 @@
 
 This repository publishes the five lightweight contracts of the open agent stack in [`schemas/contracts/`](../schemas/contracts/), byte-identical to `rolemd`, `vestmd`, `syncdok`, `fromfive` and the personal-agent runtime, and explains here how each one lands on registry data. The normative schemas live in that directory; this page only records the mapping.
 
-Status legend: **published** = the document and schema are in this repository at `v0.2.1`; **runtime** = a code path that enforces it, owned by the runtime workstream (not part of the `v0.2.1` hotfix).
+Status legend: **published** = the document and schema are in this repository at `v0.2.2`; **runtime** = a code path that enforces it, owned by the runtime workstream (not part of the `v0.2.2` hotfix).
 
 ## 1. Artifact identifier — `identifier.schema.json`
 
 | Where it is used | Example | Status |
 | --- | --- | --- |
 | Pinning one catalog entry as an artifact | `urn:x-sysruna:api:agentapis/naver-open-api@0.2.0` + `sha256:<64 hex>` of the entry's canonical JSON | published |
-| Pinning the compiled index (`dist/catalog.json`) | `urn:x-sysruna:catalog:agentapis/index@0.2.1` + digest of the file | published |
+| Pinning the compiled index (`dist/catalog.json`) | `urn:x-sysruna:catalog:agentapis/index@0.2.2` + digest of the file | published |
 | `optional_bindings[]` handed to a policy engine | the same pair, with `enforcement: advisory \| required_if_present \| fail_closed` | published |
 
 Rules that follow from the contract:
@@ -27,7 +27,7 @@ An entry or index is only readable against the schema that validated it:
 | `schema_version` | `0.2` | the `schemas/entry.schema.json` family |
 | `schema_urn` | `urn:x-sysruna:schema:agentapis/entry@0.2.0` | names the schema with its own semver |
 | `digest` | `sha256` of the schema file bytes | a consumer verifies before parsing |
-| `pinned_url` | the `raw/v0.2.1/schemas/entry.schema.json` URL | where the exact bytes can be re-read |
+| `pinned_url` | the `raw/v0.2.2/schemas/entry.schema.json` URL | where the exact bytes can be re-read |
 | `canonicalization` | `rfc8785-jcs` | digests are stable across formatting |
 
 Status: published (shape and mapping), runtime (emission by the build).
@@ -38,7 +38,7 @@ The registry is a read-mostly data source, so its own server surface uses this c
 
 ```
 HTTP 200 OK
-{"decision": false, "context": {"reason": "generated_artifact_is_not_a_source", "policy_urn": "urn:x-sysruna:policy:agentapis/dist-provenance@0.2.1", "advice": "edit catalog/*.yaml and rebuild"}}
+{"decision": false, "context": {"reason": "generated_artifact_is_not_a_source", "policy_urn": "urn:x-sysruna:policy:agentapis/dist-provenance@0.2.2", "advice": "edit catalog/*.yaml and rebuild"}}
 ```
 
 Consumers of the registry also use this contract when they decide whether an entry may be called at all: `agent_access: blocked` maps to `decision: false`, `official_allowed` / `api_only` / `conditional` map to `decision: true` with the entry's `recommended_vest_policy` as advice. Status: published (mapping), runtime (emission).

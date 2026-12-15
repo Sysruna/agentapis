@@ -1,4 +1,4 @@
-# Sysruna lightweight shared contracts (v0.2.1)
+# Sysruna lightweight shared contracts (v0.2.2)
 
 Five zero-dependency contracts that every repository of the open agent stack publishes in the same form, at the same path, with byte-identical content:
 
@@ -10,7 +10,7 @@ Five zero-dependency contracts that every repository of the open agent stack pub
 | 4 | Transport error | [`problem.schema.json`](./problem.schema.json) | What failed on the wire, and may it be retried? |
 | 5 | Receipt envelope | [`receipt.schema.json`](./receipt.schema.json) | What happened, by which version, against which inputs? |
 
-Every schema is JSON Schema Draft 2020-12 and carries its own `$id` under `https://schemas.sysruna.com/contracts/0.2.1/`. The five files, and [`contracts.lock.json`](./contracts.lock.json), are copied **byte for byte** from the single upstream set: no repository edits them locally.
+Every schema is JSON Schema Draft 2020-12 and carries its own `$id` under `https://schemas.sysruna.com/contracts/0.2.2/`. The five files, and [`contracts.lock.json`](./contracts.lock.json), are copied **byte for byte** from the single upstream set: no repository edits them locally.
 
 ## Why documents instead of an SDK
 
@@ -25,8 +25,8 @@ Consequences that are part of the contract:
 ## Versioning
 
 - JSON Schema Dialect: **Draft 2020-12** (`"$schema": "https://json-schema.org/draft/2020-12/schema"`).
-- The contract set is versioned once in [`contracts.lock.json`](./contracts.lock.json): `lock_version` and `contract_version` are `0.2.1`, and every `$id` is `https://schemas.sysruna.com/contracts/0.2.1/<file>`.
-- Additive changes bump MINOR; a removed member, a narrowed enum or a changed pattern bumps MAJOR. This repository publishes `0.2.1`.
+- The contract set is versioned once in [`contracts.lock.json`](./contracts.lock.json): `lock_version` and `contract_version` are `0.2.2`, and every `$id` is `https://schemas.sysruna.com/contracts/0.2.2/<file>`.
+- Additive changes bump MINOR; a removed member, a narrowed enum or a changed pattern bumps MAJOR. This repository publishes `0.2.2`.
 - The artifact URN carries a **semver** (`urn:x-sysruna:<kind>:<namespace>/<name>@<semver>`), the contract set carries its own version: they are deliberately separate, because one artifact can be re-issued without the contract changing.
 
 ## Identifier
@@ -34,6 +34,7 @@ Consequences that are part of the contract:
 ```
 urn:x-sysruna:<kind>:<namespace>/<name>@<semver>
         kind = contract | schema | policy | tool | receipt | event | role | overlay | api | catalog | task
+             | agent | owner | adapter
 ```
 
 `digest` is `sha256:<64 lower-case hex>` over the exact artifact bytes (UTF-8, no BOM, no line-ending conversion). A consumer compares the digest *before* parsing, and refuses on mismatch when `enforcement` is `required_if_present` or `fail_closed`.
@@ -53,12 +54,12 @@ A caller therefore never has to guess whether "no" came from policy or from a br
 
 [`contracts.lock.json`](./contracts.lock.json) pins, for every file in this directory, its `sha256`, its exact `bytes`, and the `$id` the schema must declare. CI (`.github/workflows/contracts.yml`) recomputes the digests on every push, fails when a file changes without the lock being updated, and fails when a contract file exists that the lock does not list. The same five files are byte-identical in every repository of the stack, so the same digest appears in each repository's lock.
 
-The lock also records one **wire schema**, `schemas/pulse.schema.json` (SyncDok `GET /v2/pulse`, v2.0). It is shared by `syncdok` and `fromfive`, not published by this repository, and the lock lists it so a consumer can see the full cross-project surface in one place.
+The lock also records two **wire schemas** — `schemas/pulse.schema.json` (SyncDok `GET /v2/pulse`, v2.0) and `schemas/claim.schema.json` (SyncDok `POST /v2/claim` lease, v2.0). They are shared by `syncdok` and `fromfive`, not published by this repository, and the lock lists them so a consumer can see the full cross-project surface in one place.
 
 ## Verification without this repository
 
 ```bash
-curl -fsSL "https://raw.githubusercontent.com/wgd85/agentapis/v0.2.1/schemas/contracts/identifier.schema.json" \
+curl -fsSL "https://raw.githubusercontent.com/wgd85/agentapis/v0.2.2/schemas/contracts/identifier.schema.json" \
   | python3 -c 'import hashlib,sys; print("sha256:"+hashlib.sha256(sys.stdin.buffer.read()).hexdigest())'
 ```
 

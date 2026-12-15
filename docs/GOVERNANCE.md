@@ -42,7 +42,7 @@ This page is the project's operating contract with its contributors, consumers a
 A consumer finds the project through three indexes, and they must agree:
 
 1. **GitHub topics** — the repository's topics describe exactly what the README says the project is: `agent-directory`, `ai-agents`, `agent-apis`, `mcp`, `model-context-protocol`, `x402`, `json-schema`, `open-source`, `public-apis`.
-2. **README index** — the README lists the same capabilities in the same order, and links each machine-readable artifact at a **pinned raw URL** (`https://raw.githubusercontent.com/wgd85/agentapis/v0.2.1/...`) so a consumer can pin what it read.
+2. **README index** — the README lists the same capabilities in the same order, and links each machine-readable artifact at a **pinned raw URL** (`https://raw.githubusercontent.com/wgd85/agentapis/v0.2.2/...`) so a consumer can pin what it read.
 3. **Machine index** — `dist/catalog.json` (`schema_version: agentapis/v1`) carries the data, and `schemas/entry.schema.json` carries its shape.
 
 When a topic changes, the README section changes in the same pull request; a topic that the README does not describe is removed rather than left as decoration.

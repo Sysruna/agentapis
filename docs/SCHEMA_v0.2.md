@@ -68,14 +68,14 @@ Rules: `blocked` entries carry `blocked_consumer_session` plus resolving `altern
 ```yaml
 x402:
   version: "2"
-  amount: "0.002"
+  amount: "2000"          # 0.002 USDC in the asset's smallest unit
   asset: "USDC"
   network: "eip155:8453"
   payment_signature_header: PAYMENT-SIGNATURE
 ```
 
 - `network` is a **CAIP-2** chain identifier (`<namespace>:<reference>`), so a reader knows which chain settles the payment without a sentence of prose.
-- `amount` is a decimal **string** in the units the asset defines; a float would round and a rounded price is a wrong price.
+- `amount` is an integer **string** (`^[0-9]+$`) in the smallest unit the asset defines — `2000` for 0.002 USDC, never `0.002`. A float would round and a rounded price is a wrong price, so the scale lives in the asset, not in the number.
 - `payment_signature_header` is fixed at `PAYMENT-SIGNATURE` for x402 v2 request signing.
 - The registry stores the **offer**: an amount, an asset, a chain. It never stores a signature, a wallet address, a key or a receipt — those belong to the caller's runtime and to the payment rail.
 

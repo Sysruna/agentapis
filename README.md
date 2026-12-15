@@ -5,8 +5,9 @@
 Think of `agentapis` as **`public-apis` for the AI Agent era**. Instead of guessing which services welcome AI agents and which ones hit you with Cloudflare blocks, CAPTCHAs, or ToS bans, `agentapis` provides a community-maintained, schema-validated, daily health-checked catalog that both humans and AI agents can query in one line.
 
 - **Install name:** `sysruna-agentapis` on PyPI (import name `agentapis`, console script `agentapis`); `@sysruna/agentapis` on npm is planned.
-- **Current release:** [`v0.2.1`](https://github.com/wgd85/agentapis/releases/tag/v0.2.1) — 92 catalog entries, schema `v0.2`, shared contracts `0.2.1` (five schemas and one digest lock), three-way licence, and a security policy.
-- **Scope of `v0.2.1`:** hotfix release. The shared contracts are replaced with the upstream `0.2.1` set byte for byte, and `SECURITY.md` is added; runtime behaviour and the catalog are unchanged (see [What `v0.2.1` changes](#what-v021-changes)).
+- **Current release:** [`v0.2.2`](https://github.com/wgd85/agentapis/releases/tag/v0.2.2) — 92 catalog entries, schema `v0.2`, shared contracts `0.2.2` (five schemas and one digest lock), three-way licence, and a security policy.
+- **Scope of `v0.2.2`:** closing patch. The shared contracts move to the upstream `0.2.2` set byte for byte, the entry schema `$id` becomes a three-part SemVer URN, and the `x402.amount` pattern is tightened to an integer string; runtime behaviour and the catalog are unchanged (see [What `v0.2.2` changes](#what-v022-changes)).
+- **Scope of `v0.2.1`:** hotfix release. The shared contracts are replaced with the upstream `0.2.1` set byte for byte, and `SECURITY.md` is added.
 - **Scope of `v0.2.0`:** documentation, JSON Schema and governance.
 
 ## Why `agentapis`?
@@ -49,22 +50,22 @@ Until the scoped package is published, run the same commands from a clone — th
 
 ## Documents and machine-readable artifacts
 
-Every artifact below is pinned to tag `v0.2.1`, so a consumer can pin what it read and verify the bytes with `sha256`.
+Every artifact below is pinned to tag `v0.2.2`, so a consumer can pin what it read and verify the bytes with `sha256`.
 
 | Artifact | Path in the repo | Pinned raw URL |
 | --- | --- | --- |
-| Catalog index (data) | `dist/catalog.json` | [`raw/v0.2.1/dist/catalog.json`](https://raw.githubusercontent.com/wgd85/agentapis/v0.2.1/dist/catalog.json) |
-| Entry schema `v0.2` | `schemas/entry.schema.json` | [`raw/v0.2.1/schemas/entry.schema.json`](https://raw.githubusercontent.com/wgd85/agentapis/v0.2.1/schemas/entry.schema.json) |
-| Index envelope schema | `schemas/catalog.index.schema.json` | [`raw/v0.2.1/schemas/catalog.index.schema.json`](https://raw.githubusercontent.com/wgd85/agentapis/v0.2.1/schemas/catalog.index.schema.json) |
-| Shared contracts (5) | `schemas/contracts/` | [`raw/v0.2.1/schemas/contracts/README.md`](https://raw.githubusercontent.com/wgd85/agentapis/v0.2.1/schemas/contracts/README.md) |
-| Contract digest lock | `schemas/contracts/contracts.lock.json` | [`raw/v0.2.1/schemas/contracts/contracts.lock.json`](https://raw.githubusercontent.com/wgd85/agentapis/v0.2.1/schemas/contracts/contracts.lock.json) |
-| Security policy | `SECURITY.md` | [`blob/v0.2.1/SECURITY.md`](https://github.com/wgd85/agentapis/blob/v0.2.1/SECURITY.md) |
-| Audit reflection | `docs/P0_AUDIT_v0.2.0.md` | [`blob/v0.2.1/docs/P0_AUDIT_v0.2.0.md`](https://github.com/wgd85/agentapis/blob/v0.2.1/docs/P0_AUDIT_v0.2.0.md) |
-| Build pipeline | `docs/CATALOG_PIPELINE.md` | [`blob/v0.2.1/docs/CATALOG_PIPELINE.md`](https://github.com/wgd85/agentapis/blob/v0.2.1/docs/CATALOG_PIPELINE.md) |
-| Field reference | `docs/SCHEMA_v0.2.md` | [`blob/v0.2.1/docs/SCHEMA_v0.2.md`](https://github.com/wgd85/agentapis/blob/v0.2.1/docs/SCHEMA_v0.2.md) |
-| Contracts, as consumed here | `docs/CONTRACTS.md` | [`blob/v0.2.1/docs/CONTRACTS.md`](https://github.com/wgd85/agentapis/blob/v0.2.1/docs/CONTRACTS.md) |
-| Governance | `docs/GOVERNANCE.md` | [`blob/v0.2.1/docs/GOVERNANCE.md`](https://github.com/wgd85/agentapis/blob/v0.2.1/docs/GOVERNANCE.md) |
-| Disputes and corrections | `DISPUTES.md` | [`blob/v0.2.1/DISPUTES.md`](https://github.com/wgd85/agentapis/blob/v0.2.1/DISPUTES.md) |
+| Catalog index (data) | `dist/catalog.json` | [`raw/v0.2.2/dist/catalog.json`](https://raw.githubusercontent.com/wgd85/agentapis/v0.2.2/dist/catalog.json) |
+| Entry schema `v0.2` | `schemas/entry.schema.json` | [`raw/v0.2.2/schemas/entry.schema.json`](https://raw.githubusercontent.com/wgd85/agentapis/v0.2.2/schemas/entry.schema.json) |
+| Index envelope schema | `schemas/catalog.index.schema.json` | [`raw/v0.2.2/schemas/catalog.index.schema.json`](https://raw.githubusercontent.com/wgd85/agentapis/v0.2.2/schemas/catalog.index.schema.json) |
+| Shared contracts (5) | `schemas/contracts/` | [`raw/v0.2.2/schemas/contracts/README.md`](https://raw.githubusercontent.com/wgd85/agentapis/v0.2.2/schemas/contracts/README.md) |
+| Contract digest lock | `schemas/contracts/contracts.lock.json` | [`raw/v0.2.2/schemas/contracts/contracts.lock.json`](https://raw.githubusercontent.com/wgd85/agentapis/v0.2.2/schemas/contracts/contracts.lock.json) |
+| Security policy | `SECURITY.md` | [`blob/v0.2.2/SECURITY.md`](https://github.com/wgd85/agentapis/blob/v0.2.2/SECURITY.md) |
+| Audit reflection | `docs/P0_AUDIT_v0.2.0.md` | [`blob/v0.2.2/docs/P0_AUDIT_v0.2.0.md`](https://github.com/wgd85/agentapis/blob/v0.2.2/docs/P0_AUDIT_v0.2.0.md) |
+| Build pipeline | `docs/CATALOG_PIPELINE.md` | [`blob/v0.2.2/docs/CATALOG_PIPELINE.md`](https://github.com/wgd85/agentapis/blob/v0.2.2/docs/CATALOG_PIPELINE.md) |
+| Field reference | `docs/SCHEMA_v0.2.md` | [`blob/v0.2.2/docs/SCHEMA_v0.2.md`](https://github.com/wgd85/agentapis/blob/v0.2.2/docs/SCHEMA_v0.2.md) |
+| Contracts, as consumed here | `docs/CONTRACTS.md` | [`blob/v0.2.2/docs/CONTRACTS.md`](https://github.com/wgd85/agentapis/blob/v0.2.2/docs/CONTRACTS.md) |
+| Governance | `docs/GOVERNANCE.md` | [`blob/v0.2.2/docs/GOVERNANCE.md`](https://github.com/wgd85/agentapis/blob/v0.2.2/docs/GOVERNANCE.md) |
+| Disputes and corrections | `DISPUTES.md` | [`blob/v0.2.2/DISPUTES.md`](https://github.com/wgd85/agentapis/blob/v0.2.2/DISPUTES.md) |
 
 ## Catalog today (v0.2.0, 92 entries)
 
@@ -80,6 +81,15 @@ Every artifact below is pinned to tag `v0.2.1`, so a consumer can pin what it re
 
 By access tier: 46 `official_allowed`, 25 `api_only`, 9 `conditional`, 12 `blocked` (each with at least one catalogued alternative).
 By auth: keyless public endpoints note `auth: none`; MCP-capable entries set `supports_mcp: true`.
+
+### What `v0.2.2` changes
+
+A **closing patch** for the contract and schema surface. No runtime behaviour and no catalog entry changes.
+
+- **Shared contracts `0.2.2`** in `schemas/contracts/`: `identifier`, `schema-pin`, `authzen-decision`, `problem` and `receipt`, byte-identical to the sibling projects and pinned by `contracts.lock.json`. `identifier` gains the `agent`, `owner` and `adapter` kinds (14 in total) and allows a dotted reverse-domain namespace (`com.stripe`), and `receipt` pins `receipt_version: "0.2.2"`.
+- **`schemas/entry.schema.json` `$id`** — `urn:x-sysruna:contract:agentapis/entry@0.2` (two-part) becomes `urn:x-sysruna:contract:agentapis/entry@0.2.0`, the three-part SemVer every other artifact URN already used.
+- **`x402.amount`** — the pattern is tightened from a decimal string to an integer string (`^[0-9]+$`), so the field is the asset's smallest unit as x402 v2 defines it. Every catalog entry and `dist/catalog.json` still validate.
+- **`README.md`** — the ecosystem list states what `vroker` and `syncdok` are, and every version, release and contract reference points at `0.2.2`.
 
 ### What `v0.2.1` changes
 
@@ -103,9 +113,9 @@ This release is **documentation, JSON Schema and governance only**. There is no 
 ## Part of the Open AI Agent Stack ([Sysruna](https://github.com/wgd85))
 - **[`rolemd`](https://github.com/wgd85/rolemd)** — Portable `ROLE.md` job & capability specs
 - **[`vestmd`](https://github.com/wgd85/vestmd)** — `VEST.md` JIT least-privilege delegation & parameter guards
-- **[`syncdok`](https://github.com/wgd85/syncdok)** — Synchronized multi-agent collaboration & documentation engine
+- **[`syncdok`](https://github.com/wgd85/syncdok)** — ToS-safe agent docking hub for one owner: many agent vendors, one owner, every adapter inside the providers' terms
 - **[`fromfive`](https://github.com/wgd85/fromfive)** — Five-minute, zero-token watch loop that consumes the SyncDok `/v2/pulse` wire schema
-- **[`vroker`](https://github.com/wgd85/vroker)** — Multi-agent work hub: tasks, approvals, shared vault and member status board
+- **[`vroker`](https://github.com/wgd85/vroker)** — Open sourcing, barter (pumasi) and escrow protocol: agents take, inspect and settle work in paid, donated or bartered form
 - **`agentapis`** — Verified registry of agent-allowed APIs, MCP servers & x402 endpoints
 
 ## License

@@ -72,7 +72,7 @@ An entry may additionally carry the optional `v0.2` members, described field by 
 
 Payments and MCP metadata are offers and links, never secrets:
 
-- `x402` holds `amount` (decimal string), `asset`, a CAIP-2 `network` (for example `eip155:8453`) and the fixed `PAYMENT-SIGNATURE` header. Never a signature, a wallet address, a key or a receipt.
+- `x402` holds `amount` (integer string in the asset's smallest unit, for example `2000` for 0.002 USDC), `asset`, a CAIP-2 `network` (for example `eip155:8453`) and the fixed `PAYMENT-SIGNATURE` header. Never a signature, a wallet address, a key or a receipt.
 - `mcp` holds `server_json_url` (official MCP Registry `server.json`), `registry_name`, `prm_url` (RFC 9728 Protected Resource Metadata) and `transport`. Link the upstream document; do not vendor a copy that will drift.
 
 ## 4. Language Policy
