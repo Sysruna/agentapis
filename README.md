@@ -4,7 +4,12 @@
 
 Think of `agentapis` as **`public-apis` for the AI Agent era**. Instead of guessing which services welcome AI agents and which ones hit you with Cloudflare blocks, CAPTCHAs, or ToS bans, `agentapis` provides a community-maintained, schema-validated, daily health-checked catalog that both humans and AI agents can query in one line.
 
+- **Install name:** `sysruna-agentapis` on PyPI (import name `agentapis`, console script `agentapis`); `@sysruna/agentapis` on npm is planned.
+- **Current release:** [`v0.2.0`](https://github.com/wgd85/agentapis/releases/tag/v0.2.0) — 92 catalog entries, schema `v0.2`, shared contracts `1.0`, three-way licence.
+- **Scope of `v0.2.0`:** documentation, JSON Schema and governance. No runtime behaviour changed (see [What `v0.2.0` changes](#what-v020-changes)).
+
 ## Why `agentapis`?
+
 Existing MCP directories list thousands of servers without checking whether the upstream service actually permits AI agent access, what auth/payment rail it requires, or what least-privilege guardrails should wrap it. `agentapis` fills that gap with:
 
 1. **4-Tier Agent Access Classification (`agent_access`):**
@@ -15,9 +20,14 @@ Existing MCP directories list thousands of servers without checking whether the 
 2. **Machine-Readable Single-File Index (`dist/catalog.json`):** Drop into any personal AI assistant, MCP router, or agent harness in one line.
 3. **Daily Automated Health-Check CI:** GitHub Actions probes catalog endpoints daily, writes a job summary, and keeps a tracking issue whose state block is compared on the next run — so a new `403` block, a timeout, or a `402 Payment Required` (x402) transition is reported once, when it happens.
 4. **Native [`VEST.md`](https://github.com/wgd85/vestmd) Policy Mapping:** Every entry maps to a recommended least-privilege `VEST.md` policy profile (read-only sandbox vs. HITL-gated write).
+5. **Defensible verdicts (`v0.2`):** every verdict cites a first-party `evidence_url`, decays to `unverified_stale` after 90 days without re-verification, and can be disputed by its own provider under a published [72-hour SLA](DISPUTES.md).
 
 ## Quickstart
+
 ```bash
+# Install the validator/CLI (distribution name is scoped; import name is not)
+pip install sysruna-agentapis
+
 # Validate all catalog/*.yaml entries against schemas/entry.schema.json
 python3 -m agentapis.cli validate
 
@@ -34,7 +44,27 @@ python3 -m agentapis.cli query --category korea-local
 python3 -m agentapis.cli build
 ```
 
-## Catalog today (v0.2.0-alpha, 92 entries)
+Until the scoped package is published, run the same commands from a clone — the package metadata already declares the scoped name.
+
+## Documents and machine-readable artifacts
+
+Every artifact below is pinned to tag `v0.2.0`, so a consumer can pin what it read and verify the bytes with `sha256`.
+
+| Artifact | Path in the repo | Pinned raw URL |
+| --- | --- | --- |
+| Catalog index (data) | `dist/catalog.json` | [`raw/v0.2.0/dist/catalog.json`](https://raw.githubusercontent.com/wgd85/agentapis/v0.2.0/dist/catalog.json) |
+| Entry schema `v0.2` | `schemas/entry.schema.json` | [`raw/v0.2.0/schemas/entry.schema.json`](https://raw.githubusercontent.com/wgd85/agentapis/v0.2.0/schemas/entry.schema.json) |
+| Index envelope schema | `schemas/catalog.index.schema.json` | [`raw/v0.2.0/schemas/catalog.index.schema.json`](https://raw.githubusercontent.com/wgd85/agentapis/v0.2.0/schemas/catalog.index.schema.json) |
+| Shared contracts (4) | `schemas/contracts/` | [`raw/v0.2.0/schemas/contracts/README.md`](https://raw.githubusercontent.com/wgd85/agentapis/v0.2.0/schemas/contracts/README.md) |
+| Contract digest lock | `schemas/contracts/CONTRACTS.lock.json` | [`raw/v0.2.0/schemas/contracts/CONTRACTS.lock.json`](https://raw.githubusercontent.com/wgd85/agentapis/v0.2.0/schemas/contracts/CONTRACTS.lock.json) |
+| Audit reflection | `docs/P0_AUDIT_v0.2.0.md` | [`blob/v0.2.0/docs/P0_AUDIT_v0.2.0.md`](https://github.com/wgd85/agentapis/blob/v0.2.0/docs/P0_AUDIT_v0.2.0.md) |
+| Build pipeline | `docs/CATALOG_PIPELINE.md` | [`blob/v0.2.0/docs/CATALOG_PIPELINE.md`](https://github.com/wgd85/agentapis/blob/v0.2.0/docs/CATALOG_PIPELINE.md) |
+| Field reference | `docs/SCHEMA_v0.2.md` | [`blob/v0.2.0/docs/SCHEMA_v0.2.md`](https://github.com/wgd85/agentapis/blob/v0.2.0/docs/SCHEMA_v0.2.md) |
+| Contracts, as consumed here | `docs/CONTRACTS.md` | [`blob/v0.2.0/docs/CONTRACTS.md`](https://github.com/wgd85/agentapis/blob/v0.2.0/docs/CONTRACTS.md) |
+| Governance | `docs/GOVERNANCE.md` | [`blob/v0.2.0/docs/GOVERNANCE.md`](https://github.com/wgd85/agentapis/blob/v0.2.0/docs/GOVERNANCE.md) |
+| Disputes and corrections | `DISPUTES.md` | [`blob/v0.2.0/DISPUTES.md`](https://github.com/wgd85/agentapis/blob/v0.2.0/DISPUTES.md) |
+
+## Catalog today (v0.2.0, 92 entries)
 
 | category | entries |
 | --- | --- |
@@ -49,21 +79,31 @@ python3 -m agentapis.cli build
 By access tier: 46 `official_allowed`, 25 `api_only`, 9 `conditional`, 12 `blocked` (each with at least one catalogued alternative).
 By auth: keyless public endpoints note `auth: none`; MCP-capable entries set `supports_mcp: true`.
 
-### What v0.2.0-alpha adds
+### What `v0.2.0` changes
 
-- **`korea-local` category** for Korean local, public, and commerce APIs (public data portal, Kakao Local, Naver Open API, TourAPI, law open API, road-name addresses, KOBIS, Seoul open data, DART, KOSIS, ECOS, and more), each merged to one canonical entry instead of one per contributor.
-- **Duplicate consolidation**: the same service proposed under several ids (Kakao Local, data.go.kr, Naver search, TourAPI KorService1/2, AirKorea, Naver Cloud geocoding, juso address API, Coupang, Fiverr) is now a single entry with the merged facts.
-- **HTTPS check**: the two plain-HTTP proposals were re-checked. `law.go.kr` serves the DRF API over HTTPS, so the entry is HTTPS. The Seoul open API host (`openapi.seoul.go.kr:8088`) could not be reached over 80/443 on 2026-12-15, so its entry documents the plain-HTTP endpoint and marks HTTPS as unverified rather than claiming it.
-- **Maintenance set at `rolemd` level**: DCO in `CONTRIBUTING.md`, `.github/CODEOWNERS`, a PR template with an AI-disclosure and human-verification attestation, two issue forms (new API/MCP proposal, block or policy change), and a healthcheck workflow that summarises results and opens or updates a tracking issue on change.
-- **`agentapis.healthreport`**: turns a probe report into a job summary and a change report against the previous run's state, which lives in the tracking issue.
+This release is **documentation, JSON Schema and governance only**. There is no new runtime behaviour: the validator, the healthcheck and the builder keep the same commands, and CI gates 1–3 keep the same tests.
+
+- **Scoped distribution name** (`sysruna-agentapis`, `@sysruna/agentapis`) so the project cannot be confused with an unrelated package of the same bare name.
+- **Three-way licence** — `CC0-1.0` data, `Apache-2.0` code and schemas, `CC-BY-4.0` prose — with `LICENSES/`, [`.reuse/dep5`](.reuse/dep5) and [`NOTICE`](NOTICE), so every path has a machine-readable licence.
+- **Schema `v0.2`** (every member optional, so `v0.1` entries stay valid): `evidence_url`, `verified_at` / `verification_status` (90-day decay), `access_modes[]`, the `x402 v2` payment offer (`amount`, `asset`, CAIP-2 `network`, `PAYMENT-SIGNATURE`), and official MCP metadata (`server.json`, RFC 9728 PRM, transport).
+- **Shared contracts `1.0`** in `schemas/contracts/`: identity (`urn:x-sysruna:…` + `sha256`), AuthZEN 1.0 decisions, RFC 9457/6750 errors, and a common receipt envelope — byte-identical to the sibling projects and pinned by digest.
+- **Dispute and freshness governance:** `DISPUTES.md` (72-hour first review), a dispute issue form, and the 90-day staleness rule.
+- **Governance automation:** a DCO 1.1 workflow and a contract-digest workflow beside the existing three gates.
 
 ## Part of the Open AI Agent Stack ([Sysruna](https://github.com/wgd85))
 - **[`rolemd`](https://github.com/wgd85/rolemd)** — Portable `ROLE.md` job & capability specs
 - **[`vestmd`](https://github.com/wgd85/vestmd)** — `VEST.md` JIT least-privilege delegation & parameter guards
-- **[`synkdok`](https://github.com/wgd85/synkdok)** — Synchronized multi-agent collaboration & documentation engine
+- **[`syncdok`](https://github.com/wgd85/syncdok)** — Synchronized multi-agent collaboration & documentation engine
 - **`agentapis`** — Verified registry of agent-allowed APIs, MCP servers & x402 endpoints
 
 ## License
-- Repository license: **Apache-2.0** — see [LICENSE](./LICENSE)
-- Catalog data (`catalog/`, `dist/catalog.json`): **CC0-1.0** (Public Domain) — see [LICENSE-DATA](./LICENSE-DATA)
-- Validation CLI, schemas, workflows (`agentapis/`, `schemas/`, `.github/`): **Apache-2.0**
+
+- **Repository license:** Apache-2.0 — [`LICENSE`](./LICENSE), [`LICENSES/Apache-2.0.txt`](./LICENSES/Apache-2.0.txt)
+- **Catalog data** (`catalog/`, `dist/catalog.json`): **CC0-1.0** — [`LICENSES/CC0-1.0.txt`](./LICENSES/CC0-1.0.txt)
+- **Documentation** (`docs/`, root Markdown): **CC-BY-4.0** — [`LICENSES/CC-BY-4.0.txt`](./LICENSES/CC-BY-4.0.txt)
+- **Validation CLI, schemas, workflows** (`agentapis/`, `schemas/`, `.github/`): **Apache-2.0**
+- Per-path mapping: [`.reuse/dep5`](.reuse/dep5) (REUSE specification) and [`NOTICE`](NOTICE).
+
+## Status of the catalog data
+
+Catalog entries are dated observations of public, first-party sources, published **`as-is`**: not legal advice, not a warranty, and not a statement about a company beyond the one surface recorded. A provider can dispute a verdict under [`DISPUTES.md`](DISPUTES.md) and gets a first review within 72 hours. Nothing here describes how to bypass a block; a blocked surface is recorded with a compliant alternative.

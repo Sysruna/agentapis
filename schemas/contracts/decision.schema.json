@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:x-sysruna:contract:sysruna/decision@1.0",
+  "title": "Sysruna authorization decision contract (AuthZEN 1.0, v1.0)",
+  "description": "One policy evaluation result, shaped after the OpenID AuthZEN Authorization API 1.0 Access Evaluation response. A policy refusal is NOT an HTTP error: the endpoint answers HTTP 200 with {\"decision\": false}. Transport, authentication and system failures use the problem contract (RFC 9457) instead.",
+  "schema_version": "1.0",
+  "license": "Apache-2.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "decision"
+  ],
+  "properties": {
+    "decision": {
+      "type": "boolean",
+      "description": "true allows, false refuses. A refusal is a successful evaluation, never a 4xx/5xx response."
+    },
+    "context": {
+      "type": "object",
+      "description": "AuthZEN context: free-form, consumer-defined advice explaining the decision. Must never contain a secret value; reference secrets by name only.",
+      "additionalProperties": true,
+      "properties": {
+        "reason": {
+          "type": "string",
+          "description": "Machine-readable reason code, for example role_forbid_rule or hitl_gate_required."
+        },
+        "advice": {
+          "type": "string",
+          "description": "Human-readable next step, for example which human gate must approve."
+        }
+      }
+    },
+    "policy_ref": {
+      "type": "object",
+      "description": "Identity contract reference to the policy bundle that produced this decision. Optional, but recommended so a caller can pin what it was judged against.",
+      "required": [
+        "urn",
+        "sha256"
+      ],
+      "properties": {
+        "urn": {
+          "type": "string",
+          "pattern": "^urn:x-sysruna:(contract|policy|role):[a-z0-9][a-z0-9._/-]*[a-z0-9]@[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.]+)?$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "trace_id": {
+      "type": "string",
+      "description": "Correlation id shared with the caller's request log. Also appears in the problem contract for error paths.",
+      "maxLength": 128
+    }
+  }
+}

@@ -1,0 +1,75 @@
+name: Shared contracts — structure and digest lock
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  contracts:
+    name: Validate contracts and verify the digest lock
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install jsonschema
+        run: pip install jsonschema
+
+      - name: Validate every contract schema is a valid Draft 2020-12 schema
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          from jsonschema import Draft202012Validator
+
+          root = pathlib.Path("schemas/contracts")
+          files = sorted(root.glob("*.schema.json"))
+          assert files, "no contract schema found"
+          for path in files:
+              doc = json.loads(path.read_text(encoding="utf-8"))
+              assert doc.get("$schema") == "https://json-schema.org/draft/2020-12/schema", (
+                  f"{path}: $schema must be JSON Schema Draft 2020-12"
+              )
+              assert str(doc.get("$id", "")).startswith("urn:x-sysruna:contract:"), (
+                  f"{path}: $id must be a urn:x-sysruna:contract: identifier"
+              )
+              assert doc.get("schema_version") == "1.0", f"{path}: schema_version must be 1.0"
+              Draft202012Validator.check_schema(doc)
+              print(f"ok: {path} ({doc['$id']})")
+          PY
+
+      - name: Verify the digest lock
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib, sys
+
+          lock_path = pathlib.Path("schemas/contracts/CONTRACTS.lock.json")
+          lock = json.loads(lock_path.read_text(encoding="utf-8"))
+          failures = []
+          for item in lock["contracts"]:
+              path = pathlib.Path(item["path"])
+              if not path.is_file():
+                  failures.append(f"{path}: listed in the lock but missing")
+                  continue
+              digest = "sha256:" + hashlib.sha256(path.read_bytes()).hexdigest()
+              if digest != item["sha256"]:
+                  failures.append(f"{path}: lock says {item['sha256']}, file is {digest}")
+                  continue
+              if item.get("urn"):
+                  doc = json.loads(path.read_text(encoding="utf-8"))
+                  if doc.get("$id") != item["urn"]:
+                      failures.append(f"{path}: $id {doc.get('$id')} does not match locked urn {item['urn']}")
+              print(f"ok: {path} {digest}")
+          if failures:
+              print("CONTRACT DIGEST CHECK FAILED")
+              for line in failures:
+                  print("  -", line)
+              sys.exit(1)
+          print("All contract digests match schemas/contracts/CONTRACTS.lock.json.")
+          PY

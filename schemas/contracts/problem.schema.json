@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:x-sysruna:contract:sysruna/problem@1.0",
+  "title": "Sysruna transport error contract (RFC 9457 problem details, v1.0)",
+  "description": "Every transport, authentication or system error is returned as application/problem+json per RFC 9457, extended with retryable and trace_id. A 401 additionally carries an RFC 6750 WWW-Authenticate challenge. A policy refusal must NOT use this contract: it is HTTP 200 with the decision contract.",
+  "schema_version": "1.0",
+  "license": "Apache-2.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "title",
+    "status"
+  ],
+  "properties": {
+    "type": {
+      "type": "string",
+      "description": "Stable problem-type URI. Use about:blank only when no more specific type exists. It should resolve to human documentation of the type.",
+      "format": "uri-reference"
+    },
+    "title": {
+      "type": "string",
+      "description": "Short, human-readable summary of the problem type. Stable for a given type."
+    },
+    "status": {
+      "type": "integer",
+      "description": "HTTP status code generated for this occurrence.",
+      "minimum": 400,
+      "maximum": 599
+    },
+    "detail": {
+      "type": "string",
+      "description": "Occurrence-specific explanation. Must not echo credentials, tokens or personal data."
+    },
+    "instance": {
+      "type": "string",
+      "description": "URI reference identifying this occurrence, usually the request path plus trace id.",
+      "format": "uri-reference"
+    },
+    "retryable": {
+      "type": "boolean",
+      "description": "true when the identical request may succeed later without changing the payload."
+    },
+    "trace_id": {
+      "type": "string",
+      "description": "Correlation id shared with the caller's request log and with the decision contract.",
+      "maxLength": 128
+    },
+    "errors": {
+      "type": "array",
+      "description": "Field-level validation details for 400/422 responses.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "pointer",
+          "detail"
+        ],
+        "properties": {
+          "pointer": {
+            "type": "string",
+            "description": "JSON Pointer (RFC 6901) into the rejected request body."
+          },
+          "detail": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

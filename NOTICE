@@ -1,0 +1,58 @@
+agentapis — the open, machine-readable registry of APIs, MCP servers and x402
+services that are allowed (or blocked) for AI agents.
+Copyright 2026 agentapis Contributors
+
+Licensed under a three-way licence model:
+
+  catalog/**, dist/**                     CC0-1.0   (LICENSES/CC0-1.0.txt)
+  agentapis/**, schemas/**, tests/**,     Apache-2.0 (LICENSES/Apache-2.0.txt)
+  .github/**
+  docs/**, root Markdown                  CC-BY-4.0  (LICENSES/CC-BY-4.0.txt)
+
+The machine-readable mapping for files without a per-file header is
+.reuse/dep5, which follows the REUSE specification.
+
+Upstream standards and specifications referenced by this project
+(quoted or implemented as vocabulary; no third-party code is vendored):
+
+1. JSON Schema — JSON Schema 2020-12
+   Source: JSON Schema Org (BSD-3-Clause for the specification text)
+   Reference: https://json-schema.org/draft/2020-12/
+
+2. RFC 9457 — Problem Details for HTTP APIs
+   Source: IETF (IETF Trust Legal Provisions; code components BSD-3-Clause)
+   Reference: https://www.rfc-editor.org/rfc/rfc9457
+
+3. RFC 6750 — The OAuth 2.0 Authorization Framework: Bearer Token Usage
+   Source: IETF
+   Reference: https://www.rfc-editor.org/rfc/rfc6750
+
+4. RFC 9728 — OAuth 2.0 Protected Resource Metadata
+   Source: IETF
+   Reference: https://www.rfc-editor.org/rfc/rfc9728
+
+5. OpenID AuthZEN Authorization API 1.0 (Access Evaluation)
+   Source: OpenID Foundation
+   Reference: https://openid.net/specs/authorization-api-1_0.html
+
+6. x402 — HTTP 402 payment protocol (v2 payment vocabulary)
+   Source: x402 project / Linux Foundation
+   Reference: https://www.x402.org/
+
+7. Model Context Protocol and the official MCP Registry server.json
+   Source: Model Context Protocol project
+   Reference: https://modelcontextprotocol.io/  and  https://registry.modelcontextprotocol.io/
+
+8. CAIP-2 — Chain Agnostic Improvement Proposal: Blockchain ID Specification
+   Source: Chain Agnostic Standards Alliance
+   Reference: https://chainagnostic.org/CAIPs/caip-2
+
+9. Creative Commons CC0 1.0 and CC BY 4.0 licence texts
+   Source: Creative Commons
+   Reference: https://creativecommons.org/publicdomain/zero/1.0/  and
+              https://creativecommons.org/licenses/by/4.0/
+
+Service names, product names and trademarks mentioned in catalog entries are
+the property of their respective owners and are used descriptively, to
+identify the service being classified. Mention of a service is not an
+endorsement by, or an affiliation with, its owner.

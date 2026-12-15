@@ -1,0 +1,47 @@
+{
+  "contract_set": "sysruna-lightweight-contracts",
+  "version": "1.0",
+  "tag": "v0.2.0",
+  "note": "Byte-identical to every sibling repository of the open agent stack. Digest is sha256 over the exact committed bytes.",
+  "generated_at": "2026-12-15",
+  "contracts": [
+    {
+      "contract": "identity",
+      "path": "schemas/contracts/identity.schema.json",
+      "sha256": "sha256:e4a7cf27e87acd0706f0bd33d6f6a1f108d5cce5716442272be26adf60fdbbf6",
+      "raw_url": "https://raw.githubusercontent.com/wgd85/agentapis/v0.2.0/schemas/contracts/identity.schema.json",
+      "urn": "urn:x-sysruna:contract:sysruna/identity@1.0",
+      "schema_version": "1.0"
+    },
+    {
+      "contract": "decision",
+      "path": "schemas/contracts/decision.schema.json",
+      "sha256": "sha256:9ee61ec033f2f8be41df0ca7d92863e51c84a3aa766a122f2c8826de0279ef67",
+      "raw_url": "https://raw.githubusercontent.com/wgd85/agentapis/v0.2.0/schemas/contracts/decision.schema.json",
+      "urn": "urn:x-sysruna:contract:sysruna/decision@1.0",
+      "schema_version": "1.0"
+    },
+    {
+      "contract": "problem",
+      "path": "schemas/contracts/problem.schema.json",
+      "sha256": "sha256:df982f44fd096d0d14cfeec4bde375382eb9ff7c403551362556d2ed28483f74",
+      "raw_url": "https://raw.githubusercontent.com/wgd85/agentapis/v0.2.0/schemas/contracts/problem.schema.json",
+      "urn": "urn:x-sysruna:contract:sysruna/problem@1.0",
+      "schema_version": "1.0"
+    },
+    {
+      "contract": "receipt",
+      "path": "schemas/contracts/receipt.schema.json",
+      "sha256": "sha256:eb90d7ffd8ed5c209e36c2c97949f716bbcd9bf4f23baf5f82c98995550453ce",
+      "raw_url": "https://raw.githubusercontent.com/wgd85/agentapis/v0.2.0/schemas/contracts/receipt.schema.json",
+      "urn": "urn:x-sysruna:contract:sysruna/receipt@1.0",
+      "schema_version": "1.0"
+    },
+    {
+      "contract": "readme",
+      "path": "schemas/contracts/README.md",
+      "sha256": "sha256:e62ff382395a089534c609607154fe9795525e81787049f84184687eed15f073",
+      "raw_url": "https://raw.githubusercontent.com/wgd85/agentapis/v0.2.0/schemas/contracts/README.md"
+    }
+  ]
+}

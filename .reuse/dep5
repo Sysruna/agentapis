@@ -1,0 +1,26 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: agentapis
+Upstream-Contact: https://github.com/wgd85/agentapis/issues
+Source: https://github.com/wgd85/agentapis
+
+Files: *
+Copyright: 2026 agentapis Contributors
+License: Apache-2.0
+
+Files: catalog/*
+ dist/*
+Copyright: 2026 agentapis Contributors
+License: CC0-1.0
+
+Files: docs/*
+ README.md
+ CONTRIBUTING.md
+ DISPUTES.md
+ CHANGELOG.md
+ NOTICE
+Copyright: 2026 agentapis Contributors
+License: CC-BY-4.0
+
+Files: schemas/*
+Copyright: 2026 agentapis Contributors
+License: Apache-2.0

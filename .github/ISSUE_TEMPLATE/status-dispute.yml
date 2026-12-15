@@ -1,0 +1,78 @@
+name: Change or dispute a catalog entry
+description: Ask for a verdict to be corrected, downgraded, re-verified, or removed. Service providers and third parties both welcome.
+title: "[dispute] <entry id>: "
+labels: ["dispute"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This form starts the clock described in [DISPUTES.md](../blob/main/DISPUTES.md): acknowledgement within 24 hours, first review within 72 hours.
+        Please do not include credentials, customer data or personal data. A link to your published terms is always better than a screenshot of them.
+  - type: input
+    id: entry
+    attributes:
+      label: Entry id
+      placeholder: "example-api"
+    validations:
+      required: true
+  - type: dropdown
+    id: current
+    attributes:
+      label: Current verdict in the catalog
+      options:
+        - official_allowed
+        - api_only
+        - conditional
+        - blocked
+        - not about agent_access (a field or link is wrong)
+    validations:
+      required: true
+  - type: dropdown
+    id: requested
+    attributes:
+      label: Verdict you believe is correct
+      options:
+        - official_allowed
+        - api_only
+        - conditional
+        - blocked
+        - I only want a link, note or date corrected
+    validations:
+      required: true
+  - type: input
+    id: evidence
+    attributes:
+      label: First-party source URL
+      description: Your own terms, developer documentation, pricing page or API docs. A press release is acceptable evidence for a launch, not for a permission.
+      placeholder: "https://example.com/legal/api-terms"
+    validations:
+      required: true
+  - type: textarea
+    id: rationale
+    attributes:
+      label: What the source says
+      description: Quote the sentence that permits or prohibits automated agent access, and say when it took effect.
+    validations:
+      required: true
+  - type: dropdown
+    id: standing
+    attributes:
+      label: Your standing
+      description: This affects priority, not the outcome.
+      options:
+        - I am the service provider or an authorised representative
+        - I represent the service provider
+        - I am a third party reporting a change
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: The source above is first-party (the vendor's own published material), not a third-party summary.
+          required: true
+        - label: I have redacted all credentials, private hosts and personal data from this report.
+          required: true
+        - label: I understand that a verdict is a dated observation, that entries are corrected and marked unverified rather than silently deleted, and that the same evidence standard applies to my request.
+          required: true

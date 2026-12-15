@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:x-sysruna:contract:agentapis/catalog-index@0.2",
+  "title": "agentapis compiled index (dist/catalog.json)",
+  "description": "Envelope of the generated single-file index. v1 is what the current builder writes; every v2 member is optional so a v1 file remains valid. The index is generated from catalog/*.yaml and is never hand-edited.",
+  "schema_version": "0.2",
+  "license": "CC0-1.0",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "license",
+    "total_entries",
+    "entries"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "description": "Index format: agentapis/v<MAJOR>. Consumers must refuse a major version they do not know.",
+      "pattern": "^agentapis/v[0-9]+$"
+    },
+    "license": {
+      "type": "string",
+      "const": "CC0-1.0",
+      "description": "Data licence of this file. The generator, not a reader, decides it."
+    },
+    "total_entries": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Must equal entries.length; a mismatch is a build failure, not a consumer problem."
+    },
+    "counts_by_access": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "counts_by_category": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "entries": {
+      "type": "array",
+      "description": "Catalog entries, each validated against schemas/entry.schema.json before the index is written.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "category",
+          "agent_access",
+          "auth",
+          "pricing",
+          "supports_mcp",
+          "supports_x402",
+          "docs_url",
+          "recommended_vest_policy",
+          "notes"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "v2. RFC 3339 UTC build time."
+    },
+    "generator": {
+      "type": "object",
+      "description": "v2. Name and version of the tool that produced the file, so a digest can be attributed to a generator.",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "version"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      }
+    },
+    "schema_url": {
+      "type": "string",
+      "pattern": "^https://",
+      "description": "v2. Pinned raw URL of the entry schema the index was validated against."
+    },
+    "digest": {
+      "type": "object",
+      "description": "v2. Digest of entries serialised canonically (sorted keys, no insignificant whitespace), so a consumer can pin the data without pinning file formatting.",
+      "additionalProperties": false,
+      "required": [
+        "alg",
+        "value"
+      ],
+      "properties": {
+        "alg": {
+          "const": "sha256"
+        },
+        "value": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    }
+  }
+}

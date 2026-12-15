@@ -1,7 +1,10 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://agentapis.org/schemas/entry.v1.schema.json",
-  "title": "agentapis v1 Catalog Entry",
+  "$id": "urn:x-sysruna:contract:agentapis/entry@0.2",
+  "title": "agentapis catalog entry (v0.2)",
+  "description": "One service in the catalog. Required members are what a consumer needs to route a call. Members marked v0.2 are optional additions: an entry that omits them is a v0.1 entry and remains valid. The normative prose for each member is docs/SCHEMA_v0.2.md.",
+  "schema_version": "0.2",
+  "license": "Apache-2.0",
   "type": "object",
   "required": [
     "id",
@@ -17,13 +20,20 @@
     "notes"
   ],
   "properties": {
+    "schema_version": {
+      "type": "string",
+      "description": "v0.2. Present when the entry uses any v0.2 member. Omitted entries are read as v0.1.",
+      "pattern": "^[0-9]+\\.[0-9]+$"
+    },
     "id": {
       "type": "string",
+      "description": "Kebab-case slug, globally unique, stable forever. Never reused after deprecation.",
       "pattern": "^[a-z0-9-]+$"
     },
     "name": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "description": "English descriptor first, so the entry stays searchable for a non-Korean reader."
     },
     "category": {
       "enum": [
@@ -42,7 +52,8 @@
         "api_only",
         "conditional",
         "blocked"
-      ]
+      ],
+      "description": "Human-facing verdict. A blocked verdict must be supported by evidence_url and alternatives[]."
     },
     "auth": {
       "enum": [
@@ -71,13 +82,15 @@
     },
     "docs_url": {
       "type": "string",
-      "pattern": "^https://"
+      "pattern": "^https://",
+      "description": "First-party documentation. HTTPS only."
     },
     "healthcheck_url": {
       "type": [
         "string",
         "null"
-      ]
+      ],
+      "description": "Unauthenticated GET endpoint that answers 2xx/3xx, or null. An endpoint that answers 401/403 without a key belongs in notes, not here."
     },
     "recommended_vest_policy": {
       "enum": [
@@ -93,13 +106,109 @@
     },
     "alternatives": {
       "type": "array",
+      "description": "Compliant alternatives for a blocked surface. Every id must resolve inside the catalog.",
       "items": {
         "type": "string"
       }
     },
     "notes": {
       "type": "string",
-      "minLength": 5
+      "minLength": 5,
+      "description": "One or two lines on policy, quota and real pitfalls. No secrets, no personal data."
+    },
+    "evidence_url": {
+      "type": "string",
+      "pattern": "^https://",
+      "description": "v0.2. First-party source that supports agent_access: vendor ToS, developer terms, robots policy, pricing page, API documentation. A third-party summary is not evidence."
+    },
+    "verified_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "description": "v0.2. Date the primary source was last read. Not the date the entry was edited."
+    },
+    "verification_status": {
+      "enum": [
+        "verified",
+        "unverified_new",
+        "unverified_stale"
+      ],
+      "description": "v0.2. Derived from verified_at: no date means unverified_new, more than 90 days old means unverified_stale. A stale verdict is displayed as stale, never silently upgraded."
+    },
+    "access_modes": {
+      "type": "array",
+      "description": "v0.2. Machine-facing routes an agent loader may take. See docs/CATALOG_PIPELINE.md for the fixed mapping to loader tiers.",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "official_api",
+          "oauth2_mcp",
+          "x402_pay_per_call",
+          "local_official_cli",
+          "blocked_consumer_session"
+        ]
+      }
+    },
+    "x402": {
+      "type": "object",
+      "description": "v0.2. x402 v2 payment terms as an offer. Never a signature, a wallet address or a key.",
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "2"
+        },
+        "amount": {
+          "type": "string",
+          "pattern": "^[0-9]+(\\.[0-9]+)?$",
+          "description": "Decimal string in the asset's smallest unit as defined by x402 v2; never a float."
+        },
+        "asset": {
+          "type": "string",
+          "description": "Asset identifier (address or ticker) as the network defines it."
+        },
+        "network": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+:[A-Za-z0-9._-]+$",
+          "description": "CAIP-2 chain identifier, e.g. eip155:8453."
+        },
+        "payment_signature_header": {
+          "const": "PAYMENT-SIGNATURE"
+        },
+        "receipt_header": {
+          "type": "string",
+          "description": "Response header that carries the payment receipt, when the service names one."
+        }
+      }
+    },
+    "mcp": {
+      "type": "object",
+      "description": "v0.2. Official MCP discovery metadata.",
+      "additionalProperties": false,
+      "properties": {
+        "server_json_url": {
+          "type": "string",
+          "pattern": "^https://",
+          "description": "Pinned raw URL of the official MCP Registry server.json entry."
+        },
+        "registry_name": {
+          "type": "string",
+          "description": "Registry name in the form namespace/name@version."
+        },
+        "prm_url": {
+          "type": "string",
+          "pattern": "^https://",
+          "description": "RFC 9728 Protected Resource Metadata document, when the server is a protected resource."
+        },
+        "transport": {
+          "enum": [
+            "stdio",
+            "streamable-http",
+            "sse"
+          ]
+        }
+      }
     }
   }
 }
