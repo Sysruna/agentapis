@@ -12,6 +12,10 @@ git commit -s -m "feat(catalog): add <service-id>"
 
 The CI does not merge a commit without it.
 
+## Contribution Licensing
+
+By submitting a pull request, you agree that your contribution is licensed under the Apache-2.0 License.
+
 ## 2. Adding or Updating an Entry
 
 1. Edit the matching category file under `catalog/*.yaml` (or add a new category file). One entry per service; merge near-duplicates instead of listing the same API twice.

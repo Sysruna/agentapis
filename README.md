@@ -64,5 +64,6 @@ By auth: keyless public endpoints note `auth: none`; MCP-capable entries set `su
 - **`agentapis`** — Verified registry of agent-allowed APIs, MCP servers & x402 endpoints
 
 ## License
-- Catalog data (`catalog/`, `dist/catalog.json`): **CC0-1.0** (Public Domain)
+- Repository license: **Apache-2.0** — see [LICENSE](./LICENSE)
+- Catalog data (`catalog/`, `dist/catalog.json`): **CC0-1.0** (Public Domain) — see [LICENSE-DATA](./LICENSE-DATA)
 - Validation CLI, schemas, workflows (`agentapis/`, `schemas/`, `.github/`): **Apache-2.0**
