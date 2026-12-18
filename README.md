@@ -1,11 +1,47 @@
+<p align="center">
+  <img src="./assets/banner.svg" alt="agentapis — Verified Registry of Agent-Allowed APIs, MCP Servers & x402 Endpoints" width="100%" />
+</p>
+
+<p align="center">
+  <a href="https://github.com/Sysruna/agentapis/actions/workflows/ci.yml"><img src="https://github.com/Sysruna/agentapis/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://github.com/Sysruna/agentapis/actions/workflows/healthcheck.yml"><img src="https://github.com/Sysruna/agentapis/actions/workflows/healthcheck.yml/badge.svg" alt="Daily Healthcheck" /></a>
+  <a href="https://github.com/Sysruna/agentapis/releases/tag/v0.2.2"><img src="https://img.shields.io/badge/Catalog-92%20Entries%20(v0.2.2)-3b82f6?style=flat-square" alt="Catalog v0.2.2" /></a>
+  <a href="./LICENSES/CC0-1.0.txt"><img src="https://img.shields.io/badge/Data-CC0--1.0-10b981?style=flat-square" alt="CC0-1.0 Data" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/Code-Apache_2.0-6366f1?style=flat-square" alt="Apache-2.0" /></a>
+  <a href="./llms.txt"><img src="https://img.shields.io/badge/AI%20Index-llms.txt-22d3ee?style=flat-square" alt="llms.txt" /></a>
+</p>
+
 # agentapis
 
-**The open, machine-readable registry of APIs, MCP servers, and x402 services that are allowed — or blocked — for AI agents.**
+**Think `public-apis` for the AI Agent era — a schema-validated, daily health-checked registry of APIs, MCP servers, and x402 services labeled by actual agent permissions.**
 
-Think of `agentapis` as **`public-apis` for the AI Agent era**. Instead of guessing which services welcome AI agents and which ones hit you with Cloudflare blocks, CAPTCHAs, or ToS bans, `agentapis` provides a community-maintained, schema-validated, daily health-checked catalog that both humans and AI agents can query in one line.
+Instead of letting autonomous agents waste tokens crashing into Cloudflare blocks, CAPTCHAs, or ToS bans, `agentapis` delivers a verified, CC0 public-domain single-file index (`dist/catalog.json`) paired with compliant alternatives and recommended least-privilege [`VEST.md`](https://github.com/Sysruna/vestmd) guardrails.
+
+### What Makes `agentapis` Different?
+
+| Blind Directory Lists | `agentapis` Registry (`v0.2.2`) |
+| :--- | :--- |
+| Assumes every URL can be scraped or called | Explicit **4-tier `agent_access` classification**: `official_allowed`, `api_only`, `conditional`, `blocked` |
+| Stale links & unverified claims | **Daily GitHub Actions healthcheck** + 90-day freshness decay (`unverified_stale`) |
+| Blocked targets left as dead ends | Every `blocked` surface maps directly to **compliant open alternatives** |
+| No machine-readable billing or guardrail hint | Native **`MCP` `server.json`**, **`x402 v2` CAIP-2 offers**, and **Korea local APIs (`korea-local`)** |
+
+### Catalog Verification Pipeline
+
+```mermaid
+flowchart LR
+  YAML["catalog/*.yaml
+(92 First-Party Cited Entries)"] -->|"Schema + Leakcheck"| CI["Daily CI & Healthcheck
+(90d Decay · 72h Disputes)"]
+  CI --> IDX["dist/catalog.json
+(Single-File CC0 Index)"]
+  IDX --> CLI["agentapis CLI / Agent Router
+(--access --mcp --category)"]
+  IDX -.->|"Maps Guardrails"| VEST["VEST.md Sandbox Profile"]
+```
 
 - **Install name:** `sysruna-agentapis` on PyPI (import name `agentapis`, console script `agentapis`); `@sysruna/agentapis` on npm is planned.
-- **Current release:** [`v0.2.2`](https://github.com/Sysruna/agentapis/releases/tag/v0.2.2) — 92 catalog entries, schema `v0.2`, shared contracts `0.2.2` (five schemas and one digest lock), three-way licence, and a security policy.
+- **Current release:** [`v0.2.2`](https://github.com/Sysruna/agentapis/releases/tag/v0.2.2) — 92 catalog entries, schema `v0.2`, shared contracts `0.2.2` (five schemas and one digest lock), three-way licence, security policy, and [`llms.txt`](./llms.txt).
 - **Scope of `v0.2.2`:** closing patch. The shared contracts move to the upstream `0.2.2` set byte for byte, the entry schema `$id` becomes a three-part SemVer URN, and the `x402.amount` pattern is tightened to an integer string; runtime behaviour and the catalog are unchanged (see [What `v0.2.2` changes](#what-v022-changes)).
 - **Scope of `v0.2.1`:** hotfix release. The shared contracts are replaced with the upstream `0.2.1` set byte for byte, and `SECURITY.md` is added.
 - **Scope of `v0.2.0`:** documentation, JSON Schema and governance.
@@ -111,12 +147,16 @@ This release is **documentation, JSON Schema and governance only**. There is no 
 - **Governance automation:** a DCO 1.1 workflow and a contract-digest workflow beside the existing three gates.
 
 ## Part of the Open AI Agent Stack ([Sysruna](https://github.com/Sysruna))
-- **[`rolemd`](https://github.com/Sysruna/rolemd)** — Portable `ROLE.md` job & capability specs
-- **[`vestmd`](https://github.com/Sysruna/vestmd)** — `VEST.md` JIT least-privilege delegation & parameter guards
-- **[`syncdok`](https://github.com/Sysruna/syncdok)** — ToS-safe agent docking hub for one owner: many agent vendors, one owner, every adapter inside the providers' terms
-- **[`fromfive`](https://github.com/Sysruna/fromfive)** — Five-minute, zero-token watch loop that consumes the SyncDok `/v2/pulse` wire schema
-- **[`vroker`](https://github.com/Sysruna/vroker)** — Open sourcing, barter (pumasi) and escrow protocol: agents take, inspect and settle work in paid, donated or bartered form
-- **`agentapis`** — Verified registry of agent-allowed APIs, MCP servers & x402 endpoints
+
+Use `agentapis` standalone in one command, or pair it with the Sysruna stack (machine summary: [`llms.txt`](./llms.txt)):
+
+- **[`ufq-id`](https://github.com/Sysruna/ufq-id)** — Post-quantum ephemeral agent identity (`ML-KEM-768` TOFU + `BLAKE3` ratchet + Redis Lua CAS)
+- **[`rolemd`](https://github.com/Sysruna/rolemd)** — Portable `ROLE.md` job profiles, monotonic safety merge & `SKILL.md` / `AGENTS.md` compiler
+- **[`vestmd`](https://github.com/Sysruna/vestmd)** — `VEST.md` JIT least-privilege delegation, AuthZEN 1.0 & confused-deputy parameter guards
+- **[`agentapis`](https://github.com/Sysruna/agentapis)** — Machine-readable catalog of agent-allowed APIs, MCP servers & x402 endpoints
+- **[`syncdok`](https://github.com/Sysruna/syncdok)** — ToS-safe multi-agent docking hub uniting CLI agents, BYOK APIs & local models for one owner
+- **[`fromfive`](https://github.com/Sysruna/fromfive)** — Standalone personal AI staff & zero-token 5-minute pulse watcher with hard cost circuit breakers
+- **[`vroker`](https://github.com/Sysruna/vroker)** — Open `VROKER.md` protocol for agent sourcing, barter credits & deterministic milestone escrow
 
 ## License
 

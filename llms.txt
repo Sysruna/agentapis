@@ -1,0 +1,25 @@
+# agentapis
+
+> Machine-readable open registry of APIs, MCP servers, and x402 payment services allowed — or blocked — for autonomous AI agents, paired with daily health checks and compliant alternatives.
+
+`agentapis` (PyPI: `sysruna-agentapis`) publishes a CC0-1.0 JSON index (`dist/catalog.json`, 92 entries as of `v0.2.2`) classifying endpoints across 7 categories (`developer-and-code`, `korea-local`, `blocked-with-alternatives`, `productivity-and-docs`, `payments-and-commerce`, `search-and-web`, `data-and-weather`) and 4 access tiers (`official_allowed`, `api_only`, `conditional`, `blocked`).
+
+## Key Capabilities & Governance
+
+- 46 `official_allowed`, 25 `api_only`, 9 `conditional`, 12 `blocked` entries (each blocked surface points to verified alternatives)
+- Supports `x402 v2` (`CAIP-2` network, atomic integer `amount`, `PAYMENT-SIGNATURE`), official `MCP` metadata (`server.json`, RFC 9728 PRM), and `VEST.md` policy profile pointers
+- Every verdict cites a first-party `evidence_url`, decays after 90 days, and honors a 72-hour provider dispute SLA (`DISPUTES.md`)
+- Private IP/host leak guard (`agentapis.leakcheck`) and daily CI probe (`healthcheck.yml`)
+
+## Quickstart Commands
+
+- Validate catalog: `python3 -m agentapis.cli validate`
+- Query MCP-ready open APIs: `python3 -m agentapis.cli query --access official_allowed --mcp`
+- Query Korean local/public APIs: `python3 -m agentapis.cli query --category korea-local`
+- Rebuild JSON index: `python3 -m agentapis.cli build`
+
+## Canonical Files
+
+- [dist/catalog.json](https://raw.githubusercontent.com/Sysruna/agentapis/v0.2.2/dist/catalog.json): Full machine-readable catalog index
+- [schemas/entry.schema.json](https://raw.githubusercontent.com/Sysruna/agentapis/v0.2.2/schemas/entry.schema.json): Entry JSON Schema v0.2
+- [docs/SCHEMA_v0.2.md](https://github.com/Sysruna/agentapis/blob/v0.2.2/docs/SCHEMA_v0.2.md): Field reference
