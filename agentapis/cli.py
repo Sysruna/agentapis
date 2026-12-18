@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 from agentapis.builder import build_catalog_json, query_entries
-from agentapis.healthcheck import check_entry
+from agentapis.healthcheck import check_entries, check_entry
 from agentapis.schema import load_catalog
 
 
@@ -50,7 +50,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.cmd == "healthcheck":
         entries = load_catalog(Path(args.dir))
-        results = [check_entry(e).__dict__ for e in entries]
+        results = [r.__dict__ for r in check_entries(entries)]
         print(json.dumps(results, indent=2, ensure_ascii=False))
         return 0
     return 1

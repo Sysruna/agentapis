@@ -22,11 +22,11 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/wgd85/agentapis"
-Repository = "https://github.com/wgd85/agentapis"
-Changelog = "https://github.com/wgd85/agentapis/blob/main/CHANGELOG.md"
-Governance = "https://github.com/wgd85/agentapis/blob/main/docs/GOVERNANCE.md"
-Disputes = "https://github.com/wgd85/agentapis/blob/main/DISPUTES.md"
+Homepage = "https://github.com/Sysruna/agentapis"
+Repository = "https://github.com/Sysruna/agentapis"
+Changelog = "https://github.com/Sysruna/agentapis/blob/main/CHANGELOG.md"
+Governance = "https://github.com/Sysruna/agentapis/blob/main/docs/GOVERNANCE.md"
+Disputes = "https://github.com/Sysruna/agentapis/blob/main/DISPUTES.md"
 
 [project.scripts]
 agentapis = "agentapis.cli:main"

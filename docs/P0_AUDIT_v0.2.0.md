@@ -12,7 +12,7 @@
 | --- | --- | --- |
 | npm (planned) | `@sysruna/agentapis` | `npx @sysruna/agentapis` |
 | PyPI | `sysruna-agentapis` | `python3 -m agentapis`, console script `agentapis` |
-| GitHub | `wgd85/agentapis` | unchanged |
+| GitHub | `Sysruna/agentapis` | unchanged |
 
 The Python **import name stays `agentapis`**, so every existing command, test and CI step keeps working while the distribution name changes. Status: package metadata updated in `pyproject.toml` (published); npm package is runtime pending.
 

@@ -5,7 +5,7 @@
 Think of `agentapis` as **`public-apis` for the AI Agent era**. Instead of guessing which services welcome AI agents and which ones hit you with Cloudflare blocks, CAPTCHAs, or ToS bans, `agentapis` provides a community-maintained, schema-validated, daily health-checked catalog that both humans and AI agents can query in one line.
 
 - **Install name:** `sysruna-agentapis` on PyPI (import name `agentapis`, console script `agentapis`); `@sysruna/agentapis` on npm is planned.
-- **Current release:** [`v0.2.2`](https://github.com/wgd85/agentapis/releases/tag/v0.2.2) — 92 catalog entries, schema `v0.2`, shared contracts `0.2.2` (five schemas and one digest lock), three-way licence, and a security policy.
+- **Current release:** [`v0.2.2`](https://github.com/Sysruna/agentapis/releases/tag/v0.2.2) — 92 catalog entries, schema `v0.2`, shared contracts `0.2.2` (five schemas and one digest lock), three-way licence, and a security policy.
 - **Scope of `v0.2.2`:** closing patch. The shared contracts move to the upstream `0.2.2` set byte for byte, the entry schema `$id` becomes a three-part SemVer URN, and the `x402.amount` pattern is tightened to an integer string; runtime behaviour and the catalog are unchanged (see [What `v0.2.2` changes](#what-v022-changes)).
 - **Scope of `v0.2.1`:** hotfix release. The shared contracts are replaced with the upstream `0.2.1` set byte for byte, and `SECURITY.md` is added.
 - **Scope of `v0.2.0`:** documentation, JSON Schema and governance.
@@ -21,7 +21,7 @@ Existing MCP directories list thousands of servers without checking whether the 
    - `blocked` — Known WAF/CAPTCHA/ToS-blocked surfaces, paired with **compliant alternatives**.
 2. **Machine-Readable Single-File Index (`dist/catalog.json`):** Drop into any personal AI assistant, MCP router, or agent harness in one line.
 3. **Daily Automated Health-Check CI:** GitHub Actions probes catalog endpoints daily, writes a job summary, and keeps a tracking issue whose state block is compared on the next run — so a new `403` block, a timeout, or a `402 Payment Required` (x402) transition is reported once, when it happens.
-4. **Native [`VEST.md`](https://github.com/wgd85/vestmd) Policy Mapping:** Every entry maps to a recommended least-privilege `VEST.md` policy profile (read-only sandbox vs. HITL-gated write).
+4. **Native [`VEST.md`](https://github.com/Sysruna/vestmd) Policy Mapping:** Every entry maps to a recommended least-privilege `VEST.md` policy profile (read-only sandbox vs. HITL-gated write).
 5. **Defensible verdicts (`v0.2`):** every verdict cites a first-party `evidence_url`, decays to `unverified_stale` after 90 days without re-verification, and can be disputed by its own provider under a published [72-hour SLA](DISPUTES.md).
 
 ## Quickstart
@@ -54,18 +54,18 @@ Every artifact below is pinned to tag `v0.2.2`, so a consumer can pin what it re
 
 | Artifact | Path in the repo | Pinned raw URL |
 | --- | --- | --- |
-| Catalog index (data) | `dist/catalog.json` | [`raw/v0.2.2/dist/catalog.json`](https://raw.githubusercontent.com/wgd85/agentapis/v0.2.2/dist/catalog.json) |
-| Entry schema `v0.2` | `schemas/entry.schema.json` | [`raw/v0.2.2/schemas/entry.schema.json`](https://raw.githubusercontent.com/wgd85/agentapis/v0.2.2/schemas/entry.schema.json) |
-| Index envelope schema | `schemas/catalog.index.schema.json` | [`raw/v0.2.2/schemas/catalog.index.schema.json`](https://raw.githubusercontent.com/wgd85/agentapis/v0.2.2/schemas/catalog.index.schema.json) |
-| Shared contracts (5) | `schemas/contracts/` | [`raw/v0.2.2/schemas/contracts/README.md`](https://raw.githubusercontent.com/wgd85/agentapis/v0.2.2/schemas/contracts/README.md) |
-| Contract digest lock | `schemas/contracts/contracts.lock.json` | [`raw/v0.2.2/schemas/contracts/contracts.lock.json`](https://raw.githubusercontent.com/wgd85/agentapis/v0.2.2/schemas/contracts/contracts.lock.json) |
-| Security policy | `SECURITY.md` | [`blob/v0.2.2/SECURITY.md`](https://github.com/wgd85/agentapis/blob/v0.2.2/SECURITY.md) |
-| Audit reflection | `docs/P0_AUDIT_v0.2.0.md` | [`blob/v0.2.2/docs/P0_AUDIT_v0.2.0.md`](https://github.com/wgd85/agentapis/blob/v0.2.2/docs/P0_AUDIT_v0.2.0.md) |
-| Build pipeline | `docs/CATALOG_PIPELINE.md` | [`blob/v0.2.2/docs/CATALOG_PIPELINE.md`](https://github.com/wgd85/agentapis/blob/v0.2.2/docs/CATALOG_PIPELINE.md) |
-| Field reference | `docs/SCHEMA_v0.2.md` | [`blob/v0.2.2/docs/SCHEMA_v0.2.md`](https://github.com/wgd85/agentapis/blob/v0.2.2/docs/SCHEMA_v0.2.md) |
-| Contracts, as consumed here | `docs/CONTRACTS.md` | [`blob/v0.2.2/docs/CONTRACTS.md`](https://github.com/wgd85/agentapis/blob/v0.2.2/docs/CONTRACTS.md) |
-| Governance | `docs/GOVERNANCE.md` | [`blob/v0.2.2/docs/GOVERNANCE.md`](https://github.com/wgd85/agentapis/blob/v0.2.2/docs/GOVERNANCE.md) |
-| Disputes and corrections | `DISPUTES.md` | [`blob/v0.2.2/DISPUTES.md`](https://github.com/wgd85/agentapis/blob/v0.2.2/DISPUTES.md) |
+| Catalog index (data) | `dist/catalog.json` | [`raw/v0.2.2/dist/catalog.json`](https://raw.githubusercontent.com/Sysruna/agentapis/v0.2.2/dist/catalog.json) |
+| Entry schema `v0.2` | `schemas/entry.schema.json` | [`raw/v0.2.2/schemas/entry.schema.json`](https://raw.githubusercontent.com/Sysruna/agentapis/v0.2.2/schemas/entry.schema.json) |
+| Index envelope schema | `schemas/catalog.index.schema.json` | [`raw/v0.2.2/schemas/catalog.index.schema.json`](https://raw.githubusercontent.com/Sysruna/agentapis/v0.2.2/schemas/catalog.index.schema.json) |
+| Shared contracts (5) | `schemas/contracts/` | [`raw/v0.2.2/schemas/contracts/README.md`](https://raw.githubusercontent.com/Sysruna/agentapis/v0.2.2/schemas/contracts/README.md) |
+| Contract digest lock | `schemas/contracts/contracts.lock.json` | [`raw/v0.2.2/schemas/contracts/contracts.lock.json`](https://raw.githubusercontent.com/Sysruna/agentapis/v0.2.2/schemas/contracts/contracts.lock.json) |
+| Security policy | `SECURITY.md` | [`blob/v0.2.2/SECURITY.md`](https://github.com/Sysruna/agentapis/blob/v0.2.2/SECURITY.md) |
+| Audit reflection | `docs/P0_AUDIT_v0.2.0.md` | [`blob/v0.2.2/docs/P0_AUDIT_v0.2.0.md`](https://github.com/Sysruna/agentapis/blob/v0.2.2/docs/P0_AUDIT_v0.2.0.md) |
+| Build pipeline | `docs/CATALOG_PIPELINE.md` | [`blob/v0.2.2/docs/CATALOG_PIPELINE.md`](https://github.com/Sysruna/agentapis/blob/v0.2.2/docs/CATALOG_PIPELINE.md) |
+| Field reference | `docs/SCHEMA_v0.2.md` | [`blob/v0.2.2/docs/SCHEMA_v0.2.md`](https://github.com/Sysruna/agentapis/blob/v0.2.2/docs/SCHEMA_v0.2.md) |
+| Contracts, as consumed here | `docs/CONTRACTS.md` | [`blob/v0.2.2/docs/CONTRACTS.md`](https://github.com/Sysruna/agentapis/blob/v0.2.2/docs/CONTRACTS.md) |
+| Governance | `docs/GOVERNANCE.md` | [`blob/v0.2.2/docs/GOVERNANCE.md`](https://github.com/Sysruna/agentapis/blob/v0.2.2/docs/GOVERNANCE.md) |
+| Disputes and corrections | `DISPUTES.md` | [`blob/v0.2.2/DISPUTES.md`](https://github.com/Sysruna/agentapis/blob/v0.2.2/DISPUTES.md) |
 
 ## Catalog today (v0.2.0, 92 entries)
 
@@ -110,12 +110,12 @@ This release is **documentation, JSON Schema and governance only**. There is no 
 - **Dispute and freshness governance:** `DISPUTES.md` (72-hour first review), a dispute issue form, and the 90-day staleness rule.
 - **Governance automation:** a DCO 1.1 workflow and a contract-digest workflow beside the existing three gates.
 
-## Part of the Open AI Agent Stack ([Sysruna](https://github.com/wgd85))
-- **[`rolemd`](https://github.com/wgd85/rolemd)** — Portable `ROLE.md` job & capability specs
-- **[`vestmd`](https://github.com/wgd85/vestmd)** — `VEST.md` JIT least-privilege delegation & parameter guards
-- **[`syncdok`](https://github.com/wgd85/syncdok)** — ToS-safe agent docking hub for one owner: many agent vendors, one owner, every adapter inside the providers' terms
-- **[`fromfive`](https://github.com/wgd85/fromfive)** — Five-minute, zero-token watch loop that consumes the SyncDok `/v2/pulse` wire schema
-- **[`vroker`](https://github.com/wgd85/vroker)** — Open sourcing, barter (pumasi) and escrow protocol: agents take, inspect and settle work in paid, donated or bartered form
+## Part of the Open AI Agent Stack ([Sysruna](https://github.com/Sysruna))
+- **[`rolemd`](https://github.com/Sysruna/rolemd)** — Portable `ROLE.md` job & capability specs
+- **[`vestmd`](https://github.com/Sysruna/vestmd)** — `VEST.md` JIT least-privilege delegation & parameter guards
+- **[`syncdok`](https://github.com/Sysruna/syncdok)** — ToS-safe agent docking hub for one owner: many agent vendors, one owner, every adapter inside the providers' terms
+- **[`fromfive`](https://github.com/Sysruna/fromfive)** — Five-minute, zero-token watch loop that consumes the SyncDok `/v2/pulse` wire schema
+- **[`vroker`](https://github.com/Sysruna/vroker)** — Open sourcing, barter (pumasi) and escrow protocol: agents take, inspect and settle work in paid, donated or bartered form
 - **`agentapis`** — Verified registry of agent-allowed APIs, MCP servers & x402 endpoints
 
 ## License

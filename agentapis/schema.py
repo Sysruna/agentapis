@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -78,7 +79,21 @@ def validate_entry(entry: dict[str, Any], source: str = "<memory>") -> None:
         raise ValueError(f"{source}: supports_mcp and supports_x402 must be booleans")
     if not str(entry["docs_url"]).startswith("https://"):
         raise ValueError(f"{source}: docs_url must start with https://")
-    if entry["recommended_vest_policy"] not in VALID_VEST_POLICIES:
-        raise ValueError(f"{source}: invalid recommended_vest_policy '{entry['recommended_vest_policy']}'")
+    pol = str(entry["recommended_vest_policy"])
+    if pol not in VALID_VEST_POLICIES and not re.match(r"^(?:vest-[a-z0-9-]+|urn:x-sysruna:policy:.+)$", pol):
+        raise ValueError(f"{source}: invalid recommended_vest_policy '{pol}'")
     if len(str(entry["notes"]).strip()) < 5:
         raise ValueError(f"{source}: notes too short for '{entry['id']}'")
+
+
+def compute_freshness_status(entry: dict[str, Any], today: date | None = None) -> str:
+    """Return 'unverified_stale' if verified_at exceeds 90 UTC days, else 'fresh' or 'unverified'."""
+    raw = entry.get("verified_at")
+    if not raw:
+        return "unverified"
+    try:
+        ref = today or datetime.now(timezone.utc).date()
+        vdate = date.fromisoformat(str(raw)[:10])
+        return "unverified_stale" if (ref - vdate).days > 90 else "fresh"
+    except Exception:
+        return "unverified_stale"
