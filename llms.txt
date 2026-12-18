@@ -2,11 +2,11 @@
 
 > Machine-readable open registry of APIs, MCP servers, and x402 payment services allowed — or blocked — for autonomous AI agents, paired with daily health checks and compliant alternatives.
 
-`agentapis` (PyPI: `sysruna-agentapis`) publishes a CC0-1.0 JSON index (`dist/catalog.json`, 92 entries as of `v0.2.2`) classifying endpoints across 7 categories (`developer-and-code`, `korea-local`, `blocked-with-alternatives`, `productivity-and-docs`, `payments-and-commerce`, `search-and-web`, `data-and-weather`) and 4 access tiers (`official_allowed`, `api_only`, `conditional`, `blocked`).
+`agentapis` (PyPI: `sysruna-agentapis`) publishes a CC0-1.0 JSON index (`dist/catalog.json`, 93 entries as of `v0.2.2`) classifying endpoints across 7 categories (`developer-and-code`, `korea-local`, `blocked-with-alternatives`, `productivity-and-docs`, `payments-and-commerce`, `search-and-web`, `data-and-weather`) and 4 access tiers (`official_allowed`, `api_only`, `conditional`, `blocked`).
 
 ## Key Capabilities & Governance
 
-- 46 `official_allowed`, 25 `api_only`, 9 `conditional`, 12 `blocked` entries (each blocked surface points to verified alternatives)
+- 47 `official_allowed`, 25 `api_only`, 9 `conditional`, 12 `blocked` entries (each blocked surface points to verified alternatives)
 - Supports `x402 v2` (`CAIP-2` network, atomic integer `amount`, `PAYMENT-SIGNATURE`), official `MCP` metadata (`server.json`, RFC 9728 PRM), and `VEST.md` policy profile pointers
 - Every verdict cites a first-party `evidence_url`, decays after 90 days, and honors a 72-hour provider dispute SLA (`DISPUTES.md`)
 - Private IP/host leak guard (`agentapis.leakcheck`) and daily CI probe (`healthcheck.yml`)

@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://github.com/Sysruna/agentapis/actions/workflows/ci.yml"><img src="https://github.com/Sysruna/agentapis/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="https://github.com/Sysruna/agentapis/actions/workflows/healthcheck.yml"><img src="https://github.com/Sysruna/agentapis/actions/workflows/healthcheck.yml/badge.svg" alt="Daily Healthcheck" /></a>
-  <a href="https://github.com/Sysruna/agentapis/releases/tag/v0.2.2"><img src="https://img.shields.io/badge/Catalog-92%20Entries%20(v0.2.2)-3b82f6?style=flat-square" alt="Catalog v0.2.2" /></a>
+  <a href="https://github.com/Sysruna/agentapis/releases/tag/v0.2.2"><img src="https://img.shields.io/badge/Catalog-93%20Entries%20(v0.2.2)-3b82f6?style=flat-square" alt="Catalog v0.2.2" /></a>
   <a href="./LICENSES/CC0-1.0.txt"><img src="https://img.shields.io/badge/Data-CC0--1.0-10b981?style=flat-square" alt="CC0-1.0 Data" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/Code-Apache_2.0-6366f1?style=flat-square" alt="Apache-2.0" /></a>
   <a href="./llms.txt"><img src="https://img.shields.io/badge/AI%20Index-llms.txt-22d3ee?style=flat-square" alt="llms.txt" /></a>
@@ -31,7 +31,7 @@ Instead of letting autonomous agents waste tokens crashing into Cloudflare block
 ```mermaid
 flowchart LR
   YAML["catalog/*.yaml
-(92 First-Party Cited Entries)"] -->|"Schema + Leakcheck"| CI["Daily CI & Healthcheck
+(93 First-Party Cited Entries)"] -->|"Schema + Leakcheck"| CI["Daily CI & Healthcheck
 (90d Decay · 72h Disputes)"]
   CI --> IDX["dist/catalog.json
 (Single-File CC0 Index)"]
@@ -41,7 +41,7 @@ flowchart LR
 ```
 
 - **Install name:** `sysruna-agentapis` on PyPI (import name `agentapis`, console script `agentapis`); `@sysruna/agentapis` on npm is planned.
-- **Current release:** [`v0.2.2`](https://github.com/Sysruna/agentapis/releases/tag/v0.2.2) — 92 catalog entries, schema `v0.2`, shared contracts `0.2.2` (five schemas and one digest lock), three-way licence, security policy, and [`llms.txt`](./llms.txt).
+- **Current release:** [`v0.2.2`](https://github.com/Sysruna/agentapis/releases/tag/v0.2.2) — 93 catalog entries, schema `v0.2`, shared contracts `0.2.2` (five schemas and one digest lock), three-way licence, security policy, and [`llms.txt`](./llms.txt).
 - **Scope of `v0.2.2`:** closing patch. The shared contracts move to the upstream `0.2.2` set byte for byte, the entry schema `$id` becomes a three-part SemVer URN, and the `x402.amount` pattern is tightened to an integer string; runtime behaviour and the catalog are unchanged (see [What `v0.2.2` changes](#what-v022-changes)).
 - **Scope of `v0.2.1`:** hotfix release. The shared contracts are replaced with the upstream `0.2.1` set byte for byte, and `SECURITY.md` is added.
 - **Scope of `v0.2.0`:** documentation, JSON Schema and governance.
@@ -103,11 +103,11 @@ Every artifact below is pinned to tag `v0.2.2`, so a consumer can pin what it re
 | Governance | `docs/GOVERNANCE.md` | [`blob/v0.2.2/docs/GOVERNANCE.md`](https://github.com/Sysruna/agentapis/blob/v0.2.2/docs/GOVERNANCE.md) |
 | Disputes and corrections | `DISPUTES.md` | [`blob/v0.2.2/DISPUTES.md`](https://github.com/Sysruna/agentapis/blob/v0.2.2/DISPUTES.md) |
 
-## Catalog today (v0.2.0, 92 entries)
+## Catalog today (v0.2.0, 93 entries)
 
 | category | entries |
 | --- | --- |
-| `developer-and-code` | 23 |
+| `developer-and-code` | 24 |
 | `korea-local` | 20 |
 | `blocked-with-alternatives` | 12 |
 | `productivity-and-docs` | 11 |
@@ -115,7 +115,7 @@ Every artifact below is pinned to tag `v0.2.2`, so a consumer can pin what it re
 | `search-and-web` | 10 |
 | `data-and-weather` | 6 |
 
-By access tier: 46 `official_allowed`, 25 `api_only`, 9 `conditional`, 12 `blocked` (each with at least one catalogued alternative).
+By access tier: 47 `official_allowed`, 25 `api_only`, 9 `conditional`, 12 `blocked` (each with at least one catalogued alternative).
 By auth: keyless public endpoints note `auth: none`; MCP-capable entries set `supports_mcp: true`.
 
 ### What `v0.2.2` changes
