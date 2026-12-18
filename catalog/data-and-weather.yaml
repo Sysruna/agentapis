@@ -76,3 +76,15 @@ entries:
     alternatives:
       - open-meteo
     notes: Real-time PM10, PM2.5, ozone, and CAI by station or province, plus forecasts and weekly PM warnings. Attribution required under the type-3 licence, and the licence forbids modifying the values.
+  - id: health-vietnam-mcp
+    name: Health Vietnam Medical Knowledge & Calculators MCP
+    category: data-and-weather
+    agent_access: official_allowed
+    auth: none
+    pricing: free
+    supports_mcp: true
+    supports_x402: false
+    docs_url: https://github.com/healthvietnam/healthvietnam.com
+    healthcheck_url: https://healthvietnam.com/mcp
+    recommended_vest_policy: vest-web-research-sandbox
+    notes: Zero-auth read-only Streamable HTTP MCP (11 tools) for bilingual medical guides, SI/US lab references, and WHO Asia-Pacific clinical calculators; educational use only, no PHI.
