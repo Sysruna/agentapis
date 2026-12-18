@@ -278,3 +278,35 @@ entries:
     healthcheck_url: https://api.telegram.org
     recommended_vest_policy: vest-support-ticket-ops
     notes: One bot token covers sendMessage, getUpdates, and the rest at no cost. Practical channel for personal alerts and watch results.
+  - id: scavenger-security-labs
+    schema_version: "0.2"
+    name: Scavenger Security Labs (x402 & MCP Security Audit API)
+    category: developer-and-code
+    agent_access: official_allowed
+    auth: x402
+    pricing: pay_per_call
+    supports_mcp: true
+    supports_x402: true
+    docs_url: https://api.leanupjs.org/docs
+    evidence_url: https://api.leanupjs.org/terms
+    verified_at: "2026-12-18"
+    verification_status: verified
+    healthcheck_url: https://api.leanupjs.org/health
+    recommended_vest_policy: vest-finance-billing-readonly
+    access_modes:
+      - official_api
+      - x402_pay_per_call
+    x402:
+      version: "2"
+      amount: "20000"
+      asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+      network: "eip155:8453"
+      payment_signature_header: PAYMENT-SIGNATURE
+      receipt_header: PAYMENT-RESPONSE
+    mcp:
+      server_json_url: https://registry.modelcontextprotocol.io/v0.1/servers/org.leanupjs.api%2Fscavenger-security-labs/versions/1.7.0
+      registry_name: org.leanupjs.api/scavenger-security-labs@1.7.0
+      prm_url: https://api.leanupjs.org/.well-known/oauth-protected-resource/mcp
+      transport: streamable-http
+    notes: >-
+      8 live read-only security audit endpoints at https://api.leanupjs.org and Streamable HTTP MCP at https://api.leanupjs.org/mcp, priced $0.01-$0.03 in Base USDC (eip155:8453) via x402 v2: /audit/solana-rug-check ($0.02), /audit/evm-hook-check ($0.02), /audit/evm-token-check ($0.03), /audit/url-safety-check ($0.01), /audit/wallet-risk-check ($0.02), /audit/package-supply-chain-check ($0.01), /audit/mcp-server-check ($0.01), and /audit/domain-dns-check ($0.01). Free discovery at /.well-known/x402, /openapi.json, /example, and /health.
