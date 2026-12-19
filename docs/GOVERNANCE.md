@@ -32,7 +32,7 @@ This page is the project's operating contract with its contributors, consumers a
 ## 4. Supply chain and release
 
 - **No long-lived publish token.** Publishing to npm/PyPI uses OIDC trusted publishing with a short-lived workload identity; a stored `NPM_TOKEN` or `PYPI_TOKEN` is not created. This release publishes no package, so the setting is documented for the runtime workstream.
-- **Manual release gate.** A release is a reviewed commit on `main`, a green CI run, then an **annotated** tag and a GitHub Release written by a human. Tags are signed by the maintainer account (`wgd85 <wgd85@users.noreply.github.com>`), carry the release notes in the tag message, and are created only after the three CI gates and the DCO check pass on that exact commit.
+- **Manual release gate.** A release is a reviewed commit on `main`, a green CI run, then an **annotated** tag and a GitHub Release written by a human. Tags are signed by the maintainer account (`Sysruna <space@sysruna.com>`), carry the release notes in the tag message, and are created only after the three CI gates and the DCO check pass on that exact commit.
 - **Immutable releases.** A published tag is never moved or force-pushed. A mistake is corrected by a new patch tag.
 - **Workflow permissions.** Read-only by default (`permissions: contents: read`); only the healthcheck workflow requests `issues: write`, because it records its state in a tracking issue.
 - **Secrets.** Nothing in this repository is a credential. The leak check refuses credential-shaped strings, private hosts and private address ranges in `catalog/` and `dist/`; the same rules apply to `docs/`.

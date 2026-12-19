@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://github.com/Sysruna/agentapis/actions/workflows/ci.yml"><img src="https://github.com/Sysruna/agentapis/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="https://github.com/Sysruna/agentapis/actions/workflows/healthcheck.yml"><img src="https://github.com/Sysruna/agentapis/actions/workflows/healthcheck.yml/badge.svg" alt="Daily Healthcheck" /></a>
-  <a href="https://github.com/Sysruna/agentapis/releases/tag/v0.2.2"><img src="https://img.shields.io/badge/Catalog-93%20Entries%20(v0.2.2)-3b82f6?style=flat-square" alt="Catalog v0.2.2" /></a>
+  <a href="https://github.com/Sysruna/agentapis/releases/tag/v0.2.2"><img src="https://img.shields.io/badge/Catalog-94%20Entries%20(v0.2.2)-3b82f6?style=flat-square" alt="Catalog v0.2.2" /></a>
   <a href="./LICENSES/CC0-1.0.txt"><img src="https://img.shields.io/badge/Data-CC0--1.0-10b981?style=flat-square" alt="CC0-1.0 Data" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/Code-Apache_2.0-6366f1?style=flat-square" alt="Apache-2.0" /></a>
   <a href="./llms.txt"><img src="https://img.shields.io/badge/AI%20Index-llms.txt-22d3ee?style=flat-square" alt="llms.txt" /></a>
@@ -31,7 +31,7 @@ Instead of letting autonomous agents waste tokens crashing into Cloudflare block
 ```mermaid
 flowchart LR
   YAML["catalog/*.yaml
-(93 First-Party Cited Entries)"] -->|"Schema + Leakcheck"| CI["Daily CI & Healthcheck
+(94 First-Party Cited Entries)"] -->|"Schema + Leakcheck"| CI["Daily CI & Healthcheck
 (90d Decay · 72h Disputes)"]
   CI --> IDX["dist/catalog.json
 (Single-File CC0 Index)"]
@@ -103,7 +103,7 @@ Every artifact below is pinned to tag `v0.2.2`, so a consumer can pin what it re
 | Governance | `docs/GOVERNANCE.md` | [`blob/v0.2.2/docs/GOVERNANCE.md`](https://github.com/Sysruna/agentapis/blob/v0.2.2/docs/GOVERNANCE.md) |
 | Disputes and corrections | `DISPUTES.md` | [`blob/v0.2.2/DISPUTES.md`](https://github.com/Sysruna/agentapis/blob/v0.2.2/DISPUTES.md) |
 
-## Catalog today (v0.2.0, 93 entries)
+## Catalog today (v0.2.0, 94 entries)
 
 | category | entries |
 | --- | --- |
