@@ -310,3 +310,32 @@ entries:
       transport: streamable-http
     notes: >-
       8 live read-only security audit endpoints at https://api.leanupjs.org and Streamable HTTP MCP at https://api.leanupjs.org/mcp, priced $0.01-$0.03 in Base USDC (eip155:8453) via x402 v2: /audit/solana-rug-check ($0.02), /audit/evm-hook-check ($0.02), /audit/evm-token-check ($0.03), /audit/url-safety-check ($0.01), /audit/wallet-risk-check ($0.02), /audit/package-supply-chain-check ($0.01), /audit/mcp-server-check ($0.01), and /audit/domain-dns-check ($0.01). Free discovery at /.well-known/x402, /openapi.json, /example, and /health.
+  - id: caliper-hub
+    schema_version: "0.2"
+    name: Caliper Hub (x402 Utility & Data API)
+    category: developer-and-code
+    agent_access: official_allowed
+    auth: x402
+    pricing: pay_per_call
+    supports_mcp: true
+    supports_x402: true
+    docs_url: https://caliper-hub.caliper-io.workers.dev/openapi.json
+    evidence_url: https://caliper-hub.caliper-io.workers.dev/.well-known/x402
+    verified_at: "2026-12-19"
+    verification_status: verified
+    healthcheck_url: https://caliper-hub.caliper-io.workers.dev/health
+    recommended_vest_policy: vest-finance-billing-readonly
+    access_modes:
+      - official_api
+      - x402_pay_per_call
+    x402:
+      version: "2"
+      amount: "1000"
+      asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+      network: "eip155:8453"
+      payment_signature_header: PAYMENT-SIGNATURE
+      receipt_header: PAYMENT-RESPONSE
+    mcp:
+      transport: streamable-http
+    notes: >-
+      35 pay-per-call utility endpoints at https://caliper-hub.caliper-io.workers.dev and Streamable HTTP MCP at https://caliper-hub.caliper-io.workers.dev/mcp, priced $0.001-$0.05 in Base USDC (eip155:8453) via x402 v2: DNS/RDAP/email-auth, web-to-Markdown, HTML tables, SEO/sitemap, IBAN/LEI/EU VAT verification, ECB FX, SEC EDGAR filings and 5-year XBRL facts, DeFiLlama TVL/yields/prices, EVM gas/ABI/receipts, x402 preflight, OSV package CVE audits, arXiv, Hacker News, FDA recalls, and weather. Free discovery at /.well-known/x402, /openapi.json, /llms.txt, and /health.
