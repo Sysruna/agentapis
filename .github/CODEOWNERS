@@ -1,13 +1,13 @@
 # Default ownership (founding maintainer; expand to SIG teams as the catalog grows)
-* @wgd85
+* @Sysruna/maintainers
 
 # Schema, CLI, tests, and CI security gates
-/schemas/ @wgd85
-/agentapis/ @wgd85
-/tests/ @wgd85
-/.github/workflows/ @wgd85
+/schemas/ @Sysruna/maintainers
+/agentapis/ @Sysruna/maintainers
+/tests/ @Sysruna/maintainers
+/.github/workflows/ @Sysruna/maintainers
 
 # Catalog data by category file
-/catalog/korea-local.yaml @wgd85
-/catalog/blocked-with-alternatives.yaml @wgd85
-/catalog/payments-and-commerce.yaml @wgd85
+/catalog/korea-local.yaml @Sysruna/maintainers
+/catalog/blocked-with-alternatives.yaml @Sysruna/maintainers
+/catalog/payments-and-commerce.yaml @Sysruna/maintainers
