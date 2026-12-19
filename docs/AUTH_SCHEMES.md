@@ -14,6 +14,6 @@ To keep `agentapis` entries machine-readable across autonomous agent runtimes, c
 | `oauth2` | OAuth 2.0 / OIDC bearer token |
 | `dpop` | RFC 9449 Demonstrating Proof-of-Possession bound token (e.g., `vestmd`) |
 | `x402` | HTTP 402 pay-per-request settlement flow |
-| `ufq-id` | Post-quantum one-time dynamic identifier (`ufq1_...`, `wgd85/ufq-id`) |
+| `ufq-id` | Post-quantum one-time dynamic identifier (`ufq1_...`, `Sysruna/ufq-id`) |
 
 New schemes may be proposed via PR without breaking existing catalog entries.

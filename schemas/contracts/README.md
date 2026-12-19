@@ -59,7 +59,7 @@ The lock also records two **wire schemas** — `schemas/pulse.schema.json` (Sync
 ## Verification without this repository
 
 ```bash
-curl -fsSL "https://raw.githubusercontent.com/wgd85/agentapis/v0.2.2/schemas/contracts/identifier.schema.json" \
+curl -fsSL "https://raw.githubusercontent.com/Sysruna/agentapis/v0.2.2/schemas/contracts/identifier.schema.json" \
   | python3 -c 'import hashlib,sys; print("sha256:"+hashlib.sha256(sys.stdin.buffer.read()).hexdigest())'
 ```
 
