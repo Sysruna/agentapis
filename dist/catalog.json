@@ -1,19 +1,20 @@
 {
   "schema_version": "agentapis/v1",
   "license": "CC0-1.0",
-  "total_entries": 94,
+  "total_entries": 98,
   "counts_by_access": {
     "blocked": 12,
     "official_allowed": 48,
     "conditional": 9,
-    "api_only": 25
+    "api_only": 28,
+    "unofficial_html": 1
   },
   "counts_by_category": {
     "blocked-with-alternatives": 12,
     "data-and-weather": 7,
-    "developer-and-code": 24,
-    "korea-local": 20,
-    "payments-and-commerce": 10,
+    "developer-and-code": 25,
+    "korea-local": 21,
+    "payments-and-commerce": 12,
     "productivity-and-docs": 11,
     "search-and-web": 10
   },
@@ -696,6 +697,35 @@
       "notes": "8 live read-only security audit endpoints at https://api.leanupjs.org and Streamable HTTP MCP at https://api.leanupjs.org/mcp, priced $0.01-$0.03 in Base USDC (eip155:8453) via x402 v2: /audit/solana-rug-check ($0.02), /audit/evm-hook-check ($0.02), /audit/evm-token-check ($0.03), /audit/url-safety-check ($0.01), /audit/wallet-risk-check ($0.02), /audit/package-supply-chain-check ($0.01), /audit/mcp-server-check ($0.01), and /audit/domain-dns-check ($0.01). Free discovery at /.well-known/x402, /openapi.json, /example, and /health."
     },
     {
+      "id": "netlify-api",
+      "name": "Netlify REST API v1",
+      "category": "developer-and-code",
+      "agent_access": "api_only",
+      "auth": "oauth2",
+      "pricing": "freemium",
+      "supports_mcp": false,
+      "supports_x402": false,
+      "docs_url": "https://docs.netlify.com/api/get-started/",
+      "healthcheck_url": "https://docs.netlify.com/api/get-started/",
+      "recommended_vest_policy": "vest-infra-k8s-readonly-triage",
+      "notes": "Official REST API for sites, deploys, DNS zones, and build hooks. Use read-only inspection by default and gate production deploy/delete actions behind HITL approval.",
+      "verification": {
+        "checked_at": "2026-12-19",
+        "source_url": "https://docs.netlify.com/api/get-started/",
+        "method": "primary_docs_review"
+      },
+      "access_policy": {
+        "auth_model": "bearer_pat_or_oauth2",
+        "write_scope": "hitl_required_for_deploys",
+        "approval_semantics": "explicit_confirmation",
+        "auth_failure_policy": "stop_and_rotate"
+      },
+      "trust_and_risk": {
+        "risk_tier": "medium",
+        "tos_basis": "official_api_docs"
+      }
+    },
+    {
       "id": "data-go-kr-api",
       "name": "Korea Public Data Portal (data.go.kr) OpenAPI",
       "category": "korea-local",
@@ -985,6 +1015,38 @@
       "notes": "Car routing with duration, tolls, and taxi fare estimate. A separate product from Kakao Local with its own quota. Unauthenticated calls return 401, so a REST key is mandatory."
     },
     {
+      "id": "info-childcare-go-kr",
+      "name": "Korea Childcare Portal (info.childcare.go.kr) Public Directory",
+      "category": "korea-local",
+      "agent_access": "unofficial_html",
+      "auth": "none",
+      "pricing": "free",
+      "supports_mcp": false,
+      "supports_x402": false,
+      "docs_url": "https://info.childcare.go.kr/",
+      "healthcheck_url": null,
+      "recommended_vest_policy": "vest-web-research-sandbox",
+      "notes": "Public Korean daycare/childcare disclosure portal. No public JSON API; read-only HTML lookup subject to polite rate limits and robots rules.",
+      "verification": {
+        "checked_at": "2026-12-19",
+        "source_url": "https://info.childcare.go.kr/",
+        "method": "primary_docs_review"
+      },
+      "access_policy": {
+        "auth_model": "none",
+        "write_scope": "read_only",
+        "approval_semantics": "auto_readonly",
+        "auth_failure_policy": "stop_and_report",
+        "quirks": [
+          "HTML table rendering; avoid aggressive crawling"
+        ]
+      },
+      "trust_and_risk": {
+        "risk_tier": "low",
+        "tos_basis": "public_government_disclosure"
+      }
+    },
+    {
       "id": "stripe-agent-api",
       "name": "Stripe Agent API & Official Remote MCP",
       "category": "payments-and-commerce",
@@ -1131,6 +1193,70 @@
       "healthcheck_url": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources?limit=1",
       "recommended_vest_policy": "vest-highrisk-legal-med-hitl",
       "notes": "Facilitator for verifying and settling x402 payments plus a public discovery endpoint. Discovery reads without a key, settlement needs CDP credentials, and anything that moves money is human-approved."
+    },
+    {
+      "id": "gumroad-api",
+      "name": "Gumroad REST API v2",
+      "category": "payments-and-commerce",
+      "agent_access": "api_only",
+      "auth": "oauth2",
+      "pricing": "free",
+      "supports_mcp": false,
+      "supports_x402": false,
+      "docs_url": "https://app.gumroad.com/api",
+      "healthcheck_url": "https://app.gumroad.com/api",
+      "recommended_vest_policy": "vest-finance-billing-readonly",
+      "notes": "Official REST API for products, sales, licenses, and subscribers. Require HITL approval for write/refund operations; prefer read-only tokens for reporting.",
+      "verification": {
+        "checked_at": "2026-12-19",
+        "source_url": "https://app.gumroad.com/api",
+        "method": "primary_docs_review"
+      },
+      "access_policy": {
+        "auth_model": "oauth2_or_access_token",
+        "write_scope": "hitl_required_for_mutations",
+        "approval_semantics": "explicit_confirmation",
+        "auth_failure_policy": "stop_and_rotate"
+      },
+      "trust_and_risk": {
+        "risk_tier": "medium",
+        "tos_basis": "official_api_docs"
+      }
+    },
+    {
+      "id": "coupang-partners-api",
+      "name": "Coupang Partners Affiliate Open API",
+      "category": "payments-and-commerce",
+      "agent_access": "api_only",
+      "auth": "api_key",
+      "pricing": "free",
+      "supports_mcp": false,
+      "supports_x402": false,
+      "docs_url": "https://partners.coupang.com/",
+      "healthcheck_url": null,
+      "recommended_vest_policy": "vest-web-research-sandbox",
+      "notes": "Official HMAC-signed affiliate product search and deep-link generation API for approved Coupang Partners accounts. Respect strict per-minute call quotas and disclosure rules.",
+      "verification": {
+        "checked_at": "2026-12-19",
+        "source_url": "https://partners.coupang.com/",
+        "method": "primary_docs_review"
+      },
+      "access_policy": {
+        "auth_model": "hmac_sha256_access_secret",
+        "write_scope": "read_only_and_deeplink",
+        "approval_semantics": "auto_readonly",
+        "auth_failure_policy": "stop_and_report",
+        "quirks": [
+          "Requires approved affiliate account and FTC/KFTC sponsorship disclosure"
+        ]
+      },
+      "trust_and_risk": {
+        "risk_tier": "medium",
+        "tos_basis": "official_affiliate_program"
+      },
+      "rate_and_pool": {
+        "free_quota": "partner_tier_rate_limited"
+      }
     },
     {
       "id": "notion-api",

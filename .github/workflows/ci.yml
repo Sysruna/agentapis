@@ -23,6 +23,7 @@ jobs:
       - name: Gate 2 — Compile dist/catalog.json & Query Filters
         run: |
           python3 -m agentapis.cli build
+          git diff --exit-code dist/catalog.json
           python3 -m unittest tests/test_builder_and_query.py -v
       - name: Gate 3 — Healthcheck Classifier, Change Report & Leak Check Unit Tests
         run: |

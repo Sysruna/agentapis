@@ -110,3 +110,10 @@ Payments and MCP metadata are offers and links, never secrets:
 ## 8. Removal or Deprecation
 
 A service that shuts down or changes its policy is corrected, not deleted silently: update `agent_access`, keep the `id` stable so existing `alternatives` references still resolve, and note the date of the change.
+
+## External Pull Request CI & Merge Procedure
+
+1. First-time external contributor PRs pause in `action_required` until a `@Sysruna/maintainers` reviewer inspects the diff for workflow/script safety.
+2. After inspection, the maintainer approves workflow execution (`Approve and run`).
+3. All required checks — Gate 1 (schema + zero private leaks), Gate 2 (`agentapis build` + `git diff --exit-code dist/catalog.json`), Gate 3 (unit tests), `DCO 1.1`, and `contracts` — must report **green** before merging.
+4. Always run `python3 -m agentapis.cli build` locally and commit the updated `dist/catalog.json` with `git commit -s`.

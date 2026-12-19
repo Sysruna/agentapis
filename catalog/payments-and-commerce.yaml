@@ -128,3 +128,55 @@ entries:
     healthcheck_url: https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources?limit=1
     recommended_vest_policy: vest-highrisk-legal-med-hitl
     notes: Facilitator for verifying and settling x402 payments plus a public discovery endpoint. Discovery reads without a key, settlement needs CDP credentials, and anything that moves money is human-approved.
+  - id: gumroad-api
+    name: Gumroad REST API v2
+    category: payments-and-commerce
+    agent_access: api_only
+    auth: oauth2
+    pricing: free
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://app.gumroad.com/api
+    healthcheck_url: https://app.gumroad.com/api
+    recommended_vest_policy: vest-finance-billing-readonly
+    notes: Official REST API for products, sales, licenses, and subscribers. Require HITL approval for write/refund operations; prefer read-only tokens for reporting.
+    verification:
+      checked_at: "2026-12-19"
+      source_url: https://app.gumroad.com/api
+      method: primary_docs_review
+    access_policy:
+      auth_model: oauth2_or_access_token
+      write_scope: hitl_required_for_mutations
+      approval_semantics: explicit_confirmation
+      auth_failure_policy: stop_and_rotate
+    trust_and_risk:
+      risk_tier: medium
+      tos_basis: official_api_docs
+  - id: coupang-partners-api
+    name: Coupang Partners Affiliate Open API
+    category: payments-and-commerce
+    agent_access: api_only
+    auth: api_key
+    pricing: free
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://partners.coupang.com/
+    healthcheck_url: null
+    recommended_vest_policy: vest-web-research-sandbox
+    notes: Official HMAC-signed affiliate product search and deep-link generation API for approved Coupang Partners accounts. Respect strict per-minute call quotas and disclosure rules.
+    verification:
+      checked_at: "2026-12-19"
+      source_url: https://partners.coupang.com/
+      method: primary_docs_review
+    access_policy:
+      auth_model: hmac_sha256_access_secret
+      write_scope: read_only_and_deeplink
+      approval_semantics: auto_readonly
+      auth_failure_policy: stop_and_report
+      quirks:
+        - Requires approved affiliate account and FTC/KFTC sponsorship disclosure
+    trust_and_risk:
+      risk_tier: medium
+      tos_basis: official_affiliate_program
+    rate_and_pool:
+      free_quota: partner_tier_rate_limited

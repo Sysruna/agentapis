@@ -14,7 +14,7 @@ VALID_CATEGORIES = {
     "payments-and-commerce", "data-and-weather", "blocked-with-alternatives",
     "korea-local",
 }
-VALID_ACCESS = {"official_allowed", "api_only", "conditional", "blocked"}
+VALID_ACCESS = {"official_allowed", "api_only", "conditional", "blocked", "unofficial_html"}
 VALID_AUTH = {"none", "api_key", "oauth2", "agent_key", "x402", "not_applicable"}
 VALID_PRICING = {"free", "freemium", "paid", "pay_per_call", "not_applicable"}
 VALID_VEST_POLICIES = {

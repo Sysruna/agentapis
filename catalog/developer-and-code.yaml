@@ -310,3 +310,27 @@ entries:
       transport: streamable-http
     notes: >-
       8 live read-only security audit endpoints at https://api.leanupjs.org and Streamable HTTP MCP at https://api.leanupjs.org/mcp, priced $0.01-$0.03 in Base USDC (eip155:8453) via x402 v2: /audit/solana-rug-check ($0.02), /audit/evm-hook-check ($0.02), /audit/evm-token-check ($0.03), /audit/url-safety-check ($0.01), /audit/wallet-risk-check ($0.02), /audit/package-supply-chain-check ($0.01), /audit/mcp-server-check ($0.01), and /audit/domain-dns-check ($0.01). Free discovery at /.well-known/x402, /openapi.json, /example, and /health.
+  - id: netlify-api
+    name: Netlify REST API v1
+    category: developer-and-code
+    agent_access: api_only
+    auth: oauth2
+    pricing: freemium
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://docs.netlify.com/api/get-started/
+    healthcheck_url: https://docs.netlify.com/api/get-started/
+    recommended_vest_policy: vest-infra-k8s-readonly-triage
+    notes: Official REST API for sites, deploys, DNS zones, and build hooks. Use read-only inspection by default and gate production deploy/delete actions behind HITL approval.
+    verification:
+      checked_at: "2026-12-19"
+      source_url: https://docs.netlify.com/api/get-started/
+      method: primary_docs_review
+    access_policy:
+      auth_model: bearer_pat_or_oauth2
+      write_scope: hitl_required_for_deploys
+      approval_semantics: explicit_confirmation
+      auth_failure_policy: stop_and_rotate
+    trust_and_risk:
+      risk_tier: medium
+      tos_basis: official_api_docs

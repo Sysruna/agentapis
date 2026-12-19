@@ -51,7 +51,8 @@
         "official_allowed",
         "api_only",
         "conditional",
-        "blocked"
+        "blocked",
+        "unofficial_html"
       ],
       "description": "Human-facing verdict. A blocked verdict must be supported by evidence_url and alternatives[]."
     },
@@ -207,6 +208,80 @@
             "streamable-http",
             "sse"
           ]
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "description": "v0.3 primary-source verification metadata.",
+      "additionalProperties": true,
+      "properties": {
+        "checked_at": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "source_url": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "method": {
+          "type": "string"
+        }
+      }
+    },
+    "access_policy": {
+      "type": "object",
+      "description": "v0.3 structured access & auth semantics.",
+      "additionalProperties": true,
+      "properties": {
+        "auth_model": {
+          "type": "string"
+        },
+        "write_scope": {
+          "type": "string"
+        },
+        "approval_semantics": {
+          "type": "string"
+        },
+        "auth_failure_policy": {
+          "type": "string"
+        },
+        "quirks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "trust_and_risk": {
+      "type": "object",
+      "description": "v0.3 trust tier and operational risk classification.",
+      "additionalProperties": true,
+      "properties": {
+        "risk_tier": {
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ]
+        },
+        "tos_basis": {
+          "type": "string"
+        }
+      }
+    },
+    "rate_and_pool": {
+      "type": "object",
+      "description": "v0.3 rate limit and shared-pool guidance.",
+      "additionalProperties": true,
+      "properties": {
+        "free_quota": {
+          "type": "string"
+        },
+        "burst_limit": {
+          "type": "string"
         }
       }
     }

@@ -12,7 +12,7 @@ class TestCatalogValidation(unittest.TestCase):
         entries = load_catalog(ROOT / "catalog")
         self.assertGreaterEqual(len(entries), 30)
         access_tiers = {e["agent_access"] for e in entries}
-        self.assertEqual(access_tiers, {"official_allowed", "api_only", "conditional", "blocked"})
+        self.assertEqual(access_tiers, {"official_allowed", "api_only", "conditional", "blocked", "unofficial_html"})
 
         # Verify all entry URLs use HTTPS and no local/private hosts exist in catalog data
         for entry in entries:

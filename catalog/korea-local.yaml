@@ -246,3 +246,29 @@ entries:
     healthcheck_url: null
     recommended_vest_policy: vest-web-research-sandbox
     notes: Car routing with duration, tolls, and taxi fare estimate. A separate product from Kakao Local with its own quota. Unauthenticated calls return 401, so a REST key is mandatory.
+  - id: info-childcare-go-kr
+    name: Korea Childcare Portal (info.childcare.go.kr) Public Directory
+    category: korea-local
+    agent_access: unofficial_html
+    auth: none
+    pricing: free
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://info.childcare.go.kr/
+    healthcheck_url: null
+    recommended_vest_policy: vest-web-research-sandbox
+    notes: Public Korean daycare/childcare disclosure portal. No public JSON API; read-only HTML lookup subject to polite rate limits and robots rules.
+    verification:
+      checked_at: "2026-12-19"
+      source_url: https://info.childcare.go.kr/
+      method: primary_docs_review
+    access_policy:
+      auth_model: none
+      write_scope: read_only
+      approval_semantics: auto_readonly
+      auth_failure_policy: stop_and_report
+      quirks:
+        - HTML table rendering; avoid aggressive crawling
+    trust_and_risk:
+      risk_tier: low
+      tos_basis: public_government_disclosure
