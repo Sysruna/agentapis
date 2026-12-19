@@ -117,3 +117,9 @@ A service that shuts down or changes its policy is corrected, not deleted silent
 2. After inspection, the maintainer approves workflow execution (`Approve and run`).
 3. All required checks — Gate 1 (schema + zero private leaks), Gate 2 (`agentapis build` + `git diff --exit-code dist/catalog.json`), Gate 3 (unit tests), `DCO 1.1`, and `contracts` — must report **green** before merging.
 4. Always run `python3 -m agentapis.cli build` locally and commit the updated `dist/catalog.json` with `git commit -s`.
+
+## Inactive PR & Issue Triage Policy (7-Day Window)
+
+- When a maintainer requests changes or additional verification on an external PR or catalog issue, the author has **7 calendar days** to respond or push updates.
+- If there is no response after 7 days, a maintainer leaves a final notice and closes the PR/issue as inactive (`stale`).
+- Closed items can be reopened at any time once the requested updates, live endpoint verification, and DCO sign-off are ready.
