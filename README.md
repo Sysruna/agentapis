@@ -41,7 +41,7 @@ flowchart LR
 ```
 
 - **Install name:** `sysruna-agentapis` on PyPI (import name `agentapis`, console script `agentapis`); `@sysruna/agentapis` on npm is planned.
-- **Current release:** [`v0.2.2`](https://github.com/Sysruna/agentapis/releases/tag/v0.2.2) — 93 catalog entries, schema `v0.2`, shared contracts `0.2.2` (five schemas and one digest lock), three-way licence, security policy, and [`llms.txt`](./llms.txt).
+- **Current release:** [`v0.2.2`](https://github.com/Sysruna/agentapis/releases/tag/v0.2.2) — 94 catalog entries, schema `v0.2`, shared contracts `0.2.2` (five schemas and one digest lock), three-way licence, security policy, and [`llms.txt`](./llms.txt).
 - **Scope of `v0.2.2`:** closing patch. The shared contracts move to the upstream `0.2.2` set byte for byte, the entry schema `$id` becomes a three-part SemVer URN, and the `x402.amount` pattern is tightened to an integer string; runtime behaviour and the catalog are unchanged (see [What `v0.2.2` changes](#what-v022-changes)).
 - **Scope of `v0.2.1`:** hotfix release. The shared contracts are replaced with the upstream `0.2.1` set byte for byte, and `SECURITY.md` is added.
 - **Scope of `v0.2.0`:** documentation, JSON Schema and governance.
@@ -115,7 +115,7 @@ Every artifact below is pinned to tag `v0.2.2`, so a consumer can pin what it re
 | `search-and-web` | 10 |
 | `data-and-weather` | 6 |
 
-By access tier: 47 `official_allowed`, 25 `api_only`, 9 `conditional`, 12 `blocked` (each with at least one catalogued alternative).
+By access tier: 48 `official_allowed`, 25 `api_only`, 9 `conditional`, 12 `blocked` (each with at least one catalogued alternative).
 By auth: keyless public endpoints note `auth: none`; MCP-capable entries set `supports_mcp: true`.
 
 ### What `v0.2.2` changes

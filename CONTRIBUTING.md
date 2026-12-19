@@ -101,6 +101,12 @@ Payments and MCP metadata are offers and links, never secrets:
 - The digest workflow fails when a contract file changes without the lock being updated; that failure is the point, not an obstacle.
 - A contract change that removes a member, narrows an enum or changes a pattern is a MAJOR change and needs a migration note in the release.
 
+## 7b. Third-Party Inclusion & Non-Warranty Guidelines
+
+- Catalog entries are dated observations published **`as-is`** — inclusion does not imply security audit, medical/financial advice, or Sysruna endorsement.
+- External submissions should provide a stable custom `https://` domain, an explicit license on any referenced repo, and verifiable operational history (ephemeral preview/subdomain URLs may be deferred).
+- Services handling medical, financial, or crypto mainnet payments must clearly disclose terms and disclaimers in their upstream documentation.
+
 ## 8. Removal or Deprecation
 
 A service that shuts down or changes its policy is corrected, not deleted silently: update `agent_access`, keep the `id` stable so existing `alternatives` references still resolve, and note the date of the change.
