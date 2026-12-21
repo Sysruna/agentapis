@@ -1,10 +1,10 @@
 {
   "schema_version": "agentapis/v1",
   "license": "CC0-1.0",
-  "total_entries": 98,
+  "total_entries": 99,
   "counts_by_access": {
     "blocked": 12,
-    "official_allowed": 48,
+    "official_allowed": 49,
     "conditional": 9,
     "api_only": 28,
     "unofficial_html": 1
@@ -12,7 +12,7 @@
   "counts_by_category": {
     "blocked-with-alternatives": 12,
     "data-and-weather": 7,
-    "developer-and-code": 25,
+    "developer-and-code": 26,
     "korea-local": 21,
     "payments-and-commerce": 12,
     "productivity-and-docs": 11,
@@ -724,6 +724,39 @@
         "risk_tier": "medium",
         "tos_basis": "official_api_docs"
       }
+    },
+    {
+      "id": "caliper-hub",
+      "schema_version": "0.2",
+      "name": "Caliper Hub (x402 Utility & Data API)",
+      "category": "developer-and-code",
+      "agent_access": "official_allowed",
+      "auth": "x402",
+      "pricing": "pay_per_call",
+      "supports_mcp": true,
+      "supports_x402": true,
+      "docs_url": "https://caliper-hub.caliper-io.workers.dev/openapi.json",
+      "evidence_url": "https://caliper-hub.caliper-io.workers.dev/.well-known/x402",
+      "verified_at": "2026-12-21",
+      "verification_status": "verified",
+      "healthcheck_url": "https://caliper-hub.caliper-io.workers.dev/health",
+      "recommended_vest_policy": "vest-finance-billing-readonly",
+      "access_modes": [
+        "official_api",
+        "x402_pay_per_call"
+      ],
+      "x402": {
+        "version": "2",
+        "amount": "1000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "network": "eip155:8453",
+        "payment_signature_header": "PAYMENT-SIGNATURE",
+        "receipt_header": "PAYMENT-RESPONSE"
+      },
+      "mcp": {
+        "transport": "streamable-http"
+      },
+      "notes": "35 pay-per-call utility endpoints at https://caliper-hub.caliper-io.workers.dev and Streamable HTTP MCP at https://caliper-hub.caliper-io.workers.dev/mcp (36 tools: 35 paid + free list_x402_endpoints; GET returns server info/capabilities, POST serves JSON-RPC 2.0), priced $0.001-$0.05 in Base USDC (eip155:8453) via x402 v2: DNS/RDAP/email-auth, web-to-Markdown, HTML tables, SEO/sitemap, IBAN/LEI/EU VAT verification, ECB FX, SEC EDGAR filings and 5-year XBRL facts, DeFiLlama TVL/yields/prices, EVM gas/ABI/receipts, x402 preflight, OSV package CVE audits, arXiv, Hacker News, FDA recalls, weather, and composite site/company audits ($0.05). Free discovery at /.well-known/x402, /openapi.json, /llms.txt, and /health."
     },
     {
       "id": "data-go-kr-api",
