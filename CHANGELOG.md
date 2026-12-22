@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.2.2-ecosystem] - 2026-12-22
+- Synchronized `README.md` with the 18-module `Sysruna` Agent-Native Control Plane (`toolskim`, `memseal`, `sigpass`, `clearsip`).
+
+
 All notable changes to `agentapis` are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html) for the catalog index and the shared contracts.
 
 ## [v0.2.2] — 2026-12-15

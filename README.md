@@ -169,3 +169,18 @@ Use `agentapis` standalone in one command, or pair it with the Sysruna stack (ma
 ## Status of the catalog data
 
 Catalog entries are dated observations of public, first-party sources, published **`as-is`**: not legal advice, not a warranty, and not a statement about a company beyond the one surface recorded. A provider can dispute a verdict under [`DISPUTES.md`](DISPUTES.md) and gets a first review within 72 hours. Nothing here describes how to bypass a block; a blocked surface is recorded with a compliant alternative.
+
+<!-- sysruna-ecosystem-v022 -->
+## Sysruna Agent-Native Control Plane (`v0.2.2`)
+
+This repository is part of the modular, standalone-first **[Sysruna](https://github.com/Sysruna)** ecosystem (`Apache-2.0`, byte-pinned `v0.2.2` Draft 2020-12 JSON Schema contracts, stateless MCP `2026-07-28`):
+
+- **Identity & Secrets**: [`ufq-id`](https://github.com/Sysruna/ufq-id) · [`safedok`](https://github.com/Sysruna/safedok) · [`sigpass`](https://github.com/Sysruna/sigpass)
+- **Governance & Discovery**: [`rolemd`](https://github.com/Sysruna/rolemd) · [`vestmd`](https://github.com/Sysruna/vestmd) · [`agentapis`](https://github.com/Sysruna/agentapis) · [`toolskim`](https://github.com/Sysruna/toolskim)
+- **Memory & Routing**: [`memseal`](https://github.com/Sysruna/memseal) · [`wayve`](https://github.com/Sysruna/wayve) · [`fromfive`](https://github.com/Sysruna/fromfive)
+- **Execution, Browser, Voice & HITL**: [`kaged`](https://github.com/Sysruna/kaged) · [`leowser`](https://github.com/Sysruna/leowser) · [`clearsip`](https://github.com/Sysruna/clearsip) · [`knokup`](https://github.com/Sysruna/knokup)
+- **Orchestration & Settlement**: [`ereon`](https://github.com/Sysruna/ereon) · [`syncdok`](https://github.com/Sysruna/syncdok) · [`relaypad`](https://github.com/Sysruna/relaypad) · [`vroker`](https://github.com/Sysruna/vroker)
+
+### Optional Discovery Hints (`v0.2.2`)
+
+Catalog entries may include optional `mcp_stateless: true` (MCP `2026-07-28`) and `a2a_agent_card` (`/.well-known/agent-card.json`) URL hints for direct consumption by [`toolskim`](https://github.com/Sysruna/toolskim) and [`sigpass`](https://github.com/Sysruna/sigpass).
