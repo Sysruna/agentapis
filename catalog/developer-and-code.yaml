@@ -374,7 +374,7 @@ entries:
     supports_x402: true
     docs_url: https://x402-tools.onrender.com/llms.txt
     evidence_url: https://x402-tools.onrender.com/llms.txt
-    verified_at: "2026-12-21"
+    verified_at: "2026-12-22"
     verification_status: verified
     healthcheck_url: https://x402-tools.onrender.com/check
     recommended_vest_policy: vest-finance-billing-readonly
@@ -389,4 +389,4 @@ entries:
       payment_signature_header: PAYMENT-SIGNATURE
       receipt_header: PAYMENT-RESPONSE
     notes: >-
-      7 pay-per-call crypto data endpoints at https://x402-tools.onrender.com, priced $0.01-$0.03 in native Base USDC (eip155:8453) via x402 v2 (exact scheme, PayAI facilitator), no API key: GET /report ($0.01, DefiLlama launchpad fee leaderboard), GET /price ($0.01, token price), GET /gas ($0.01, EVM gas snapshot), GET /dex ($0.01, DexScreener pool liquidity and volume), GET /safety ($0.02, GoPlus token rug/honeypot screen), GET /wallet ($0.02, GoPlus wallet security screen), and GET /bundle ($0.03, pre-trade pack of price, safety, dex and gas). Free discovery at /, /llms.txt, /preview, and /check. Source: https://github.com/patricfarley22-prog/x402-tools. Market and safety data only, not financial advice.
+      9 pay-per-call crypto data endpoints at https://x402-tools.onrender.com, priced $0.01-$0.03 in native Base USDC (eip155:8453) via x402 v2 (exact scheme, PayAI facilitator), no API key: GET /report ($0.01, DefiLlama launchpad fee leaderboard), GET /price ($0.01, token price), GET /gas ($0.01, EVM gas snapshot), GET /dex ($0.01, DexScreener pool liquidity and volume), GET /safety ($0.02, GoPlus token rug/honeypot screen), GET /wallet ($0.02, GoPlus wallet security screen), GET /bundle ($0.03, pre-trade pack of price, safety, dex and gas), GET /audit ($0.03, Solana + Base token safety audit), and GET /launches ($0.02, fresh Base and Solana launches). Free discovery at /, /llms.txt, /preview, /check, /openapi.json, and /.well-known/x402. Source: https://github.com/patricfarley22-prog/x402-tools. Market and safety data only, not financial advice.
