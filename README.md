@@ -184,3 +184,7 @@ This repository is part of the modular, standalone-first **[Sysruna](https://git
 ### Optional Discovery Hints (`v0.2.2`)
 
 Catalog entries may include optional `mcp_stateless: true` (MCP `2026-07-28`) and `a2a_agent_card` (`/.well-known/agent-card.json`) URL hints for direct consumption by [`toolskim`](https://github.com/Sysruna/toolskim) and [`sigpass`](https://github.com/Sysruna/sigpass).
+
+---
+
+Homepage: https://www.sysruna.com · Latest Release: [v0.3.0](https://github.com/Sysruna/agentapis/releases/tag/v0.3.0)
