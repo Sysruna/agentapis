@@ -1,17 +1,17 @@
 {
   "schema_version": "agentapis/v1",
   "license": "CC0-1.0",
-  "total_entries": 100,
+  "total_entries": 101,
   "counts_by_access": {
     "blocked": 12,
-    "official_allowed": 50,
+    "official_allowed": 51,
     "conditional": 9,
     "api_only": 28,
     "unofficial_html": 1
   },
   "counts_by_category": {
     "blocked-with-alternatives": 12,
-    "data-and-weather": 7,
+    "data-and-weather": 8,
     "developer-and-code": 27,
     "korea-local": 21,
     "payments-and-commerce": 12,
@@ -337,6 +337,41 @@
       "healthcheck_url": "https://healthvietnam.com/mcp",
       "recommended_vest_policy": "vest-web-research-sandbox",
       "notes": "Zero-auth read-only Streamable HTTP MCP (11 tools) for bilingual medical guides, SI/US lab references, and WHO Asia-Pacific clinical calculators; educational use only, no PHI."
+    },
+    {
+      "id": "magent",
+      "schema_version": "0.2",
+      "name": "Magent (Cited Clinical Calculators & Medical Code Lookup)",
+      "category": "data-and-weather",
+      "agent_access": "official_allowed",
+      "auth": "x402",
+      "pricing": "pay_per_call",
+      "supports_mcp": true,
+      "supports_x402": true,
+      "docs_url": "https://magentlab.com/docs/mcp",
+      "evidence_url": "https://magentlab.com/terms",
+      "verified_at": "2026-12-24",
+      "verification_status": "verified",
+      "healthcheck_url": "https://api.magentlab.com/health",
+      "recommended_vest_policy": "vest-highrisk-legal-med-hitl",
+      "access_modes": [
+        "official_api",
+        "x402_pay_per_call"
+      ],
+      "x402": {
+        "version": "2",
+        "amount": "5000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "network": "eip155:8453",
+        "payment_signature_header": "PAYMENT-SIGNATURE",
+        "receipt_header": "PAYMENT-RESPONSE"
+      },
+      "mcp": {
+        "server_json_url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.magentlab%2Fmagent/versions/1.0.2",
+        "registry_name": "com.magentlab/magent@1.0.2",
+        "transport": "streamable-http"
+      },
+      "notes": "Cited clinical calculators (842) and medical code lookup (ICD-10-CM, RxNorm, LOINC) for AI agents, 844 paid routes at https://api.magentlab.com plus Streamable HTTP MCP at https://magentlab.com/mcp, priced $0.005 per call in Base USDC (eip155:8453) via x402 v2 (exact scheme), no API key. Deterministic published-formula arithmetic with the source citation returned alongside each result. Free discovery at https://api.magentlab.com/.well-known/x402, https://api.magentlab.com/openapi.json, and https://magentlab.com/llms.txt; MCP initialize and tools/list are free. Patient names and MRNs are not accepted inputs. Not a medical device; outputs are informational and need clinician review."
     },
     {
       "id": "github-api",
