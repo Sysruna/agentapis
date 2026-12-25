@@ -1,17 +1,17 @@
 {
   "schema_version": "agentapis/v1",
   "license": "CC0-1.0",
-  "total_entries": 100,
+  "total_entries": 102,
   "counts_by_access": {
     "blocked": 12,
-    "official_allowed": 50,
+    "official_allowed": 52,
     "conditional": 9,
     "api_only": 28,
     "unofficial_html": 1
   },
   "counts_by_category": {
     "blocked-with-alternatives": 10,
-    "data-and-weather": 4,
+    "data-and-weather": 6,
     "developer-and-code": 27,
     "government": 19,
     "korea-local": 7,
@@ -257,6 +257,76 @@
       "healthcheck_url": "https://healthvietnam.com/mcp",
       "recommended_vest_policy": "vest-web-research-sandbox",
       "notes": "Zero-auth read-only Streamable HTTP MCP (11 tools) for bilingual medical guides, SI/US lab references, and WHO Asia-Pacific clinical calculators; educational use only, no PHI."
+    },
+    {
+      "id": "vimplement-nordic-eu-x402",
+      "schema_version": "0.2",
+      "name": "VImplement EU Procurement, Norway Financials & GLEIF LEI x402 API",
+      "category": "data-and-weather",
+      "agent_access": "official_allowed",
+      "auth": "x402",
+      "pricing": "pay_per_call",
+      "supports_mcp": true,
+      "supports_x402": true,
+      "docs_url": "https://nordic-x402.vimplement.no/llms.txt",
+      "evidence_url": "https://nordic-x402.vimplement.no/llms.txt",
+      "verified_at": "2026-12-25",
+      "verification_status": "verified",
+      "healthcheck_url": "https://nordic-x402.vimplement.no/health",
+      "recommended_vest_policy": "vest-finance-billing-readonly",
+      "access_modes": [
+        "official_api",
+        "x402_pay_per_call"
+      ],
+      "x402": {
+        "version": "2",
+        "amount": "10000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "network": "eip155:8453",
+        "payment_signature_header": "PAYMENT-SIGNATURE",
+        "receipt_header": "PAYMENT-RESPONSE"
+      },
+      "mcp": {
+        "server_json_url": "https://raw.githubusercontent.com/bergvictor/x402-nordic-eu-api/main/server.json",
+        "registry_name": "io.github.bergvictor/x402-nordic-eu-api@1.2.1",
+        "transport": "streamable-http"
+      },
+      "notes": "5 pay-per-call official-registry endpoints at https://nordic-x402.vimplement.no and Streamable HTTP MCP at https://nordic-x402.vimplement.no/mcp (initialize, tools/list, and service_info are free), priced $0.01-$0.02 in native Base USDC (eip155:8453) via x402 v2 (exact scheme, PayAI facilitator), no API key: EU TED v3 tenders (/v1/eu/tenders), Norway Bronnoysundregistrene search (/v1/norway/companies), full company dossiers with audited annual financials and board roles (/v1/norway/company/{orgNumber}), standalone accounts (/v1/norway/company/{orgNumber}/financials), and GLEIF LEI lookup (/v1/gleif/lei). Failed requests (HTTP >= 400) never settle. MIT source: https://github.com/bergvictor/x402-nordic-eu-api. Public registry data only, not financial or legal advice."
+    },
+    {
+      "id": "vimplement-global-compliance-x402",
+      "schema_version": "0.2",
+      "name": "VImplement Global Compliance, SEC EDGAR, OpenFDA & ClinicalTrials x402 API",
+      "category": "data-and-weather",
+      "agent_access": "official_allowed",
+      "auth": "x402",
+      "pricing": "pay_per_call",
+      "supports_mcp": true,
+      "supports_x402": true,
+      "docs_url": "https://global-x402.vimplement.no/llms.txt",
+      "evidence_url": "https://global-x402.vimplement.no/llms.txt",
+      "verified_at": "2026-12-25",
+      "verification_status": "verified",
+      "healthcheck_url": "https://global-x402.vimplement.no/health",
+      "recommended_vest_policy": "vest-finance-billing-readonly",
+      "access_modes": [
+        "official_api",
+        "x402_pay_per_call"
+      ],
+      "x402": {
+        "version": "2",
+        "amount": "10000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "network": "eip155:8453",
+        "payment_signature_header": "PAYMENT-SIGNATURE",
+        "receipt_header": "PAYMENT-RESPONSE"
+      },
+      "mcp": {
+        "server_json_url": "https://raw.githubusercontent.com/bergvictor/x402-global-intel-api/main/server.json",
+        "registry_name": "io.github.bergvictor/x402-global-intel-api@1.1.1",
+        "transport": "streamable-http"
+      },
+      "notes": "5 pay-per-call regulatory and compliance endpoints at https://global-x402.vimplement.no and Streamable HTTP MCP at https://global-x402.vimplement.no/mcp (initialize, tools/list, and service_info are free), priced $0.01-$0.02 in native Base USDC (eip155:8453) via x402 v2 (exact scheme, PayAI facilitator), no API key: Cloudflare DoH DNS MX/SPF/DMARC email verification (/v1/email/verify), USASpending federal contracts (/v1/us/spending), OpenFDA drug recall enforcement (/v1/fda/enforcement), ClinicalTrials.gov v2 studies (/v1/trials/search), and SEC EDGAR company profiles and filings (/v1/sec/company/{cik}). Failed requests (HTTP >= 400) never settle. MIT source: https://github.com/bergvictor/x402-global-intel-api. Public regulatory data only, not medical, financial, or legal advice."
     },
     {
       "id": "github-api",
