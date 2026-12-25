@@ -370,11 +370,11 @@ entries:
     agent_access: official_allowed
     auth: x402
     pricing: pay_per_call
-    supports_mcp: false
+    supports_mcp: true
     supports_x402: true
     docs_url: https://x402-tools.onrender.com/llms.txt
     evidence_url: https://x402-tools.onrender.com/llms.txt
-    verified_at: "2026-12-22"
+    verified_at: "2026-12-25"
     verification_status: verified
     healthcheck_url: https://x402-tools.onrender.com/check
     recommended_vest_policy: vest-finance-billing-readonly
@@ -383,10 +383,12 @@ entries:
       - x402_pay_per_call
     x402:
       version: "2"
-      amount: "10000"
+      amount: "2000"
       asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
       network: "eip155:8453"
       payment_signature_header: PAYMENT-SIGNATURE
       receipt_header: PAYMENT-RESPONSE
+    mcp:
+      transport: stdio
     notes: >-
-      9 pay-per-call crypto data endpoints at https://x402-tools.onrender.com, priced $0.01-$0.03 in native Base USDC (eip155:8453) via x402 v2 (exact scheme, PayAI facilitator), no API key: GET /report ($0.01, DefiLlama launchpad fee leaderboard), GET /price ($0.01, token price), GET /gas ($0.01, EVM gas snapshot), GET /dex ($0.01, DexScreener pool liquidity and volume), GET /safety ($0.02, GoPlus token rug/honeypot screen), GET /wallet ($0.02, GoPlus wallet security screen), GET /bundle ($0.03, pre-trade pack of price, safety, dex and gas), GET /audit ($0.03, Solana + Base token safety audit), and GET /launches ($0.02, fresh Base and Solana launches). Free discovery at /, /llms.txt, /preview, /check, /openapi.json, and /.well-known/x402. Source: https://github.com/patricfarley22-prog/x402-tools. Market and safety data only, not financial advice.
+      15 pay-per-call crypto data endpoints at https://x402-tools.onrender.com, priced $0.002-$0.05 in native Base USDC (eip155:8453) via x402 v2 (exact scheme, Coinbase CDP facilitator), no API key: GET /price ($0.002, token price), GET /gas ($0.002, EVM gas snapshot), GET /tx ($0.005, transaction receipt, status, fee and ERC-20 transfers), GET /report ($0.01, launchpad fee leaderboard), GET /dex ($0.01, DEX pool liquidity), GET /dex/trending ($0.01, trending DEX pools), GET /pre-trade ($0.01, one-call price, liquidity, contract screen and gas), GET /safety ($0.02, token contract screen), GET /wallet ($0.02, wallet activity screen), GET /dex/liquidity ($0.02, liquidity depth), GET /dex/new-pairs ($0.02, new DEX pairs), GET /launches ($0.02, recent launches), GET /bundle ($0.03, pre-trade pack), GET /audit ($0.03, token contract audit screen), and GET /deep-audit ($0.05, deeper token contract audit screen). Data is read from public JSON-RPC, Chainlink price feeds, and on-chain DEX pools. MCP client: npx -y x402-tools. Free discovery at /, /llms.txt, /preview, /check, /openapi.json, and /.well-known/x402. Source: https://github.com/patricfarley22-prog/x402-tools. Market data only, not financial advice. Affiliation: submitted by the operator (patricfarley22-prog).
