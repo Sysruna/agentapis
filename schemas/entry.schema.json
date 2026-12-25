@@ -43,6 +43,7 @@
         "payments-and-commerce",
         "data-and-weather",
         "korea-local",
+        "government",
         "blocked-with-alternatives"
       ]
     },
@@ -92,6 +93,18 @@
         "null"
       ],
       "description": "Unauthenticated GET endpoint that answers 2xx/3xx, or null. An endpoint that answers 401/403 without a key belongs in notes, not here."
+    },
+    "jurisdiction": {
+      "type": "string",
+      "pattern": "^(?:[A-Z]{2}|EU|INTL)$",
+      "description": "Country or supranational jurisdiction of a government/public-sector body as ISO 3166-1 alpha-2 (KR, US, JP, GB...), EU for EU institutions, or INTL for multi-government bodies. Required for category: government."
+    },
+    "healthcheck_profile": {
+      "enum": [
+        "standard",
+        "gov-public"
+      ],
+      "description": "Probe policy for the daily healthcheck. standard (default): 10s timeout, 2 attempts, a confirmed failure after 3 consecutive runs fails the workflow. gov-public: 20s timeout, 3 attempts, advisory only (label + warning, the workflow does not fail). Required as gov-public for category: government."
     },
     "recommended_vest_policy": {
       "enum": [

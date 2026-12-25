@@ -3,15 +3,27 @@
 from __future__ import annotations
 
 import ipaddress
+import os
 import socket
+import time
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
-from typing import Any, Callable
+from typing import Any, Callable, Mapping
 from urllib.parse import urlparse
 
-DEFAULT_UA = "agentapis-healthcheck/0.2 (+https://github.com/Sysruna/agentapis)"
+DEFAULT_UA = "agentapis-healthcheck/0.2 (Sysruna; space@sysruna.com)"
+
+# Per-entry `healthcheck_profile` -> probe policy. An entry without the field uses
+# "standard". "gov-public" is the advisory profile for government / public-sector
+# and country-restricted endpoints that GitHub-hosted (US) runners reach unevenly.
+PROFILES: dict[str, dict[str, Any]] = {
+    "standard": {"timeout": 10, "attempts": 2, "backoff": 1.0},
+    "gov-public": {"timeout": 20, "attempts": 3, "backoff": 2.0},
+}
+DEFAULT_PROFILE = "standard"
+TRANSIENT_HTTP_CODES = {429, 500, 502, 503, 504}
 
 
 @dataclass(frozen=True)
@@ -21,6 +33,17 @@ class ProbeResult:
     status: str  # healthy | payment_required_x402 | auth_required | blocked_or_forbidden | unreachable | skipped
     http_code: int | None
     detail: str
+    profile: str = DEFAULT_PROFILE
+    attempts: int = 1
+    duration_ms: int | None = None
+
+
+@dataclass(frozen=True)
+class _ProbeOutcome:
+    code: int | None
+    detail: str
+    attempts: int
+    duration_ms: int
 
 
 class _NoRedirectHandler(urllib.request.HTTPRedirectHandler):
@@ -53,42 +76,128 @@ def validate_public_https_url(url: str) -> str | None:
     return None
 
 
-def probe_url(url: str, timeout: int = 8, opener: Callable[..., Any] | None = None) -> tuple[int | None, str]:
+def build_request_headers(url: str, env: Mapping[str, str] | None = None) -> dict[str, str]:
+    """Request headers for one probe.
+
+    The GitHub API probe is authenticated with the workflow's short-lived
+    GITHUB_TOKEN when it is present, so a shared runner IP does not hit the
+    anonymous 60 req/hour limit. The token is only ever sent to api.github.com.
+    """
+    headers = {"User-Agent": DEFAULT_UA}
+    host = (urlparse(url).hostname or "").lower()
+    token = (env if env is not None else os.environ).get("GITHUB_TOKEN")
+    if host == "api.github.com" and token:
+        headers["Authorization"] = f"Bearer {token}"
+        headers["Accept"] = "application/vnd.github+json"
+        headers["X-GitHub-Api-Version"] = "2022-11-28"
+    return headers
+
+
+def _probe(
+    url: str,
+    timeout: int,
+    opener: Callable[..., Any] | None,
+    headers: dict[str, str] | None,
+    attempts: int,
+    backoff: float,
+    sleep: Callable[[float], None],
+) -> _ProbeOutcome:
     err = validate_public_https_url(url) if opener is None else None
     if err:
-        return None, err
-    req = urllib.request.Request(url, headers={"User-Agent": DEFAULT_UA}, method="GET")
-    if opener is not None:
-        fn = opener
-    else:
-        fn = urllib.request.build_opener(_NoRedirectHandler()).open
-    try:
-        with fn(req, timeout=timeout) as resp:
-            return int(getattr(resp, "status", 200)), "OK"
-    except urllib.error.HTTPError as e:
-        return int(e.code), str(e.reason)
-    except Exception as exc:
-        return None, str(exc)
+        return _ProbeOutcome(None, err, 0, 0)
+    fn = opener if opener is not None else urllib.request.build_opener(_NoRedirectHandler()).open
+    req_headers = headers or {"User-Agent": DEFAULT_UA}
+    attempts = max(1, attempts)
+    last = _ProbeOutcome(None, "", 0, 0)
+    started = time.monotonic()
+    for attempt in range(1, attempts + 1):
+        req = urllib.request.Request(url, headers=req_headers, method="GET")
+        try:
+            with fn(req, timeout=timeout) as resp:
+                return _ProbeOutcome(
+                    int(getattr(resp, "status", 200)), "OK", attempt, int((time.monotonic() - started) * 1000)
+                )
+        except urllib.error.HTTPError as e:
+            code = int(e.code)
+            last = _ProbeOutcome(code, str(e.reason), attempt, int((time.monotonic() - started) * 1000))
+            if code not in TRANSIENT_HTTP_CODES:
+                return last
+        except Exception as exc:  # network error, timeout, TLS failure
+            last = _ProbeOutcome(None, str(exc), attempt, int((time.monotonic() - started) * 1000))
+        if attempt < attempts:
+            sleep(backoff * attempt)
+    return last
 
 
-def check_entry(entry: dict[str, Any], opener: Callable[..., Any] | None = None) -> ProbeResult:
-    url = entry.get("healthcheck_url")
-    if not url:
-        return ProbeResult(entry["id"], None, "skipped", None, "No healthcheck_url configured")
-    code, detail = probe_url(url, opener=opener)
+def probe_url(
+    url: str,
+    timeout: int = 8,
+    opener: Callable[..., Any] | None = None,
+    headers: dict[str, str] | None = None,
+    attempts: int = 1,
+    backoff: float = 1.0,
+    sleep: Callable[[float], None] = time.sleep,
+) -> tuple[int | None, str]:
+    out = _probe(url, timeout, opener, headers, attempts, backoff, sleep)
+    return out.code, out.detail
+
+
+def _classify(code: int | None, detail: str) -> str:
     if code is None:
-        return ProbeResult(entry["id"], url, "unreachable", None, detail)
+        return "unreachable"
     if 200 <= code < 400:
-        return ProbeResult(entry["id"], url, "healthy", code, detail)
+        return "healthy"
     if code == 402:
-        return ProbeResult(entry["id"], url, "payment_required_x402", code, detail)
+        return "payment_required_x402"
     if code == 401:
-        return ProbeResult(entry["id"], url, "auth_required", code, detail)
+        return "auth_required"
     if code in (403, 429):
-        return ProbeResult(entry["id"], url, "blocked_or_forbidden", code, detail)
-    return ProbeResult(entry["id"], url, "unreachable", code, detail)
+        return "blocked_or_forbidden"
+    return "unreachable"
 
 
-def check_entries(entries: list[dict[str, Any]], max_workers: int = 16, opener: Callable[..., Any] | None = None) -> list[ProbeResult]:
+def check_entry(
+    entry: dict[str, Any],
+    opener: Callable[..., Any] | None = None,
+    env: Mapping[str, str] | None = None,
+    sleep: Callable[[float], None] = time.sleep,
+) -> ProbeResult:
+    url = entry.get("healthcheck_url")
+    profile = entry.get("healthcheck_profile") or DEFAULT_PROFILE
+    if profile not in PROFILES:
+        profile = DEFAULT_PROFILE
+    if not url:
+        return ProbeResult(entry["id"], None, "skipped", None, "No healthcheck_url configured", profile=profile)
+    policy = PROFILES[profile]
+    headers = build_request_headers(url, env)
+    out = _probe(
+        url,
+        timeout=int(policy["timeout"]),
+        opener=opener,
+        headers=headers,
+        attempts=int(policy["attempts"]),
+        backoff=float(policy["backoff"]),
+        sleep=sleep,
+    )
+    status = _classify(out.code, out.detail)
+    return ProbeResult(
+        entry["id"],
+        url,
+        status,
+        out.code if out.code is not None else None,
+        out.detail,
+        profile=profile,
+        attempts=out.attempts,
+        duration_ms=out.duration_ms,
+    )
+
+
+def check_entries(
+    entries: list[dict[str, Any]],
+    max_workers: int = 16,
+    opener: Callable[..., Any] | None = None,
+    env: Mapping[str, str] | None = None,
+    sleep: Callable[[float], None] = time.sleep,
+) -> list[ProbeResult]:
     with ThreadPoolExecutor(max_workers=max_workers) as pool:
-        return list(pool.map(lambda e: check_entry(e, opener=opener), entries))
+        return list(pool.map(lambda e: check_entry(e, opener=opener, env=env, sleep=sleep), entries))

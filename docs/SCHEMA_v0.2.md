@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | `id` | kebab-case string | Globally unique, stable forever. Deprecate, never reuse. |
 | `name` | string | English descriptor first, official local name after it. |
-| `category` | enum (7) | Which catalog file the entry belongs to. |
+| `category` | enum (8) | Which catalog file the entry belongs to (`government` is the cross-country public-sector category). |
 | `agent_access` | enum (4) | Human-facing verdict: `official_allowed`, `api_only`, `conditional`, `blocked`. |
 | `auth` | enum (6) | `none`, `api_key`, `oauth2`, `agent_key`, `x402`, `not_applicable`. |
 | `pricing` | enum (5) | `free`, `freemium`, `paid`, `pay_per_call`, `not_applicable`. |
@@ -94,6 +94,22 @@ mcp:
 - `transport` is one of `stdio`, `streamable-http`, `sse`; `sse` remains for servers that have not moved to streamable HTTP.
 
 The registry links metadata; it does not vendor it. A broken upstream link is a healthcheck finding, not a copy that drifts out of date.
+
+## New optional members (v0.2 — additive)
+
+### `jurisdiction` and `healthcheck_profile` — government and public-sector APIs
+
+`catalog/government.yaml` groups government and public-sector APIs of every country in one category, so the same rules apply to a Korean `.go.kr` portal, a U.S. federal API or a future EU/JP entry. No country-specific code path exists.
+
+- `jurisdiction` — ISO 3166-1 alpha-2 country of the public body (`KR`, `US`, `JP`, `GB`...), `EU` for EU institutions, or `INTL` for multi-government bodies. Required when `category: government`.
+- `healthcheck_profile` — probe policy for the daily healthcheck. `standard` (default when omitted): 10 s timeout, 2 attempts, and a failure confirmed after 3 consecutive runs fails the workflow. `gov-public` (required for `category: government`): 20 s timeout, 3 attempts with backoff, and the failure is **advisory only** — the tracking issue gets the `healthcheck-advisory` label and a warning, the workflow never fails for it. This keeps government endpoints that GitHub-hosted (US) runners reach unevenly from turning the daily run red.
+
+```yaml
+  - id: data-go-kr-api
+    category: government
+    jurisdiction: KR
+    healthcheck_profile: gov-public
+```
 
 ## Validation of a `v0.2` entry
 

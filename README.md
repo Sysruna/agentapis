@@ -103,19 +103,22 @@ Every artifact below is pinned to tag `v0.2.2`, so a consumer can pin what it re
 | Governance | `docs/GOVERNANCE.md` | [`blob/v0.2.2/docs/GOVERNANCE.md`](https://github.com/Sysruna/agentapis/blob/v0.2.2/docs/GOVERNANCE.md) |
 | Disputes and corrections | `DISPUTES.md` | [`blob/v0.2.2/DISPUTES.md`](https://github.com/Sysruna/agentapis/blob/v0.2.2/DISPUTES.md) |
 
-## Catalog today (v0.2.0, 94 entries)
+## Catalog today (100 entries)
 
 | category | entries |
 | --- | --- |
-| `developer-and-code` | 24 |
-| `korea-local` | 20 |
-| `blocked-with-alternatives` | 12 |
+| `developer-and-code` | 27 |
+| `government` | 19 |
+| `payments-and-commerce` | 12 |
 | `productivity-and-docs` | 11 |
-| `payments-and-commerce` | 10 |
+| `blocked-with-alternatives` | 10 |
 | `search-and-web` | 10 |
-| `data-and-weather` | 6 |
+| `korea-local` | 7 |
+| `data-and-weather` | 4 |
 
-By access tier: 48 `official_allowed`, 25 `api_only`, 9 `conditional`, 12 `blocked` (each with at least one catalogued alternative).
+`government` holds public-sector APIs from every country (`jurisdiction`: ISO 3166-1 alpha-2, `EU` or `INTL`), with their own advisory healthcheck profile (`gov-public`) so a country-restricted endpoint cannot fail the daily run.
+
+By access tier: 50 `official_allowed`, 28 `api_only`, 9 `conditional`, 12 `blocked` (each with at least one catalogued alternative), 1 `unofficial_html`.
 By auth: keyless public endpoints note `auth: none`; MCP-capable entries set `supports_mcp: true`.
 
 ### What `v0.2.2` changes

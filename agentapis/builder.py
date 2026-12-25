@@ -35,6 +35,7 @@ def query_entries(
     mcp_only: bool = False,
     x402_only: bool = False,
     vest_policy: str | None = None,
+    jurisdiction: str | None = None,
 ) -> list[dict[str, Any]]:
     res = entries
     if access:
@@ -47,4 +48,6 @@ def query_entries(
         res = [e for e in res if e["supports_x402"] is True]
     if vest_policy:
         res = [e for e in res if e["recommended_vest_policy"] == vest_policy]
+    if jurisdiction:
+        res = [e for e in res if e.get("jurisdiction") == jurisdiction]
     return res

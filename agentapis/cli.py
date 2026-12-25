@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -30,6 +31,7 @@ def main(argv: list[str] | None = None) -> int:
     p_qry.add_argument("--mcp", action="store_true")
     p_qry.add_argument("--x402", action="store_true")
     p_qry.add_argument("--vest-policy", default=None)
+    p_qry.add_argument("--jurisdiction", default=None, help="Filter by ISO 3166-1 alpha-2 country code (e.g. KR, US)")
 
     p_hc = sub.add_parser("healthcheck", help="Run live HTTP probes against catalog healthcheck_urls")
     p_hc.add_argument("--dir", default="catalog")
@@ -45,12 +47,12 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.cmd == "query":
         entries = load_catalog(Path(args.dir))
-        matched = query_entries(entries, args.access, args.category, args.mcp, args.x402, args.vest_policy)
+        matched = query_entries(entries, args.access, args.category, args.mcp, args.x402, args.vest_policy, args.jurisdiction)
         print(json.dumps(matched, indent=2, ensure_ascii=False))
         return 0
     if args.cmd == "healthcheck":
         entries = load_catalog(Path(args.dir))
-        results = [r.__dict__ for r in check_entries(entries)]
+        results = [r.__dict__ for r in check_entries(entries, env=os.environ)]
         print(json.dumps(results, indent=2, ensure_ascii=False))
         return 0
     return 1

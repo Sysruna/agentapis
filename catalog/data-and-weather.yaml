@@ -36,46 +36,6 @@ entries:
     healthcheck_url: https://nominatim.openstreetmap.org/status
     recommended_vest_policy: vest-web-research-sandbox
     notes: Free public geocoding subject to strict Usage Policy (max 1 req/sec, custom User-Agent, no heavy bulk scraping).
-  - id: sec-edgar-api
-    name: U.S. SEC EDGAR Data API
-    category: data-and-weather
-    agent_access: official_allowed
-    auth: none
-    pricing: free
-    supports_mcp: false
-    supports_x402: false
-    docs_url: https://www.sec.gov/search-filings/edgar-application-programming-interfaces
-    healthcheck_url: https://www.sec.gov/search-filings/edgar-application-programming-interfaces
-    recommended_vest_policy: vest-web-research-sandbox
-    notes: Official public financial filings JSON API; requires declaring company/contact User-Agent and <=10 req/sec.
-
-# --- v0.2.0-alpha additions: merged from the community collection pass ---
-  - id: kma-vilage-fcst-api
-    name: KMA Short-Term Forecast API (VilageFcstInfoService_2.0)
-    category: data-and-weather
-    agent_access: api_only
-    auth: api_key
-    pricing: free
-    supports_mcp: false
-    supports_x402: false
-    docs_url: https://www.data.go.kr/data/15084084/openapi.do
-    healthcheck_url: null
-    recommended_vest_policy: vest-web-research-sandbox
-    notes: getVilageFcst and getUltraSrtNcst for Korean forecasts on a 5 km grid (nx, ny with base_date and base_time), not latitude and longitude. Auto-approved. Prefer Open-Meteo outside Korea.
-  - id: airkorea-air-quality
-    name: AirKorea Air Quality API (ArpltnInforInqireSvc)
-    category: data-and-weather
-    agent_access: api_only
-    auth: api_key
-    pricing: free
-    supports_mcp: false
-    supports_x402: false
-    docs_url: https://www.data.go.kr/data/15073861/openapi.do
-    healthcheck_url: null
-    recommended_vest_policy: vest-web-research-sandbox
-    alternatives:
-      - open-meteo
-    notes: Real-time PM10, PM2.5, ozone, and CAI by station or province, plus forecasts and weekly PM warnings. Attribution required under the type-3 licence, and the licence forbids modifying the values.
   - id: health-vietnam-mcp
     name: Health Vietnam Medical Knowledge & Calculators MCP
     category: data-and-weather

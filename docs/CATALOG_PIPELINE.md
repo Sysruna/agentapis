@@ -59,6 +59,19 @@ any ──(vendor dispute upheld)──► corrected value + dated note
 - The 90-day threshold is a documented constant, not a per-entry judgment, so a stale entry is stale for everyone at the same time.
 - A stale verdict is shown as stale. The pipeline never deletes it, because deletion would erase the record that a service was once classified.
 
+## Healthcheck profiles and tracking-issue state
+
+Each entry may set `healthcheck_profile` (default `standard`; `gov-public` is required for `category: government`). The daily healthcheck runs entirely on GitHub-hosted `ubuntu-latest` runners — no self-hosted runner and no personal credential is involved; the only token is the workflow's short-lived `GITHUB_TOKEN`.
+
+| profile | timeout | attempts | on 3 consecutive failures |
+| --- | --- | --- | --- |
+| `standard` (default) | 10 s | 2 | alert comment, `healthcheck-regression` label, workflow fails |
+| `gov-public` | 20 s | 3 | alert comment, `healthcheck-advisory` label, `::warning::` only |
+
+- The tracking issue body is rewritten on **every** run (also when a failure is confirmed), so the state block the next run compares against can never freeze at an old baseline.
+- Per-entry state: `status`, `consecutive_failures`, `first_failed_at`, `last_ok_at`, `notified`. A failure is announced once at the threshold; subsequent failed runs update the body without repeating the comment; a recovery posts one comment and clears the label.
+- `api.github.com` probes use `GITHUB_TOKEN` from the workflow so shared runner IPs do not hit the anonymous 60 req/hour limit. The token is only sent to that host.
+
 ## `access_modes[]` → runtime loading tiers
 
 `agent_access` is the verdict a human reads. `access_modes[]` is the route an agent's loader may take. The mapping is fixed:
