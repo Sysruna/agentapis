@@ -2,7 +2,7 @@
 
 > Machine-readable open registry of APIs, MCP servers, and x402 payment services allowed — or blocked — for autonomous AI agents, paired with daily health checks and compliant alternatives.
 
-`agentapis` (PyPI: `sysruna-agentapis`) publishes a CC0-1.0 JSON index (`dist/catalog.json`, 94 entries as of `v0.2.2`) classifying endpoints across 7 categories (`developer-and-code`, `korea-local`, `blocked-with-alternatives`, `productivity-and-docs`, `payments-and-commerce`, `search-and-web`, `data-and-weather`) and 4 access tiers (`official_allowed`, `api_only`, `conditional`, `blocked`).
+`agentapis` (PyPI: `sysruna-agentapis`) publishes a CC0-1.0 JSON index (`dist/catalog.json`, 100 entries) classifying endpoints across 8 categories (`developer-and-code`, `government`, `korea-local`, `blocked-with-alternatives`, `productivity-and-docs`, `payments-and-commerce`, `search-and-web`, `data-and-weather`) and 4 access tiers (`official_allowed`, `api_only`, `conditional`, `blocked`). `government` holds public-sector APIs of every country with a `jurisdiction` code (ISO 3166-1 alpha-2, `EU`, `INTL`) and an advisory `healthcheck_profile: gov-public`.
 
 ## Key Capabilities & Governance
 
@@ -15,7 +15,8 @@
 
 - Validate catalog: `python3 -m agentapis.cli validate`
 - Query MCP-ready open APIs: `python3 -m agentapis.cli query --access official_allowed --mcp`
-- Query Korean local/public APIs: `python3 -m agentapis.cli query --category korea-local`
+- Query Korean local APIs: `python3 -m agentapis.cli query --category korea-local`
+- Query government/public-sector APIs of every country: `python3 -m agentapis.cli query --category government --jurisdiction KR`
 - Rebuild JSON index: `python3 -m agentapis.cli build`
 
 ## Canonical Files

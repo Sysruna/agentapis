@@ -12,11 +12,13 @@ import yaml
 VALID_CATEGORIES = {
     "search-and-web", "developer-and-code", "productivity-and-docs",
     "payments-and-commerce", "data-and-weather", "blocked-with-alternatives",
-    "korea-local",
+    "korea-local", "government",
 }
 VALID_ACCESS = {"official_allowed", "api_only", "conditional", "blocked", "unofficial_html"}
 VALID_AUTH = {"none", "api_key", "oauth2", "agent_key", "x402", "not_applicable"}
 VALID_PRICING = {"free", "freemium", "paid", "pay_per_call", "not_applicable"}
+VALID_HEALTHCHECK_PROFILES = {"standard", "gov-public"}
+JURISDICTION_RE = re.compile(r"^(?:[A-Z]{2}|EU|INTL)$")
 VALID_VEST_POLICIES = {
     "vest-github-code-pr", "vest-data-sql-readonly", "vest-support-ticket-ops",
     "vest-finance-billing-readonly", "vest-highrisk-legal-med-hitl",
@@ -84,6 +86,21 @@ def validate_entry(entry: dict[str, Any], source: str = "<memory>") -> None:
         raise ValueError(f"{source}: invalid recommended_vest_policy '{pol}'")
     if len(str(entry["notes"]).strip()) < 5:
         raise ValueError(f"{source}: notes too short for '{entry['id']}'")
+    jurisdiction = entry.get("jurisdiction")
+    if jurisdiction is not None and (not isinstance(jurisdiction, str) or not JURISDICTION_RE.match(jurisdiction)):
+        raise ValueError(
+            f"{source}: invalid jurisdiction '{jurisdiction}' for '{entry['id']}' (ISO 3166-1 alpha-2, EU or INTL)"
+        )
+    profile = entry.get("healthcheck_profile")
+    if profile is not None and profile not in VALID_HEALTHCHECK_PROFILES:
+        raise ValueError(f"{source}: invalid healthcheck_profile '{profile}' for '{entry['id']}'")
+    if entry["category"] == "government":
+        if not jurisdiction:
+            raise ValueError(f"{source}: government entry '{entry['id']}' must set jurisdiction")
+        if profile != "gov-public":
+            raise ValueError(
+                f"{source}: government entry '{entry['id']}' must set healthcheck_profile: gov-public"
+            )
 
 
 def compute_freshness_status(entry: dict[str, Any], today: date | None = None) -> str:

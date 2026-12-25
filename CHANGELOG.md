@@ -1,5 +1,17 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- `catalog/government.yaml` (`category: government`) — 19 government/public-sector APIs from every country (18 `KR`, 1 `US`), each with `jurisdiction` and `healthcheck_profile: gov-public`. The new `jurisdiction` filter is available on `agentapis query --jurisdiction`.
+- `healthcheck_profile` probe policies (`standard`, `gov-public`): retries with backoff, 20 s timeout for government endpoints, and advisory-only reporting for `gov-public`.
+
+### Changed
+
+- `.github/workflows/healthcheck.yml` and `agentapis/healthreport.py` — the tracking-issue state is rewritten on every run (no frozen baseline), failures need 3 consecutive runs across one alert comment, recoveries post a comment and clear the label, and `api.github.com` probes use the workflow `GITHUB_TOKEN`.
+- `agentapis/healthcheck.py` — contact-bearing User-Agent (`space@sysruna.com`) so SEC EDGAR answers 200; probe results carry `profile`, `attempts` and `duration_ms`.
+
 ## [0.2.2-ecosystem] - 2026-12-22
 - Synchronized `README.md` with the 18-module `Sysruna` Agent-Native Control Plane (`toolskim`, `memseal`, `sigpass`, `clearsip`).
 

@@ -92,6 +92,7 @@ entries:
   - id: openbanking-api
     name: KFTC Open Banking API
     category: payments-and-commerce
+    healthcheck_profile: gov-public
     agent_access: conditional
     auth: oauth2
     pricing: free

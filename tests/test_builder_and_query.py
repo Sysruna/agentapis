@@ -29,6 +29,13 @@ class TestBuilderAndQuery(unittest.TestCase):
         for b in blocked:
             self.assertTrue(len(b["alternatives"]) >= 1)
 
+        gov = query_entries(entries, category="government")
+        self.assertGreaterEqual(len(gov), 15)
+        kr_gov = query_entries(entries, category="government", jurisdiction="KR")
+        self.assertGreaterEqual(len(kr_gov), 15)
+        self.assertTrue(all(e["jurisdiction"] == "KR" for e in kr_gov))
+        self.assertLess(len(kr_gov), len(gov))  # at least one non-KR government entry (US SEC)
+
 
 if __name__ == "__main__":
     unittest.main()

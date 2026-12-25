@@ -30,7 +30,9 @@ The DCO workflow ([`.github/workflows/dco.yml`](.github/workflows/dco.yml)) fail
 ```yaml
   - id: kebab-case-id              # ^[a-z0-9-]+$, globally unique, stable forever
     name: Service name
-    category: search-and-web | developer-and-code | data-and-weather | productivity-and-docs | payments-and-commerce | blocked-with-alternatives | korea-local
+    category: search-and-web | developer-and-code | data-and-weather | productivity-and-docs | payments-and-commerce | government | korea-local | blocked-with-alternatives
+    jurisdiction: KR | US | JP | GB | EU | INTL   # required for category: government (ISO 3166-1 alpha-2, EU or INTL)
+    healthcheck_profile: standard | gov-public     # gov-public is required for category: government
     agent_access: official_allowed | api_only | conditional | blocked
     auth: none | api_key | oauth2 | agent_key | x402 | not_applicable
     pricing: free | freemium | paid | pay_per_call | not_applicable

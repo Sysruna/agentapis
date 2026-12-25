@@ -1,0 +1,296 @@
+# SPDX-License-Identifier: CC0-1.0
+entries:
+  - id: data-go-kr-api
+    name: Korea Public Data Portal (data.go.kr) OpenAPI
+    category: government
+    jurisdiction: KR
+    healthcheck_profile: gov-public
+    agent_access: api_only
+    auth: api_key
+    pricing: freemium
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://www.data.go.kr/
+    healthcheck_url: https://www.data.go.kr/
+    recommended_vest_policy: vest-data-sql-readonly
+    notes: Gateway for Korean public APIs (KMA forecasts, AirKorea air quality, emergency medical facilities, real-estate trade records, holidays). Each service needs its own utilisation request and daily quota, usually 1,000 to 10,000 calls.
+  - id: korea-tourism-tourapi
+    name: Korea Tourism Organization TourAPI (KorService2)
+    category: government
+    jurisdiction: KR
+    healthcheck_profile: gov-public
+    agent_access: api_only
+    auth: api_key
+    pricing: free
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://www.data.go.kr/data/15101578/openapi.do
+    healthcheck_url: null
+    recommended_vest_policy: vest-web-research-sandbox
+    notes: National tourism data (attractions, stays, festivals, food, courses) via areaBasedList2, searchKeyword2, and locationBasedList2. KorService2 replaces KorService1, needs a serviceKey after approval, and returns JSON with _type=json.
+  - id: korea-law-openapi
+    name: Korean Law Information OpenAPI (law.go.kr DRF)
+    category: government
+    jurisdiction: KR
+    healthcheck_profile: gov-public
+    agent_access: api_only
+    auth: api_key
+    pricing: free
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://open.law.go.kr/LSO/openApi/guideResult.do
+    healthcheck_url: https://open.law.go.kr/LSO/openApi/guideResult.do
+    recommended_vest_policy: vest-highrisk-legal-med-hitl
+    notes: Statutes, administrative rules, and precedents in original text. Authenticated by an OC value (email id) in the query string, target selects the corpus. Served over HTTPS at www.law.go.kr/DRF, verified 2026-12-15.
+  - id: korea-juso-address-api
+    name: Korean Road-Name Address API (juso.go.kr addrLink)
+    category: government
+    jurisdiction: KR
+    healthcheck_profile: gov-public
+    agent_access: api_only
+    auth: api_key
+    pricing: free
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://business.juso.go.kr/addrlink/openApi/apiExprnGuide.do
+    healthcheck_url: https://business.juso.go.kr/addrlink/addrLinkApi.do
+    recommended_vest_policy: vest-data-sql-readonly
+    alternatives:
+      - kakao-local-api
+    notes: Canonical Korean road-name and lot-number address normalisation with coordinate output. confmKey must come from the search API approval, the popup API key fails with e0001.
+  - id: kobis-movie-api
+    name: KOBIS Movie Open API (Korean Film Council)
+    category: government
+    jurisdiction: KR
+    healthcheck_profile: gov-public
+    agent_access: api_only
+    auth: api_key
+    pricing: free
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://www.kobis.or.kr/kobisopenapi/homepg/apiservice/searchServiceInfo.do
+    healthcheck_url: https://www.kobis.or.kr/kobisopenapi/webservice/rest/boxoffice/searchDailyBoxOfficeList.json
+    recommended_vest_policy: vest-web-research-sandbox
+    notes: Daily and weekly box office plus movie and film-person metadata. Key goes in the key query parameter, JSON responses supported.
+  - id: e-gen-emergency-medical-api
+    name: National Emergency Medical Center (E-Gen) Hospital and Pharmacy Hours API
+    category: government
+    jurisdiction: KR
+    healthcheck_profile: gov-public
+    agent_access: api_only
+    auth: api_key
+    pricing: free
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://www.data.go.kr/data/15000563/openapi.do
+    healthcheck_url: null
+    recommended_vest_policy: vest-web-research-sandbox
+    notes: Weekend and holiday opening hours for hospitals, paediatric clinics, and pharmacies. Portal map data can disagree, so cross-check before sending someone.
+  - id: seoul-open-data-api
+    name: Seoul Open Data Plaza OpenAPI
+    category: government
+    jurisdiction: KR
+    healthcheck_profile: gov-public
+    agent_access: api_only
+    auth: api_key
+    pricing: free
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://data.seoul.go.kr/dataList/OA-15566/S1.do
+    healthcheck_url: https://data.seoul.go.kr/
+    recommended_vest_policy: vest-data-sql-readonly
+    notes: Bike share availability, cultural events, population, air quality, and more. The key sits in the URL path, so never share a request URL in logs. The API host openapi.seoul.go.kr serves plain HTTP on port 8088 and its HTTPS availability could not be verified on 2026-12-15.
+  - id: odcloud-nts-business-status
+    name: National Tax Service Business Registration Status API (odcloud)
+    category: government
+    jurisdiction: KR
+    healthcheck_profile: gov-public
+    agent_access: api_only
+    auth: api_key
+    pricing: free
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://www.data.go.kr/data/15081808/openapi.do
+    healthcheck_url: null
+    recommended_vest_policy: vest-data-sql-readonly
+    alternatives:
+      - hometax-gov24-blocked
+    notes: Batch POST lookup of business number validity and active or closed status. This is the read-only path to business status without a Hometax login.
+  - id: library-info-naru
+    name: Library Information Naru (data4library) OpenAPI
+    category: government
+    jurisdiction: KR
+    healthcheck_profile: gov-public
+    agent_access: official_allowed
+    auth: api_key
+    pricing: free
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://www.data4library.kr/apiGuidePage
+    healthcheck_url: https://data4library.kr/api/loanItemSrch
+    recommended_vest_policy: vest-web-research-sandbox
+    notes: ISBN based bibliography, per-library holdings and loan availability, and popular loans. First source for questions like which library holds this book. Requires a key issued on the site, XML or JSON.
+  - id: dart-fss-openapi
+    name: DART Financial Supervisory Service Disclosure OpenAPI
+    category: government
+    jurisdiction: KR
+    healthcheck_profile: gov-public
+    agent_access: api_only
+    auth: api_key
+    pricing: free
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://opendart.fss.or.kr/guide/main.do
+    healthcheck_url: https://opendart.fss.or.kr/api/
+    recommended_vest_policy: vest-finance-billing-readonly
+    notes: Listed-company disclosures, financial statements, largest shareholders, and stake filings. Free key after application, corp_code mapping must be fetched first, and there is a daily call limit.
+  - id: kosis-openapi
+    name: KOSIS National Statistical Portal OpenAPI
+    category: government
+    jurisdiction: KR
+    healthcheck_profile: gov-public
+    agent_access: api_only
+    auth: api_key
+    pricing: free
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://kosis.kr/openapi/
+    healthcheck_url: https://kosis.kr/openapi/
+    recommended_vest_policy: vest-data-sql-readonly
+    notes: Official Korean statistics time series (population, employment, prices, households). Resolve the table id and item or classification codes first, then query within the daily limit.
+  - id: bok-ecos-openapi
+    name: Bank of Korea ECOS Economic Statistics OpenAPI
+    category: government
+    jurisdiction: KR
+    healthcheck_profile: gov-public
+    agent_access: api_only
+    auth: api_key
+    pricing: free
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://ecos.bok.or.kr/api/
+    healthcheck_url: https://ecos.bok.or.kr/api/
+    recommended_vest_policy: vest-finance-billing-readonly
+    notes: Base rate, FX, balance of payments, and money supply series. The statistics table code, cycle, and period go into the path, and a key must be issued.
+  - id: molit-apt-trade-api
+    name: MOLIT Apartment Trade Price API (RTMSDataSvcAptTrade)
+    category: government
+    jurisdiction: KR
+    healthcheck_profile: gov-public
+    agent_access: api_only
+    auth: api_key
+    pricing: free
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://www.data.go.kr/data/15126469/openapi.do
+    healthcheck_url: null
+    recommended_vest_policy: vest-data-sql-readonly
+    notes: Actual apartment sale prices by 5-digit legal district code and contract month. XML responses in ten-thousand KRW strings, cancelled trades are mixed in so check cdealType. Rent and officetel are separate operations.
+  - id: info-childcare-go-kr
+    name: Korea Childcare Portal (info.childcare.go.kr) Public Directory
+    category: government
+    jurisdiction: KR
+    healthcheck_profile: gov-public
+    agent_access: unofficial_html
+    auth: none
+    pricing: free
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://info.childcare.go.kr/
+    healthcheck_url: null
+    recommended_vest_policy: vest-web-research-sandbox
+    notes: Public Korean daycare/childcare disclosure portal. No public JSON API; read-only HTML lookup subject to polite rate limits and robots rules.
+    verification:
+      checked_at: "2026-12-19"
+      source_url: https://info.childcare.go.kr/
+      method: primary_docs_review
+    access_policy:
+      auth_model: none
+      write_scope: read_only
+      approval_semantics: auto_readonly
+      auth_failure_policy: stop_and_report
+      quirks:
+        - HTML table rendering; avoid aggressive crawling
+    trust_and_risk:
+      risk_tier: low
+      tos_basis: public_government_disclosure
+  - id: sec-edgar-api
+    name: U.S. SEC EDGAR Data API
+    category: government
+    jurisdiction: US
+    healthcheck_profile: gov-public
+    agent_access: official_allowed
+    auth: none
+    pricing: free
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://www.sec.gov/search-filings/edgar-application-programming-interfaces
+    healthcheck_url: https://www.sec.gov/search-filings/edgar-application-programming-interfaces
+    recommended_vest_policy: vest-web-research-sandbox
+    notes: Official public financial filings JSON API; requires declaring company/contact User-Agent and <=10 req/sec.
+
+# --- v0.2.0-alpha additions: merged from the community collection pass ---
+  - id: kma-vilage-fcst-api
+    name: KMA Short-Term Forecast API (VilageFcstInfoService_2.0)
+    category: government
+    jurisdiction: KR
+    healthcheck_profile: gov-public
+    agent_access: api_only
+    auth: api_key
+    pricing: free
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://www.data.go.kr/data/15084084/openapi.do
+    healthcheck_url: null
+    recommended_vest_policy: vest-web-research-sandbox
+    notes: getVilageFcst and getUltraSrtNcst for Korean forecasts on a 5 km grid (nx, ny with base_date and base_time), not latitude and longitude. Auto-approved. Prefer Open-Meteo outside Korea.
+  - id: airkorea-air-quality
+    name: AirKorea Air Quality API (ArpltnInforInqireSvc)
+    category: government
+    jurisdiction: KR
+    healthcheck_profile: gov-public
+    agent_access: api_only
+    auth: api_key
+    pricing: free
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://www.data.go.kr/data/15073861/openapi.do
+    healthcheck_url: null
+    recommended_vest_policy: vest-web-research-sandbox
+    alternatives:
+      - open-meteo
+    notes: Real-time PM10, PM2.5, ozone, and CAI by station or province, plus forecasts and weekly PM warnings. Attribution required under the type-3 licence, and the licence forbids modifying the values.
+  - id: hometax-gov24-blocked
+    name: Hometax and Government24 automation (certificate login required)
+    category: government
+    jurisdiction: KR
+    healthcheck_profile: gov-public
+    agent_access: blocked
+    auth: not_applicable
+    pricing: not_applicable
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://www.hometax.go.kr/
+    healthcheck_url: null
+    recommended_vest_policy: none
+    alternatives:
+      - odcloud-nts-business-status
+      - data-go-kr-api
+    notes: Simple authentication, public certificates, and security modules make unattended operation impossible. Use public data APIs for business status and statistics, and a human-driven browser for certificates and filings.
+  - id: korea-public-cert-portals
+    name: Korean public and health portals requiring PASS or certificate login
+    category: government
+    jurisdiction: KR
+    healthcheck_profile: gov-public
+    agent_access: blocked
+    auth: not_applicable
+    pricing: not_applicable
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://www.nhis.or.kr/
+    healthcheck_url: null
+    recommended_vest_policy: vest-highrisk-legal-med-hitl
+    alternatives:
+      - data-go-kr-api
+      - e-gen-emergency-medical-api
+    notes: Personal treatment and payment portals such as NHIS and HIRA require PASS authentication and captchas. Public statistics and facility information are available through the public data APIs instead.

@@ -71,36 +71,6 @@ entries:
       - kakao-local-api
       - kakao-talk-message-api
     notes: Login automation and message collection likely breach the terms. Use Kakao Local and the Developers API for public data, and the business Alimtalk channel for notifications.
-  - id: hometax-gov24-blocked
-    name: Hometax and Government24 automation (certificate login required)
-    category: blocked-with-alternatives
-    agent_access: blocked
-    auth: not_applicable
-    pricing: not_applicable
-    supports_mcp: false
-    supports_x402: false
-    docs_url: https://www.hometax.go.kr/
-    healthcheck_url: null
-    recommended_vest_policy: none
-    alternatives:
-      - odcloud-nts-business-status
-      - data-go-kr-api
-    notes: Simple authentication, public certificates, and security modules make unattended operation impossible. Use public data APIs for business status and statistics, and a human-driven browser for certificates and filings.
-  - id: korea-public-cert-portals
-    name: Korean public and health portals requiring PASS or certificate login
-    category: blocked-with-alternatives
-    agent_access: blocked
-    auth: not_applicable
-    pricing: not_applicable
-    supports_mcp: false
-    supports_x402: false
-    docs_url: https://www.nhis.or.kr/
-    healthcheck_url: null
-    recommended_vest_policy: vest-highrisk-legal-med-hitl
-    alternatives:
-      - data-go-kr-api
-      - e-gen-emergency-medical-api
-    notes: Personal treatment and payment portals such as NHIS and HIRA require PASS authentication and captchas. Public statistics and facility information are available through the public data APIs instead.
   - id: fiverr-web-automation
     name: Fiverr web automation and scraping
     category: blocked-with-alternatives

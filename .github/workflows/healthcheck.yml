@@ -9,10 +9,15 @@ permissions:
   contents: read
   issues: write
 
+concurrency:
+  group: daily-agentapis-healthcheck
+  cancel-in-progress: false
+
 jobs:
   healthcheck:
     name: Probe catalog endpoints, summarise, and report changes
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -22,6 +27,10 @@ jobs:
         run: pip install PyYAML
 
       - name: Run live healthcheck probes
+        env:
+          # Read-only API probes (api.github.com) use this short-lived workflow token
+          # instead of the anonymous 60 req/hour shared-runner IP limit.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 -m agentapis.cli healthcheck > healthcheck-report.json
 
       - name: Fetch the tracking issue state
@@ -39,6 +48,7 @@ jobs:
             --issue-json .healthcheck-issue.json \
             --summary "$GITHUB_STEP_SUMMARY" \
             --comment-out healthcheck-comment.md \
+            --recovery-out healthcheck-recovery.md \
             --body-out healthcheck-body.md \
             --github-output "$GITHUB_OUTPUT"
 
@@ -50,11 +60,14 @@ jobs:
           path: |
             healthcheck-report.json
             healthcheck-comment.md
+            healthcheck-recovery.md
             healthcheck-body.md
           if-no-files-found: warn
 
       - name: Create or update the tracking issue
-        if: steps.report.outputs.changed == '1' || steps.report.outputs.baseline == '1'
+        # Runs on every completed report, including runs with confirmed failures: the issue body
+        # carries the state JSON the next run compares against, so it must never stay frozen.
+        if: always() && steps.report.outcome == 'success'
         # The job summary above is the primary report; if the token cannot write issues
         # (repository workflow permissions), warn instead of hiding the regression signal.
         continue-on-error: true
@@ -65,8 +78,11 @@ jobs:
             --description "Automated daily endpoint healthcheck state" \
             --color 0E8A16 2>/dev/null || true
           gh label create healthcheck-regression \
-            --description "Endpoint blocked or unreachable, detected by the daily healthcheck" \
+            --description "Standard endpoint failed 3 consecutive daily healthchecks" \
             --color B60205 2>/dev/null || true
+          gh label create healthcheck-advisory \
+            --description "Government/public-sector endpoint failed 3 consecutive runs (advisory)" \
+            --color D4A017 2>/dev/null || true
           NUM="${{ steps.report.outputs.issue_number }}"
           if [ -z "$NUM" ]; then
             gh issue create \
@@ -74,16 +90,32 @@ jobs:
               --label healthcheck-state \
               --body-file healthcheck-body.md
           else
-            if [ "${{ steps.report.outputs.regressions }}" != "0" ]; then
+            gh issue edit "$NUM" --body-file healthcheck-body.md
+            if [ "${{ steps.report.outputs.new_alerts }}" != "0" ]; then
               gh issue comment "$NUM" --body-file healthcheck-comment.md
+            fi
+            if [ "${{ steps.report.outputs.recoveries }}" != "0" ]; then
+              gh issue comment "$NUM" --body-file healthcheck-recovery.md
+            fi
+            if [ "${{ steps.report.outputs.fail }}" != "0" ]; then
               gh issue edit "$NUM" --add-label healthcheck-regression
             else
-              gh issue edit "$NUM" --body-file healthcheck-body.md
+              gh issue edit "$NUM" --remove-label healthcheck-regression 2>/dev/null || true
+            fi
+            if [ "${{ steps.report.outputs.advisory }}" != "0" ]; then
+              gh issue edit "$NUM" --add-label healthcheck-advisory
+            else
+              gh issue edit "$NUM" --remove-label healthcheck-advisory 2>/dev/null || true
             fi
           fi
 
-      - name: Fail the job when an endpoint regressed
-        if: steps.report.outputs.regressions != '0'
+      - name: Warn when an advisory government/public-sector endpoint is failing
+        if: steps.report.outputs.advisory != '0'
         run: |
-          echo "::error::healthcheck detected a blocked or unreachable endpoint. See the job summary and the tracking issue."
+          echo "::warning::healthcheck advisory: ${{ steps.report.outputs.advisory }} government/public-sector endpoint(s) failed 3 consecutive runs. Warning only; see the tracking issue."
+
+      - name: Fail the job when a standard endpoint regressed
+        if: steps.report.outputs.fail == '1'
+        run: |
+          echo "::error::healthcheck confirmed a standard endpoint failure after 3 consecutive runs. See the job summary and the tracking issue."
           exit 1
