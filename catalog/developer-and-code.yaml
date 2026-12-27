@@ -390,3 +390,36 @@ entries:
       receipt_header: PAYMENT-RESPONSE
     notes: >-
       9 pay-per-call crypto data endpoints at https://x402-tools.onrender.com, priced $0.01-$0.03 in native Base USDC (eip155:8453) via x402 v2 (exact scheme, PayAI facilitator), no API key: GET /report ($0.01, DefiLlama launchpad fee leaderboard), GET /price ($0.01, token price), GET /gas ($0.01, EVM gas snapshot), GET /dex ($0.01, DexScreener pool liquidity and volume), GET /safety ($0.02, GoPlus token rug/honeypot screen), GET /wallet ($0.02, GoPlus wallet security screen), GET /bundle ($0.03, pre-trade pack of price, safety, dex and gas), GET /audit ($0.03, Solana + Base token safety audit), and GET /launches ($0.02, fresh Base and Solana launches). Free discovery at /, /llms.txt, /preview, /check, /openapi.json, and /.well-known/x402. Source: https://github.com/patricfarley22-prog/x402-tools. Market and safety data only, not financial advice.
+  - id: martllm
+    schema_version: "0.2"
+    name: MartLLM (OpenAI- and Anthropic-compatible model marketplace with remote MCP)
+    category: developer-and-code
+    agent_access: official_allowed
+    auth: api_key
+    pricing: paid
+    supports_mcp: true
+    supports_x402: false
+    docs_url: https://martllm.com/docs/mcp
+    evidence_url: https://martllm.com/terms
+    verified_at: "2026-12-27"
+    verification_status: verified
+    healthcheck_url: https://api.martllm.com/v1/models
+    recommended_vest_policy: vest-finance-billing-readonly
+    access_modes:
+      - official_api
+      - oauth2_mcp
+    mcp:
+      server_json_url: https://registry.modelcontextprotocol.io/v0.1/servers/com.martllm%2Fmcp/versions/1.2.0
+      registry_name: com.martllm/mcp@1.2.0
+      prm_url: https://api.martllm.com/.well-known/oauth-protected-resource/mcp
+      transport: streamable-http
+    notes: >-
+      Hosted marketplace where third-party sellers serve chat, image, video, music and speech models through one
+      OpenAI- and Anthropic-compatible API (https://api.martllm.com/v1) and a remote Streamable HTTP MCP server
+      (https://api.martllm.com/mcp with an API key, or OAuth sign-in at /mcp/connect). Prepaid balance, paid per
+      request at the serving offer's price; no free tier, $5 minimum top-up, optional per-request max_cost cap on
+      endpoints that read it. The Anthropic-style /v1/messages endpoint does not read max_price, so callers should
+      set a key-level limit there (https://martllm.com/terms). Keyless read-only discovery at
+      https://api.martllm.com/mcp/public (list_models, get_model, quote). healthcheck_url is
+      https://api.martllm.com/v1/models, an unauthenticated GET that returns HTTP 200 with the public model list
+      (re-checked 2026-12-27 20:55Z: 388 model ids, 387 available); /v1/health and /v1/balance still return 401.
