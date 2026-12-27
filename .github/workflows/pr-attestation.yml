@@ -1,0 +1,31 @@
+# Sysruna/agentapis — .github/workflows/pr-attestation.yml
+# Checks whether a pull request ticks the "Human Verification Attestation" box
+# in .github/PULL_REQUEST_TEMPLATE.md.
+# Safe for fork pull requests: no checkout, no untrusted code execution, and no
+# direct ${{ }} interpolation inside the script (the PR body is passed via env).
+name: PR Attestation check
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  pull-requests: read
+
+jobs:
+  attestation:
+    name: Verify Human Verification Attestation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check PR body for attestation checkbox
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        shell: bash
+        run: |
+          set -eu
+          if printf '%s\n' "${PR_BODY:-}" | grep -Eqi '^[[:space:]]*-[[:space:]]*\[x\][[:space:]]*\*\*Human Verification Attestation\*\*'; then
+            echo "ok: Human Verification Attestation checkbox is checked."
+            exit 0
+          fi
+          echo "::error::Human Verification Attestation is not checked. Please confirm the published policy, auth method, and pricing/quota against the PR notes and check the box in the PR description."
+          exit 1
