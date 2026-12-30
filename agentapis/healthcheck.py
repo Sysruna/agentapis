@@ -187,6 +187,9 @@ def check_entry(
         return ProbeResult(entry["id"], None, "skipped", None, "No healthcheck_url configured", profile=profile)
     policy = PROFILES[profile]
     headers = build_request_headers(url, env)
+    ua_override = entry.get("healthcheck_user_agent")
+    if ua_override:
+        headers["User-Agent"] = str(ua_override)
     out = _probe(
         url,
         timeout=int(policy["timeout"]),

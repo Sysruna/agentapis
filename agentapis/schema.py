@@ -94,6 +94,11 @@ def validate_entry(entry: dict[str, Any], source: str = "<memory>") -> None:
     profile = entry.get("healthcheck_profile")
     if profile is not None and profile not in VALID_HEALTHCHECK_PROFILES:
         raise ValueError(f"{source}: invalid healthcheck_profile '{profile}' for '{entry['id']}'")
+    ua = entry.get("healthcheck_user_agent")
+    if ua is not None and (
+        not isinstance(ua, str) or not ua.strip() or len(ua) > 200 or "\r" in ua or "\n" in ua
+    ):
+        raise ValueError(f"{source}: invalid healthcheck_user_agent for '{entry['id']}'")
     if entry["category"] == "government":
         if not jurisdiction:
             raise ValueError(f"{source}: government entry '{entry['id']}' must set jurisdiction")
