@@ -35,6 +35,13 @@ jobs:
           echo "Checking commits in: $RANGE"
           MISSING=0
           for sha in $(git rev-list "$RANGE"); do
+            # Dependabot bot commits are exempt from the Signed-off-by trailer (DCO 1.1).
+            IDENT=$(git log -1 --format='%an <%ae>' "$sha")
+            case "$IDENT" in
+              *dependabot\[bot\]*)
+                echo "skip: ${sha:0:12} $IDENT (dependabot[bot] commit; DCO sign-off not required)"
+                continue ;;
+            esac
             AUTHOR_MAIL=$(git log -1 --format='%ae' "$sha")
             MSG=$(git log -1 --format=%B "$sha")
             # Extract the address from every Signed-off-by trailer and compare it exactly
