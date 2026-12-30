@@ -1,5 +1,7 @@
 # Security Policy
 
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/Sysruna/agentapis/badge)](https://securityscorecards.dev/viewer/?uri=github.com/Sysruna/agentapis)
+
 ## What this repository is responsible for
 
 `agentapis` publishes dated, first-party observations about public APIs, MCP servers and x402 services, plus the schemas and workflows that keep that catalog consistent. A security report here is about **our** artifact, not about a service we describe.
