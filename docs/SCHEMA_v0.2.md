@@ -18,6 +18,7 @@
 | `supports_x402` | boolean | The service accepts x402 pay-per-call. |
 | `docs_url` | HTTPS URL | First-party documentation. |
 | `healthcheck_url` | HTTPS URL or null | Only an endpoint that answers an unauthenticated GET with 2xx/3xx. |
+| `healthcheck_user_agent` | string (optional) | Overrides the daily probe's default User-Agent for this entry (e.g. an edge WAF that rejects contact-bearing User-Agents). |
 | `recommended_vest_policy` | enum (8) | Least-privilege policy profile a runtime should wrap the call in. |
 | `alternatives` | id[] | Required for a `blocked` entry; every id must resolve. |
 | `notes` | string | Policy, quota and pitfalls in one or two lines. |

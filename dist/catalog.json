@@ -1575,6 +1575,7 @@
       "supports_x402": false,
       "docs_url": "https://partners.coupang.com/",
       "healthcheck_url": "https://partners.coupang.com/",
+      "healthcheck_user_agent": "agentapis-healthcheck/0.2 (Sysruna)",
       "recommended_vest_policy": "vest-web-research-sandbox",
       "notes": "Official HMAC-signed affiliate product search and deep-link generation API for approved Coupang Partners accounts. Respect strict per-minute call quotas and disclosure rules.",
       "verification": {

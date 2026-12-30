@@ -116,6 +116,24 @@ class TestHealthcheck(unittest.TestCase):
         self.assertEqual(r.status, "healthy")
         self.assertEqual(captured["auth"], "Bearer t0ken")
 
+    def test_per_entry_user_agent_override(self):
+        captured = {}
+
+        def capture(req, timeout=8):
+            captured["ua"] = req.get_header("User-agent") or req.get_header("User-Agent")
+            return _FakeResp(200)
+
+        r = check_entry(
+            {
+                "id": "override",
+                "healthcheck_url": "https://example.com",
+                "healthcheck_user_agent": "agentapis-healthcheck/0.2 (Sysruna)",
+            },
+            opener=capture,
+        )
+        self.assertEqual(r.status, "healthy")
+        self.assertEqual(captured["ua"], "agentapis-healthcheck/0.2 (Sysruna)")
+
 
 if __name__ == "__main__":
     unittest.main()
