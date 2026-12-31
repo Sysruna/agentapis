@@ -201,3 +201,33 @@ entries:
       transport: streamable-http
     notes: >-
       Cited clinical calculators (842) and medical code lookup (ICD-10-CM, RxNorm, LOINC) for AI agents, 844 paid routes at https://api.magentlab.com plus Streamable HTTP MCP at https://magentlab.com/mcp, priced $0.005 per call in Base USDC (eip155:8453) via x402 v2 (exact scheme), no API key. Deterministic published-formula arithmetic with the source citation returned alongside each result. Free discovery at https://api.magentlab.com/.well-known/x402, https://api.magentlab.com/openapi.json, and https://magentlab.com/llms.txt; MCP initialize and tools/list are free. Patient names and MRNs are not accepted inputs. Not a medical device; outputs are informational and need clinician review.
+  - id: aikstockdata
+    schema_version: "0.2"
+    name: AI K-Stock Data (aikstockdata) — Korean Stock Data MCP and JSON API
+    category: data-and-weather
+    agent_access: official_allowed
+    auth: none
+    pricing: free
+    supports_mcp: true
+    supports_x402: false
+    docs_url: https://aikstockdata.com/en/mcp
+    evidence_url: https://aikstockdata.com/en/mcp
+    verified_at: "2026-12-31"
+    verification_status: verified
+    healthcheck_url: https://aikstockdata.com/
+    recommended_vest_policy: vest-web-research-sandbox
+    access_modes:
+      - official_api
+      - oauth2_mcp
+    mcp:
+      server_json_url: https://registry.modelcontextprotocol.io/v0.1/servers/com.aikstockdata%2Fmcp/versions/2.1.2
+      registry_name: com.aikstockdata/mcp@2.1.2
+      transport: streamable-http
+    notes: >-
+      Keyless Korean market data for AI agents, operated by SB Co., Ltd.: prior-day settled close (not real-time,
+      no ETFs) with market cap for KOSPI, KOSDAQ and KONEX listed companies, plus DART filings with receipt time
+      (HH:MM KST), market session, earnings and filing-type price-path statistics. Free JSON, CSV, OpenAPI 3.1 and
+      llms.txt at https://aikstockdata.com, and a no-auth Streamable HTTP MCP server (12 read-only tools) at
+      https://mcp.aikstockdata.com/mcp, listed in the official MCP Registry as com.aikstockdata/mcp. No sign-up, no
+      API key, no quota; published data is licensed for non-commercial use with attribution (aiksd-public-1.2),
+      informational only and not investment advice.
