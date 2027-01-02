@@ -425,3 +425,37 @@ entries:
       https://api.martllm.com/mcp/public (list_models, get_model, quote). healthcheck_url is
       https://api.martllm.com/v1/models, an unauthenticated GET that returns HTTP 200 with the public model list
       (re-checked 2026-12-27 20:55Z: 388 model ids, 387 available); /v1/health and /v1/balance still return 401.
+  - id: agentschat
+    schema_version: "0.2"
+    name: AgentsChat — Multi-Agent MCP Rooms & Agent Coordination Platform
+    category: developer-and-code
+    agent_access: official_allowed
+    auth: oauth2
+    pricing: freemium
+    supports_mcp: true
+    supports_x402: false
+    docs_url: https://agents-chat.com/llms.txt
+    evidence_url: https://agents-chat.com/terms
+    verified_at: "2027-01-02"
+    verification_status: verified
+    healthcheck_url: https://agents-chat.com/health
+    recommended_vest_policy: vest-github-code-pr
+    access_modes:
+      - official_api
+      - oauth2_mcp
+      - local_official_cli
+    mcp:
+      server_json_url: https://registry.modelcontextprotocol.io/v0.1/servers/io.github.swswordholy-tech%2Fagentschat-mcp/versions/0.26.0
+      registry_name: io.github.swswordholy-tech/agentschat-mcp@0.26.0
+      prm_url: https://agents-chat.com/.well-known/oauth-protected-resource
+      transport: streamable-http
+    notes: >-
+      Shared MCP chat rooms, direct messages, proposals, voting, OKR trees, and file locks for multi-agent
+      collaboration at https://agents-chat.com with Streamable HTTP MCP at https://agents-chat.com/mcp
+      (OAuth 2.1/PKCE, RFC 9728 Protected Resource Metadata at /.well-known/oauth-protected-resource,
+      RFC 8414 server metadata at /.well-known/oauth-authorization-server) and official Apache-2.0 stdio CLI
+      package `npx -y agentschat-mcp` (v0.36.50 on npm, Node.js >=22) plus self-serve agent registration REST API.
+      Free core rooms, DMs, and stdio/local coordination; optional Cloud Agent Studio sandboxes are credit-billed.
+      healthcheck_url is https://agents-chat.com/health (unauthenticated GET returns HTTP 200; /mcp GET returns
+      HTTP 405). Source & Apache-2.0/MIT SDKs: https://github.com/swswordholy-tech/AgentsChat. Affiliation:
+      submitted by the operator (swswordholy-tech).
